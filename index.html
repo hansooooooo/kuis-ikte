@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KuisGambar Studio — Kuis Live Gambar & Esai</title>
+    <title>Kuis-IKTE — Kuis Live Gambar & Esai</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -24,29 +24,29 @@
     <style>
       body {
         font-family: "Inter", sans-serif;
-        background: radial-gradient(
-          circle at top left,
-          #312e81 0%,
-          #1e1b4b 45%,
-          #0f172a 100%
-        );
+        background:
+          radial-gradient(circle at 12% 10%, rgba(234, 88, 12, 0.38) 0%, transparent 42%),
+          radial-gradient(circle at 88% 15%, rgba(250, 204, 21, 0.22) 0%, transparent 38%),
+          radial-gradient(circle at 80% 90%, rgba(220, 38, 38, 0.35) 0%, transparent 45%),
+          linear-gradient(145deg, #450a0a 0%, #7f1d1d 38%, #5c1111 70%, #2a0606 100%);
+        background-attachment: fixed;
         min-height: 100vh;
-        color: #f8fafc;
+        color: #fffbeb;
         overflow-x: hidden;
       }
 
       .glass-card {
-        background: rgba(30, 27, 75, 0.55);
+        background: rgba(69, 10, 10, 0.58);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(251, 146, 60, 0.24);
       }
 
       .glass-dark {
-        background: rgba(15, 23, 42, 0.78);
+        background: rgba(42, 6, 6, 0.8);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(253, 186, 116, 0.18);
       }
 
       /* Animasi konfeti podium */
@@ -73,7 +73,7 @@
       /* Drag-over highlight */
       .dropzone-active {
         border-color: #facc15 !important;
-        background: rgba(250, 204, 21, 0.12) !important;
+        background: rgba(250, 204, 21, 0.15) !important;
       }
 
       /* Scrollbar rapi */
@@ -82,19 +82,19 @@
         height: 8px;
       }
       ::-webkit-scrollbar-track {
-        background: rgba(255, 255, 255, 0.04);
+        background: rgba(255, 255, 255, 0.05);
         border-radius: 9999px;
       }
       ::-webkit-scrollbar-thumb {
-        background: rgba(255, 255, 255, 0.22);
+        background: rgba(251, 146, 60, 0.38);
         border-radius: 9999px;
       }
       ::-webkit-scrollbar-thumb:hover {
-        background: rgba(255, 255, 255, 0.38);
+        background: rgba(250, 204, 21, 0.55);
       }
     </style>
   </head>
-  <body class="antialiased selection:bg-yellow-400 selection:text-indigo-950">
+  <body class="antialiased selection:bg-yellow-400 selection:text-red-950">
     <!-- Toast Container -->
     <div
       id="toast-container"
@@ -107,14 +107,14 @@
       class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4"
     >
       <div
-        class="bg-slate-900 border border-white/20 rounded-3xl max-w-md w-full p-6 shadow-2xl"
+        class="bg-red-950 border border-orange-400/30 rounded-3xl max-w-md w-full p-6 shadow-2xl"
       >
         <h3 id="confirm-title" class="text-xl font-black text-white mb-2">
           Konfirmasi
         </h3>
-        <p id="confirm-message" class="text-slate-300 text-sm mb-6">
+        <div id="confirm-message" class="text-orange-100/85 text-sm mb-6">
           Apakah Anda yakin?
-        </p>
+        </div>
         <div class="flex justify-end gap-3">
           <button
             id="confirm-cancel"
@@ -124,7 +124,7 @@
           </button>
           <button
             id="confirm-ok"
-            class="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold transition shadow-lg"
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-500 hover:to-orange-400 text-white font-bold transition shadow-lg"
           >
             Ya, Lanjutkan
           </button>
@@ -155,12 +155,12 @@
       class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4"
     >
       <div
-        class="bg-slate-900 border border-white/20 rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl"
+        class="bg-red-950 border border-orange-400/35 rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl"
       >
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-2.5">
             <div
-              class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center text-lg"
+              class="w-10 h-10 rounded-xl bg-amber-400/20 text-yellow-300 flex items-center justify-center text-lg"
             >
               <i class="fa-solid fa-shield-halved"></i>
             </div>
@@ -168,7 +168,7 @@
               <h3 class="text-lg font-black text-white">
                 Akses Dashboard Host
               </h3>
-              <p class="text-[11px] text-indigo-300">
+              <p class="text-[11px] text-orange-200">
                 Khusus Pembuat Soal & Panitia
               </p>
             </div>
@@ -183,7 +183,7 @@
         <form id="host-pin-form" class="space-y-4">
           <div>
             <label
-              class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5"
+              class="block text-xs font-bold uppercase tracking-wider text-orange-200 mb-1.5"
               >Masukkan PIN Host</label
             >
             <input
@@ -192,9 +192,9 @@
               maxlength="10"
               required
               placeholder="Default: 1234"
-              class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-3 text-center text-2xl font-black tracking-[0.3em] text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              class="w-full rounded-2xl bg-black/35 border border-orange-300/30 px-4 py-3 text-center text-2xl font-black tracking-[0.3em] text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400"
             />
-            <p class="text-[11px] text-slate-400 mt-1.5 text-center">
+            <p class="text-[11px] text-orange-200/75 mt-1.5 text-center">
               PIN default adalah
               <strong class="text-yellow-300">1234</strong> (dapat diubah di
               Dashboard Host).
@@ -202,7 +202,7 @@
           </div>
           <button
             type="submit"
-            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-indigo-950 font-black text-base shadow-xl transition"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-red-950 font-black text-base shadow-xl transition"
           >
             Buka Studio Host <i class="fa-solid fa-arrow-right ml-1.5"></i>
           </button>
@@ -213,28 +213,28 @@
     <!-- Header Navigasi -->
     <header
       id="main-header"
-      class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between border-b border-white/10 bg-slate-950/60 backdrop-blur-md sticky top-0 z-40"
+      class="w-full px-4 sm:px-6 py-3.5 flex items-center justify-between border-b border-orange-400/20 bg-red-950/75 backdrop-blur-md sticky top-0 z-40"
     >
       <button
         id="btn-brand-home"
         class="flex items-center gap-3 text-left group"
       >
         <div
-          class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-500 flex items-center justify-center text-indigo-950 font-black text-lg shadow-lg group-hover:scale-105 transition"
+          class="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 via-orange-500 to-red-600 flex items-center justify-center text-red-950 font-black text-lg shadow-lg group-hover:scale-105 transition"
         >
-          <i class="fa-solid fa-images"></i>
+          <i class="fa-solid fa-fire-flame-curved"></i>
         </div>
         <div>
           <h1
-            class="text-base sm:text-lg font-black tracking-tight leading-none"
+            class="text-base sm:text-lg font-black tracking-tight leading-none text-white"
           >
-            KuisGambar <span class="text-cyan-400">Studio</span>
+            Kuis-<span class="text-yellow-400">IKTE</span>
           </h1>
           <p
             id="header-role-subtitle"
-            class="text-[11px] text-indigo-300 font-semibold"
+            class="text-[11px] text-orange-200 font-semibold"
           >
-            Live Quiz Gambar & Esai
+            Live Quiz Gambar & Esai Otomatis
           </p>
         </div>
       </button>
@@ -242,7 +242,7 @@
       <div class="flex items-center gap-2.5">
         <div
           id="connection-badge"
-          class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-indigo-100"
+          class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 border border-orange-300/20 text-xs font-semibold text-orange-100"
         >
           <span
             id="connection-dot"
@@ -254,13 +254,13 @@
         </div>
         <button
           id="btn-header-host-access"
-          class="px-3.5 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/30 text-amber-300 text-xs font-bold transition"
+          class="px-3.5 py-1.5 rounded-xl bg-yellow-400/15 hover:bg-yellow-400/25 border border-yellow-400/35 text-yellow-300 text-xs font-bold transition"
         >
           <i class="fa-solid fa-chalkboard-user mr-1"></i> Dashboard Host
         </button>
         <button
           id="btn-leave-session"
-          class="hidden px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-200 text-xs font-bold transition"
+          class="hidden px-3.5 py-1.5 rounded-xl bg-red-600/30 hover:bg-red-600/50 border border-red-400/40 text-red-100 text-xs font-bold transition"
         >
           <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
         </button>
@@ -276,32 +276,31 @@
       >
         <div class="text-center max-w-2xl space-y-3">
           <div
-            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-400/15 border border-cyan-400/30 text-cyan-300 text-xs font-extrabold uppercase tracking-wider"
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/40 text-yellow-300 text-xs font-extrabold uppercase tracking-wider"
           >
             <i class="fa-solid fa-bolt"></i> Siap untuk 80+ Peserta Real-Time
           </div>
           <h2
-            class="text-3xl sm:text-5xl font-black tracking-tight leading-tight"
+            class="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white"
           >
-            Kuis Gambar & Esai
-            <span
-              class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-cyan-300 to-emerald-400"
-              >Live Interaktif</span
+            Kuis-<span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-amber-400 to-orange-400"
+              >IKTE</span
             >
           </h2>
-          <p id="landing-subtitle" class="text-indigo-200 text-sm sm:text-base">
-            Masukkan Kode PIN Room dari layar proyektor untuk langsung ikut
-            bermain.
+          <p id="landing-subtitle" class="text-orange-100/90 text-sm sm:text-base">
+            Masukkan Kode PIN Room dari layar proyektor. Jawab cepat & tepat
+            untuk meraih poin maksimal!
           </p>
         </div>
 
-        <!-- Form Utama: Gabung Game (Pemain) — Bersih tanpa menu Host -->
+        <!-- Form Utama: Gabung Game (Pemain) -->
         <div
-          class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-2xl border-2 border-emerald-400/30"
+          class="glass-card rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-2xl border-2 border-yellow-400/40"
         >
           <div class="flex items-center gap-3 mb-5">
             <div
-              class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 text-indigo-950 flex items-center justify-center text-2xl shadow-lg"
+              class="w-12 h-12 rounded-2xl bg-gradient-to-br from-yellow-400 via-amber-500 to-orange-600 text-red-950 flex items-center justify-center text-2xl shadow-lg"
             >
               <i class="fa-solid fa-gamepad"></i>
             </div>
@@ -309,7 +308,7 @@
               <h3 class="text-xl font-black text-white">
                 Gabung Game (Pemain)
               </h3>
-              <p class="text-xs text-indigo-200">
+              <p class="text-xs text-orange-200">
                 Main langsung dari HP tanpa perlu daftar
               </p>
             </div>
@@ -318,7 +317,7 @@
           <form id="player-join-form" class="space-y-4">
             <div>
               <label
-                class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5"
+                class="block text-xs font-bold uppercase tracking-wider text-orange-200 mb-1.5"
                 >PIN Room (6 Karakter)</label
               >
               <input
@@ -327,12 +326,12 @@
                 maxlength="8"
                 required
                 placeholder="Contoh: 482910"
-                class="w-full rounded-2xl bg-slate-950/60 border border-white/20 px-4 py-3.5 text-center text-2xl font-black tracking-[0.25em] uppercase text-yellow-300 placeholder-indigo-300/35 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                class="w-full rounded-2xl bg-black/40 border border-orange-300/25 px-4 py-3.5 text-center text-2xl font-black tracking-[0.25em] uppercase text-yellow-300 placeholder-orange-200/35 focus:outline-none focus:ring-2 focus:ring-yellow-400"
               />
             </div>
             <div>
               <label
-                class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5"
+                class="block text-xs font-bold uppercase tracking-wider text-orange-200 mb-1.5"
                 >Nama Panggilan</label
               >
               <input
@@ -341,35 +340,35 @@
                 maxlength="24"
                 required
                 placeholder="Ketik namamu..."
-                class="w-full rounded-2xl bg-slate-950/60 border border-white/20 px-4 py-3.5 text-base font-bold text-white placeholder-indigo-300/45 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                class="w-full rounded-2xl bg-black/40 border border-orange-300/25 px-4 py-3.5 text-base font-bold text-white placeholder-orange-200/45 focus:outline-none focus:ring-2 focus:ring-yellow-400"
               />
             </div>
             <button
               type="submit"
               id="btn-submit-join"
-              class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-indigo-950 font-black text-lg shadow-xl transition transform active:scale-[0.99]"
+              class="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-red-950 font-black text-lg shadow-xl transition transform active:scale-[0.99]"
             >
               Masuk ke Room <i class="fa-solid fa-arrow-right ml-1.5"></i>
             </button>
           </form>
         </div>
 
-        <!-- Jalur Terpisah: Masuk Dashboard Host (disembunyikan jika mode ?join=) -->
+        <!-- Jalur Terpisah: Masuk Dashboard Host -->
         <div
           id="landing-host-card"
-          class="glass-dark rounded-2xl px-6 py-4 max-w-md w-full flex items-center justify-between gap-4 border border-amber-400/25"
+          class="glass-dark rounded-2xl px-6 py-4 max-w-md w-full flex items-center justify-between gap-4 border border-orange-400/30"
         >
           <div class="text-left">
-            <p class="text-sm font-extrabold text-amber-300">
+            <p class="text-sm font-extrabold text-yellow-300">
               Anda Host / Pembuat Soal?
             </p>
-            <p class="text-xs text-slate-300">
-              Kelola paket soal gambar & kendalikan layar proyektor.
+            <p class="text-xs text-orange-100/80">
+              Kelola paket soal permanen & jalankan kuis otomatis.
             </p>
           </div>
           <button
             id="btn-open-host-gate"
-            class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-indigo-950 font-black text-xs shadow-lg transition"
+            class="shrink-0 px-4 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-500 hover:to-orange-400 text-white font-black text-xs shadow-lg transition"
           >
             Masuk Host <i class="fa-solid fa-lock ml-1"></i>
           </button>
@@ -383,13 +382,15 @@
         >
           <div>
             <span
-              class="inline-block px-3 py-1 rounded-lg bg-amber-400/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider mb-1.5"
-              >Studio Pembuat Soal</span
+              class="inline-block px-3 py-1 rounded-lg bg-yellow-400/20 text-yellow-300 text-[11px] font-extrabold uppercase tracking-wider mb-1.5"
+              >Bank Soal Permanen Kuis-IKTE</span
             >
-            <h2 class="text-2xl sm:text-3xl font-black">Paket Kuis Saya</h2>
-            <p class="text-indigo-200 text-sm">
-              Semua paket kuis tersimpan permanen di Firestore dan bisa
-              disiapkan jauh sebelum hari-H.
+            <h2 class="text-2xl sm:text-3xl font-black text-white">
+              Paket Kuis Saya
+            </h2>
+            <p class="text-orange-100/85 text-sm">
+              Semua paket soal tersimpan permanen di Firestore dan bisa dipakai
+              kapan saja dari perangkat mana pun kecuali kamu hapus.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3">
@@ -402,7 +403,7 @@
             </button>
             <button
               id="btn-new-quiz-pack"
-              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-indigo-950 font-black text-sm shadow-xl transition flex items-center gap-2"
+              class="px-5 py-3 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-red-950 font-black text-sm shadow-xl transition flex items-center gap-2"
             >
               <i class="fa-solid fa-plus"></i> Buat Paket Kuis Baru
             </button>
@@ -434,11 +435,11 @@
                 type="text"
                 id="editor-quiz-title"
                 placeholder="Judul Paket Kuis..."
-                class="w-full bg-transparent text-xl sm:text-2xl font-black text-white border-b border-transparent hover:border-white/20 focus:border-yellow-400 focus:outline-none pb-0.5"
+                class="w-full bg-transparent text-xl sm:text-2xl font-black text-white border-b border-transparent hover:border-orange-300/30 focus:border-yellow-400 focus:outline-none pb-0.5"
               />
-              <p class="text-xs text-indigo-300 mt-0.5">
-                <span id="editor-q-count">0</span> Soal &bull; Klik "Simpan
-                Paket" untuk menyimpan perubahan ke Firestore
+              <p class="text-xs text-orange-200 mt-0.5">
+                <span id="editor-q-count">0</span> Soal &bull; Perubahan
+                otomatis tersimpan permanen di Firestore
               </p>
             </div>
           </div>
@@ -451,13 +452,13 @@
             </button>
             <button
               id="btn-save-quiz-pack"
-              class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs sm:text-sm transition"
+              class="px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-black text-xs sm:text-sm transition"
             >
               <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Paket
             </button>
             <button
               id="btn-launch-live"
-              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-indigo-950 font-black text-xs sm:text-sm shadow-xl transition"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-red-950 font-black text-xs sm:text-sm shadow-xl transition"
             >
               <i class="fa-solid fa-rocket mr-1.5"></i> Mulai Sesi Live
             </button>
@@ -466,11 +467,11 @@
 
         <!-- Pengaturan Sesi Live: Mode Hemat Sinyal / Proyektor -->
         <div
-          class="glass-dark rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-cyan-400/20"
+          class="glass-dark rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-orange-400/25"
         >
           <div class="flex items-start gap-3">
             <div
-              class="w-10 h-10 rounded-xl bg-cyan-400/20 text-cyan-300 flex items-center justify-center text-lg shrink-0 mt-0.5"
+              class="w-10 h-10 rounded-xl bg-orange-500/20 text-yellow-300 flex items-center justify-center text-lg shrink-0 mt-0.5"
             >
               <i class="fa-solid fa-wifi"></i>
             </div>
@@ -478,7 +479,7 @@
               <h3 class="font-bold text-sm sm:text-base text-white">
                 Tampilkan Gambar di HP Peserta
               </h3>
-              <p class="text-xs text-indigo-200">
+              <p class="text-xs text-orange-100/80">
                 <b>OFF (Mode Hemat Sinyal / Proyektor):</b> Gambar besar hanya
                 tampil di layar Host. HP 80 peserta cukup menerima teks & kotak
                 esai agar Wi-Fi lancar.
@@ -494,34 +495,47 @@
               class="sr-only peer"
             />
             <div
-              class="w-14 h-7 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-emerald-500"
+              class="w-14 h-7 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-amber-500"
             ></div>
             <span
               id="label-show-img-mobile"
-              class="ml-3 text-xs font-bold text-cyan-300 w-32"
+              class="ml-3 text-xs font-bold text-yellow-300 w-32"
               >OFF (Hemat Sinyal)</span
             >
           </label>
+        </div>
+
+        <!-- Info Sistem Otomatis -->
+        <div
+          class="rounded-2xl px-4 py-3 bg-yellow-400/10 border border-yellow-400/30 text-xs text-yellow-100 flex items-start gap-2.5"
+        >
+          <i class="fa-solid fa-wand-magic-sparkles text-yellow-300 mt-0.5"></i>
+          <div>
+            <b>Mode Otomatis Aktif:</b> Setiap soal akan otomatis lanjut ke soal
+            berikutnya begitu timer habis. Skor peserta dihitung otomatis
+            berdasarkan <b>kecocokan kata kunci</b> (50% poin dasar) +
+            <b>kecepatan mengirim jawaban</b> (hingga 50% bonus kecepatan).
+          </div>
         </div>
 
         <!-- Daftar Soal dalam Paket -->
         <div id="editor-questions-list" class="space-y-4"></div>
       </section>
 
-      <!-- Modal Tambah / Edit Soal (Upload, Drag & Drop, Paste Ctrl+V, URL) -->
+      <!-- Modal Tambah / Edit Soal -->
       <div
         id="question-modal"
         class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
       >
         <div
-          class="bg-slate-900 border border-white/20 rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl my-6 max-h-[92vh] overflow-y-auto"
+          class="bg-red-950 border border-orange-400/35 rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl my-6 max-h-[92vh] overflow-y-auto"
         >
           <div class="flex items-center justify-between mb-5">
             <div>
-              <h3 id="q-modal-title" class="text-xl sm:text-2xl font-black">
+              <h3 id="q-modal-title" class="text-xl sm:text-2xl font-black text-white">
                 Tambah Soal Baru
               </h3>
-              <p class="text-xs text-cyan-300 mt-0.5">
+              <p class="text-xs text-yellow-300 mt-0.5">
                 <i class="fa-solid fa-paste mr-1"></i> Tips: Kamu bisa langsung
                 tekan <b>Ctrl+V / Cmd+V</b> untuk menempel gambar dari
                 clipboard!
@@ -541,7 +555,7 @@
             <!-- Area Gambar: Drag & Drop / Upload / Paste / URL -->
             <div
               id="img-dropzone"
-              class="rounded-2xl border-2 border-dashed border-white/25 bg-slate-950/60 p-4 space-y-3 transition"
+              class="rounded-2xl border-2 border-dashed border-orange-300/35 bg-black/35 p-4 space-y-3 transition"
             >
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <label
@@ -550,7 +564,7 @@
                 >
                 <div class="flex gap-1.5">
                   <label
-                    class="px-3 py-1.5 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-indigo-950 text-xs font-black cursor-pointer transition"
+                    class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-yellow-400 to-orange-500 hover:brightness-110 text-red-950 text-xs font-black cursor-pointer transition"
                   >
                     <i class="fa-solid fa-upload mr-1"></i> Pilih File
                     <input
@@ -563,7 +577,7 @@
                   <button
                     type="button"
                     id="btn-clear-img"
-                    class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/40 text-xs font-bold transition"
+                    class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-red-600/50 text-xs font-bold transition"
                   >
                     Hapus
                   </button>
@@ -573,16 +587,16 @@
               <!-- Preview Gambar -->
               <div
                 id="q-image-preview-box"
-                class="w-full h-48 rounded-xl bg-black/40 border border-white/10 flex flex-col items-center justify-center overflow-hidden p-2 text-center"
+                class="w-full h-48 rounded-xl bg-black/45 border border-white/10 flex flex-col items-center justify-center overflow-hidden p-2 text-center"
               >
                 <i
-                  class="fa-regular fa-image text-3xl text-indigo-300/60 mb-2"
+                  class="fa-regular fa-image text-3xl text-orange-300/70 mb-2"
                 ></i>
-                <p class="text-xs text-indigo-200 font-semibold">
+                <p class="text-xs text-orange-100 font-semibold">
                   Tarik & lepas gambar ke sini, klik Pilih File, atau tekan
                   Ctrl+V
                 </p>
-                <p class="text-[11px] text-slate-400 mt-1">
+                <p class="text-[11px] text-orange-200/70 mt-1">
                   Otomatis dikompres (maks. lebar 900px, JPEG) agar cepat tampil
                   di 80+ peserta
                 </p>
@@ -590,57 +604,58 @@
 
               <!-- Input URL Opsional -->
               <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold text-indigo-300 shrink-0"
+                <span class="text-[11px] font-bold text-orange-200 shrink-0"
                   >Atau URL:</span
                 >
                 <input
                   type="url"
                   id="q-image-url"
                   placeholder="https://contoh.com/gambar-soal.jpg"
-                  class="w-full rounded-xl bg-white/10 border border-white/15 px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                  class="w-full rounded-xl bg-white/10 border border-orange-300/20 px-3 py-1.5 text-xs text-white placeholder-orange-200/50 focus:outline-none focus:ring-2 focus:ring-yellow-400"
                 />
               </div>
             </div>
 
             <div>
               <label
-                class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5"
+                class="block text-xs font-bold uppercase tracking-wider text-orange-200 mb-1.5"
                 >Teks Pertanyaan / Instruksi
-                <span class="text-slate-400 font-normal"
+                <span class="text-orange-200/65 font-normal"
                   >(Opsional — boleh kosong jika soal sudah ada di gambar)</span
                 ></label
               >
               <textarea
                 id="q-text"
                 rows="2"
-                placeholder="Contoh: Jelaskan peristiwa sejarah pada gambar di atas..."
-                class="w-full rounded-2xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                placeholder="Contoh: Apa nama benda / peristiwa pada gambar di atas?"
+                class="w-full rounded-2xl bg-black/35 border border-orange-300/25 px-4 py-2.5 text-sm text-white placeholder-orange-200/45 focus:outline-none focus:ring-2 focus:ring-yellow-400"
               ></textarea>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
-                  class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5"
-                  >Durasi Timer</label
+                  class="block text-xs font-bold uppercase tracking-wider text-orange-200 mb-1.5"
+                  >Durasi Timer (Auto-Next)</label
                 >
                 <select
                   id="q-timer"
-                  class="w-full rounded-xl bg-slate-800 border border-white/20 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                  class="w-full rounded-xl bg-red-900 border border-orange-300/30 px-3.5 py-2.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
                 >
+                  <option value="10">10 Detik</option>
                   <option value="15">15 Detik</option>
+                  <option value="20">20 Detik</option>
                   <option value="30" selected>30 Detik</option>
                   <option value="45">45 Detik</option>
                   <option value="60">60 Detik</option>
                   <option value="90">90 Detik</option>
                   <option value="120">120 Detik</option>
-                  <option value="0">Tanpa Batas (Stop Manual)</option>
                 </select>
               </div>
               <div>
                 <label
-                  class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5"
-                  >Poin Maksimal</label
+                  class="block text-xs font-bold uppercase tracking-wider text-orange-200 mb-1.5"
+                  >Poin Maksimal (Jika Benar & Tercepat)</label
                 >
                 <input
                   type="number"
@@ -648,28 +663,54 @@
                   min="10"
                   max="10000"
                   step="10"
-                  value="100"
+                  value="1000"
                   required
-                  class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                  class="w-full rounded-xl bg-black/35 border border-orange-300/25 px-4 py-2.5 text-sm font-bold text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400"
                 />
               </div>
             </div>
 
-            <div>
-              <label
-                class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5"
-                >Kata Kunci / Referensi Jawaban (Opsional, pisahkan koma)</label
-              >
-              <input
-                type="text"
-                id="q-keywords"
-                placeholder="Contoh: borobudur, magelang, jawa tengah"
-                class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-yellow-400"
-              />
-              <p class="text-[11px] text-slate-400 mt-1">
-                Hanya dilihat Host. Memudahkan penilaian 1-klik untuk jawaban
-                yang mengandung kata kunci.
-              </p>
+            <div
+              class="rounded-2xl bg-black/30 border border-yellow-400/30 p-4 space-y-3"
+            >
+              <div>
+                <label
+                  class="block text-xs font-extrabold uppercase tracking-wider text-yellow-300 mb-1.5"
+                  >Kata Kunci Jawaban Otomatis (Wajib, pisahkan dengan koma)</label
+                >
+                <input
+                  type="text"
+                  id="q-keywords"
+                  required
+                  placeholder="Contoh: borobudur, candi borobudur, magelang"
+                  class="w-full rounded-xl bg-black/40 border border-yellow-400/35 px-4 py-2.5 text-sm text-white placeholder-orange-200/45 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                />
+                <p class="text-[11px] text-orange-200/80 mt-1">
+                  Tidak peka huruf besar/kecil atau tanda baca. Bisa masukkan
+                  beberapa variasi/sinonim jawaban benar.
+                </p>
+              </div>
+
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider text-orange-200 mb-1.5"
+                  >Aturan Koreksi Kata Kunci</label
+                >
+                <select
+                  id="q-match-mode"
+                  class="w-full rounded-xl bg-red-900 border border-orange-300/30 px-3.5 py-2 text-xs sm:text-sm font-bold text-white focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                >
+                  <option value="any" selected>
+                    Cocok Salah Satu Kata Kunci = Benar (Disarankan untuk sinonim/variasi)
+                  </option>
+                  <option value="all">
+                    Harus Mengandung Semua Kata Kunci = Benar
+                  </option>
+                  <option value="proportional">
+                    Proporsional (Semakin banyak kata kunci cocok, poin makin besar)
+                  </option>
+                </select>
+              </div>
             </div>
 
             <div class="flex justify-end gap-3 pt-2">
@@ -682,7 +723,7 @@
               </button>
               <button
                 type="submit"
-                class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-indigo-950 font-black text-sm shadow-lg hover:brightness-110 transition"
+                class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-red-950 font-black text-sm shadow-lg hover:brightness-110 transition"
               >
                 Simpan Soal
               </button>
@@ -700,23 +741,23 @@
           <div class="lg:col-span-8 text-center lg:text-left space-y-5">
             <div>
               <p
-                class="text-xs font-extrabold uppercase tracking-widest text-cyan-300 mb-1.5"
+                class="text-xs font-extrabold uppercase tracking-widest text-yellow-300 mb-1.5"
               >
-                PIN Room Kuis Live
+                PIN Room Kuis-IKTE Live
               </p>
               <div
                 class="flex flex-wrap items-center justify-center lg:justify-start gap-4"
               >
                 <div
                   id="host-room-code"
-                  class="text-5xl sm:text-7xl font-black tracking-[0.2em] text-yellow-400 bg-slate-950/70 px-7 py-3.5 rounded-3xl border-2 border-yellow-400/50 shadow-2xl select-all"
+                  class="text-5xl sm:text-7xl font-black tracking-[0.2em] text-yellow-300 bg-black/50 px-7 py-3.5 rounded-3xl border-2 border-yellow-400/60 shadow-2xl select-all"
                 >
                   ------
                 </div>
                 <div class="flex flex-col gap-2">
                   <button
                     id="btn-copy-player-link"
-                    class="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
+                    class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
                   >
                     <i class="fa-solid fa-link"></i> Salin Link Khusus Pemain
                   </button>
@@ -734,20 +775,20 @@
               class="flex flex-wrap items-center justify-center lg:justify-start gap-3"
             >
               <div
-                class="px-4 py-2 rounded-xl bg-slate-950/60 border border-white/10 font-bold text-sm flex items-center gap-2"
+                class="px-4 py-2 rounded-xl bg-black/40 border border-orange-300/20 font-bold text-sm flex items-center gap-2"
               >
-                <i class="fa-solid fa-users text-emerald-400"></i>
+                <i class="fa-solid fa-users text-yellow-400"></i>
                 <span id="host-player-count">0</span> Peserta Masuk
               </div>
               <div
-                class="px-4 py-2 rounded-xl bg-slate-950/60 border border-white/10 font-bold text-sm flex items-center gap-2"
+                class="px-4 py-2 rounded-xl bg-black/40 border border-orange-300/20 font-bold text-sm flex items-center gap-2"
               >
-                <i class="fa-solid fa-layer-group text-yellow-400"></i>
-                <span id="host-question-count">0</span> Soal
+                <i class="fa-solid fa-layer-group text-orange-400"></i>
+                <span id="host-question-count">0</span> Soal (Auto-Next)
               </div>
               <button
                 id="btn-start-quiz"
-                class="px-8 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-indigo-950 font-black text-base shadow-2xl transition transform hover:scale-105"
+                class="px-8 py-3 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:from-yellow-300 hover:to-orange-400 text-red-950 font-black text-base shadow-2xl transition transform hover:scale-105"
               >
                 <i class="fa-solid fa-play mr-2"></i> Mulai Kuis!
               </button>
@@ -759,8 +800,8 @@
             class="lg:col-span-4 flex flex-col items-center justify-center bg-white rounded-3xl p-4 shadow-2xl mx-auto"
           >
             <div id="lobby-qrcode" class="p-1"></div>
-            <p class="text-slate-900 text-xs font-extrabold mt-2">
-              Scan QR untuk Gabung
+            <p class="text-red-950 text-xs font-extrabold mt-2">
+              Scan QR untuk Gabung Kuis-IKTE
             </p>
           </div>
         </div>
@@ -769,7 +810,7 @@
         <div class="glass-card rounded-3xl p-5 sm:p-6">
           <div class="flex items-center justify-between mb-4">
             <h3
-              class="text-xs font-extrabold uppercase tracking-wider text-indigo-300"
+              class="text-xs font-extrabold uppercase tracking-wider text-orange-200"
             >
               Peserta di Lobby (Klik ikon silang untuk mengeluarkan)
             </h3>
@@ -778,53 +819,75 @@
             id="host-lobby-players"
             class="flex flex-wrap gap-2.5 min-h-[72px] items-start"
           >
-            <p class="text-indigo-300/70 text-sm italic">
+            <p class="text-orange-200/70 text-sm italic">
               Menunggu peserta bergabung...
             </p>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 5. HOST LIVE: FASE 2 — SOAL AKTIF (PROYEKTOR) ==================== -->
-      <section id="view-host-question" class="hidden space-y-4">
+      <!-- ==================== 5. HOST LIVE: FASE 2 — SOAL AKTIF (PROYEKTOR AUTO-NEXT) ==================== -->
+      <section id="view-host-question" class="hidden space-y-4 relative">
+        <!-- Overlay Transisi Singkat Saat Menghitung Skor -->
+        <div
+          id="hq-transition-overlay"
+          class="hidden fixed inset-0 z-50 bg-red-950/90 backdrop-blur-md flex-col items-center justify-center text-center p-6"
+        >
+          <div
+            class="w-20 h-20 rounded-full bg-yellow-400/20 border-2 border-yellow-400 flex items-center justify-center text-4xl text-yellow-300 mb-4 animate-bounce"
+          >
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <h2 id="hq-transition-text" class="text-3xl sm:text-4xl font-black text-white">
+            Waktu Habis!
+          </h2>
+          <p class="text-orange-200 text-sm sm:text-base mt-2">
+            Menghitung skor otomatis & lanjut ke soal berikutnya...
+          </p>
+        </div>
+
         <div
           class="flex flex-wrap items-center justify-between gap-3 glass-card px-5 py-3 rounded-2xl"
         >
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 flex-wrap">
             <span
               id="hq-number"
-              class="px-3.5 py-1.5 rounded-xl bg-yellow-400 text-indigo-950 font-black text-sm"
+              class="px-3.5 py-1.5 rounded-xl bg-yellow-400 text-red-950 font-black text-sm"
               >Soal 1 / 2</span
             >
-            <span class="text-xs font-bold text-indigo-200"
+            <span class="text-xs font-bold text-orange-100"
               >PIN:
               <strong id="hq-room-code" class="text-white">------</strong></span
             >
+            <span
+              class="px-2.5 py-1 rounded-lg bg-orange-500/25 border border-orange-400/40 text-yellow-200 text-[11px] font-bold"
+            >
+              <i class="fa-solid fa-forward-fast mr-1"></i> Auto-Next Aktif
+            </span>
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
             <div
-              class="px-4 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-extrabold text-sm"
+              class="px-4 py-1.5 rounded-xl bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 font-extrabold text-sm"
             >
               <i class="fa-solid fa-paper-plane mr-1.5"></i>
               <span id="hq-answered-count">0</span> /
               <span id="hq-total-players">0</span> Sudah Menjawab
             </div>
             <button
-              id="btn-close-answers"
-              class="px-5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-sm shadow-lg transition"
+              id="btn-skip-next-question"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg transition"
             >
-              Akhiri Waktu & Nilai Jawaban
-              <i class="fa-solid fa-gavel ml-1.5"></i>
+              Lanjut Sekarang <i class="fa-solid fa-forward ml-1.5"></i>
             </button>
           </div>
         </div>
 
         <!-- Progress Bar Timer -->
-        <div class="w-full bg-white/10 h-2.5 rounded-full overflow-hidden">
+        <div class="w-full bg-black/40 h-3 rounded-full overflow-hidden border border-orange-300/15">
           <div
             id="hq-timer-bar"
-            class="h-full bg-gradient-to-r from-emerald-400 via-yellow-400 to-rose-500 transition-all duration-300"
+            class="h-full bg-gradient-to-r from-yellow-300 via-orange-500 to-red-600 transition-all duration-300"
             style="width: 100%"
           ></div>
         </div>
@@ -834,14 +897,14 @@
           <!-- Gambar Besar (Klik untuk Zoom Penuh) -->
           <div
             id="hq-image-card"
-            class="lg:col-span-8 glass-card rounded-3xl p-4 flex items-center justify-center min-h-[320px] sm:min-h-[440px] bg-slate-950/50 relative group cursor-zoom-in overflow-hidden"
+            class="lg:col-span-8 glass-card rounded-3xl p-4 flex items-center justify-center min-h-[320px] sm:min-h-[440px] bg-black/40 relative group cursor-zoom-in overflow-hidden"
           >
             <div
               id="hq-image-container"
               class="w-full flex items-center justify-center"
             ></div>
             <span
-              class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/70 text-white text-xs font-bold opacity-0 group-hover:opacity-100 transition pointer-events-none"
+              class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/75 text-white text-xs font-bold opacity-0 group-hover:opacity-100 transition pointer-events-none"
             >
               <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Klik untuk
               Zoom Penuh
@@ -852,7 +915,7 @@
           <div class="lg:col-span-4 flex flex-col gap-4">
             <div class="glass-card rounded-3xl p-6 text-center">
               <p
-                class="text-xs font-bold uppercase tracking-widest text-cyan-300 mb-1"
+                class="text-xs font-bold uppercase tracking-widest text-orange-200 mb-1"
               >
                 Sisa Waktu
               </p>
@@ -862,6 +925,9 @@
               >
                 30
               </div>
+              <p class="text-[11px] text-orange-200/80 mt-2">
+                Otomatis pindah saat waktu 0
+              </p>
             </div>
 
             <div
@@ -869,7 +935,7 @@
             >
               <div>
                 <p
-                  class="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2"
+                  class="text-xs font-bold uppercase tracking-widest text-yellow-300 mb-2"
                 >
                   Instruksi / Pertanyaan
                 </p>
@@ -879,113 +945,31 @@
                 ></h2>
               </div>
               <div
-                class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold"
+                class="mt-4 pt-3 border-t border-orange-300/20 flex items-center justify-between text-xs font-bold"
               >
                 <span
                   id="hq-max-points-badge"
                   class="px-3 py-1 rounded-lg bg-yellow-400/20 text-yellow-300"
-                  >Maks. 100 Poin</span
+                  >Maks. 1000 Poin</span
                 >
-                <span class="text-indigo-300">Jawaban Esai</span>
+                <span class="text-orange-200">Koreksi & Skor Otomatis</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 6. HOST LIVE: FASE 3 — PENILAIAN ESAI CEPAT ==================== -->
-      <section id="view-host-grading" class="hidden space-y-5">
-        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
-          <div
-            class="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-          >
-            <div>
-              <span
-                class="inline-block px-3 py-1 rounded-lg bg-amber-400/20 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider mb-1.5"
-                >Penilaian Esai Cepat</span
-              >
-              <h2
-                id="hg-question-text"
-                class="text-lg sm:text-xl font-black text-white"
-              ></h2>
-              <p
-                id="hg-keywords-info"
-                class="text-xs text-emerald-300 mt-1"
-              ></p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                id="btn-auto-grade-keywords"
-                class="hidden px-4 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-400/40 text-emerald-200 text-xs font-extrabold transition"
-              >
-                <i class="fa-solid fa-wand-magic-sparkles mr-1.5"></i> Beri Poin
-                Penuh ke Semua Cocok Kata Kunci
-              </button>
-              <button
-                id="btn-apply-grades"
-                class="px-6 py-3 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-indigo-950 font-black text-sm shadow-xl transition"
-              >
-                Tampilkan Klasemen <i class="fa-solid fa-trophy ml-1.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Bar Filter & Pencarian -->
-          <div
-            class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-white/10"
-          >
-            <div class="flex flex-wrap gap-2">
-              <button
-                class="grade-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950"
-                data-filter="all"
-              >
-                Semua (<span id="count-filter-all">0</span>)
-              </button>
-              <button
-                class="grade-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20"
-                data-filter="ungraded"
-              >
-                Belum Dinilai (<span id="count-filter-ungraded">0</span>)
-              </button>
-              <button
-                class="grade-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20"
-                data-filter="graded"
-              >
-                Sudah Dinilai (<span id="count-filter-graded">0</span>)
-              </button>
-            </div>
-            <div class="relative sm:w-64">
-              <i
-                class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"
-              ></i>
-              <input
-                type="text"
-                id="hg-search-input"
-                placeholder="Cari nama atau jawaban..."
-                class="w-full rounded-xl bg-slate-950/60 border border-white/15 pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
-              />
-            </div>
-          </div>
-        </div>
-
-        <!-- Daftar Kartu Jawaban -->
-        <div
-          id="hg-answers-list"
-          class="grid grid-cols-1 md:grid-cols-2 gap-4"
-        ></div>
-      </section>
-
-      <!-- ==================== 7. HOST LIVE: FASE 4 — KLASEMEN & PODIUM ==================== -->
+      <!-- ==================== 6. HOST LIVE: PODIUM & KLASEMEN AKHIR ==================== -->
       <section id="view-host-leaderboard" class="hidden space-y-6">
         <div class="text-center space-y-1.5">
           <span
             id="hl-badge"
-            class="inline-block px-4 py-1.5 rounded-full bg-yellow-400/20 border border-yellow-400/40 text-yellow-300 text-xs font-extrabold uppercase tracking-widest"
+            class="inline-block px-4 py-1.5 rounded-full bg-yellow-400/20 border border-yellow-400/50 text-yellow-300 text-xs font-extrabold uppercase tracking-widest"
           >
-            Klasemen Sementara
+            KUIS-IKTE SELESAI — PODIUM JUARA
           </span>
-          <h2 id="hl-title" class="text-3xl sm:text-5xl font-black">
-            Top 10 Peringkat
+          <h2 id="hl-title" class="text-3xl sm:text-5xl font-black text-white">
+            Selamat Para Juara!
           </h2>
         </div>
 
@@ -1000,13 +984,13 @@
           <div class="flex items-center justify-between mb-4">
             <h3
               id="hl-list-title"
-              class="text-xs font-extrabold uppercase tracking-wider text-indigo-300"
+              class="text-xs font-extrabold uppercase tracking-wider text-orange-200"
             >
               Top 10 Peserta
             </h3>
             <button
               id="btn-toggle-all-ranks"
-              class="hidden text-xs font-bold text-cyan-300 hover:underline"
+              class="hidden text-xs font-bold text-yellow-300 hover:underline"
             >
               Lihat Semua Peserta
             </button>
@@ -1020,91 +1004,96 @@
         <!-- Tombol Aksi Host -->
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <button
-            id="btn-next-question"
-            class="px-8 py-4 rounded-2xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-indigo-950 font-black text-base sm:text-lg shadow-2xl transition"
-          >
-            Soal Berikutnya <i class="fa-solid fa-forward ml-2"></i>
-          </button>
-          <button
             id="btn-export-csv"
-            class="hidden px-6 py-4 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-base shadow-xl transition"
+            class="px-6 py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:brightness-110 text-red-950 font-black text-base shadow-xl transition"
           >
             <i class="fa-solid fa-file-csv mr-2"></i> Unduh Rekap Nilai (CSV)
           </button>
           <button
             id="btn-finish-to-dashboard"
-            class="hidden px-6 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-base transition"
+            class="px-6 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-base transition"
           >
             <i class="fa-solid fa-house mr-2"></i> Kembali ke Dashboard Host
           </button>
         </div>
       </section>
 
-      <!-- ==================== 8. PEMAIN: LOBBY TUNGGU ==================== -->
+      <!-- ==================== 7. PEMAIN: LOBBY TUNGGU ==================== -->
       <section
         id="view-player-lobby"
         class="hidden flex flex-col items-center justify-center min-h-[70vh] text-center"
       >
         <div
-          class="glass-card rounded-3xl p-8 max-w-md w-full space-y-5 border-2 border-emerald-400/40"
+          class="glass-card rounded-3xl p-8 max-w-md w-full space-y-5 border-2 border-yellow-400/45"
         >
           <div
-            class="w-20 h-20 rounded-full bg-emerald-400/20 border-2 border-emerald-400 flex items-center justify-center text-4xl text-emerald-300 mx-auto animate-bounce"
+            class="w-20 h-20 rounded-full bg-yellow-400/20 border-2 border-yellow-400 flex items-center justify-center text-4xl text-yellow-300 mx-auto animate-bounce"
           >
             <i class="fa-solid fa-check"></i>
           </div>
           <div>
             <p
-              class="text-xs font-extrabold uppercase tracking-widest text-emerald-300"
+              class="text-xs font-extrabold uppercase tracking-widest text-yellow-300"
             >
               Kamu Sudah Masuk!
             </p>
             <h2
               id="pl-my-name"
-              class="text-3xl font-black text-yellow-400 mt-1"
+              class="text-3xl font-black text-white mt-1"
             >
               Peserta
             </h2>
-            <p class="text-sm text-indigo-200 mt-2">
+            <p class="text-sm text-orange-100 mt-2">
               PIN Room
-              <strong id="pl-room-code" class="text-white">------</strong>
+              <strong id="pl-room-code" class="text-yellow-300">------</strong>
               &bull; Menunggu Host memulai kuis...
             </p>
           </div>
-          <div class="bg-slate-950/50 rounded-2xl p-4 text-xs text-indigo-200">
-            <i class="fa-solid fa-users text-cyan-400 mr-1.5"></i>
+          <div class="bg-black/40 rounded-2xl p-4 text-xs text-orange-100">
+            <i class="fa-solid fa-users text-yellow-400 mr-1.5"></i>
             <strong id="pl-total-count" class="text-white">1</strong> peserta
             sudah bergabung di room ini.
           </div>
         </div>
       </section>
 
-      <!-- ==================== 9. PEMAIN: LAYAR MENJAWAB (HP) ==================== -->
+      <!-- ==================== 8. PEMAIN: LAYAR MENJAWAB (HP) ==================== -->
       <section
         id="view-player-question"
         class="hidden max-w-xl mx-auto space-y-4"
       >
         <div
-          class="flex items-center justify-between glass-card px-4 py-3 rounded-2xl"
+          class="flex items-center justify-between gap-2 glass-card px-4 py-3 rounded-2xl"
         >
           <span
             id="pq-number"
-            class="px-3 py-1 rounded-xl bg-yellow-400 text-indigo-950 font-black text-xs sm:text-sm"
+            class="px-3 py-1 rounded-xl bg-yellow-400 text-red-950 font-black text-xs sm:text-sm"
             >Soal 1 / 2</span
           >
+          <span
+            class="px-3 py-1 rounded-xl bg-black/40 border border-orange-300/25 text-orange-100 font-bold text-xs"
+          >
+            Skor: <strong id="pq-live-score" class="text-yellow-300">0</strong>
+          </span>
           <div
-            class="flex items-center gap-2 font-black text-lg text-yellow-300 tabular-nums"
+            class="flex items-center gap-1.5 font-black text-lg text-yellow-300 tabular-nums"
           >
             <i class="fa-regular fa-clock"></i>
-            <span id="pq-timer-text">30</span>
+            <span id="pq-timer-text">30s</span>
           </div>
         </div>
+
+        <!-- Banner Hasil Soal Sebelumnya -->
+        <div
+          id="pq-prev-feedback"
+          class="hidden rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-between"
+        ></div>
 
         <!-- Gambar (Hanya jika diaktifkan Host) & Teks Soal -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <div
             id="pq-image-wrapper"
-            class="rounded-2xl overflow-hidden bg-slate-950/60 flex items-center justify-center"
+            class="rounded-2xl overflow-hidden bg-black/40 flex items-center justify-center"
           ></div>
           <h3
             id="pq-question-text"
@@ -1119,25 +1108,25 @@
         >
           <label
             for="pq-answer-input"
-            class="block text-xs font-extrabold uppercase tracking-wider text-emerald-300"
+            class="block text-xs font-extrabold uppercase tracking-wider text-yellow-300"
             >Jawaban Esaimu:</label
           >
           <textarea
             id="pq-answer-input"
-            rows="4"
+            rows="3"
             maxlength="600"
-            placeholder="Ketik jawabanmu di sini..."
-            class="w-full rounded-2xl bg-slate-950/60 border border-white/20 p-4 text-white text-base placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+            placeholder="Ketik jawaban secepat & setepat mungkin..."
+            class="w-full rounded-2xl bg-black/45 border border-orange-300/25 p-4 text-white text-base placeholder-orange-200/45 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           ></textarea>
           <div
-            class="flex items-center justify-between text-xs text-indigo-300"
+            class="flex items-center justify-between text-xs text-orange-200"
           >
             <span id="pq-char-count">0 / 600 karakter</span>
-            <span>Jawaban tercepat tercatat otomatis</span>
+            <span>Makin cepat & benar, makin besar poin!</span>
           </div>
           <button
             id="btn-submit-answer"
-            class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 hover:from-emerald-300 hover:to-teal-400 text-indigo-950 font-black text-lg shadow-xl transition"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 hover:brightness-110 text-red-950 font-black text-lg shadow-xl transition disabled:opacity-50"
           >
             <i class="fa-solid fa-paper-plane mr-2"></i> Kirim Jawaban
           </button>
@@ -1146,21 +1135,21 @@
         <!-- Status Terkirim -->
         <div
           id="pq-submitted-box"
-          class="hidden glass-card rounded-3xl p-7 text-center space-y-3 border-2 border-emerald-400/50"
+          class="hidden glass-card rounded-3xl p-7 text-center space-y-3 border-2 border-yellow-400/50"
         >
           <div
-            class="w-16 h-16 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center text-3xl mx-auto"
+            class="w-16 h-16 rounded-full bg-yellow-400/20 text-yellow-300 flex items-center justify-center text-3xl mx-auto"
           >
             <i class="fa-solid fa-circle-check"></i>
           </div>
-          <h3 class="text-2xl font-black text-emerald-300">
+          <h3 class="text-2xl font-black text-yellow-300">
             Jawaban Terkirim!
           </h3>
-          <p class="text-sm text-indigo-200">
-            Menunggu peserta lain dan penilaian dari Host...
+          <p id="pq-submitted-speed" class="text-xs font-bold text-orange-200">
+            Tercatat otomatis • Menunggu waktu habis untuk lanjut soal berikutnya...
           </p>
-          <div class="bg-slate-950/60 rounded-2xl p-3.5 text-left">
-            <p class="text-[11px] font-bold uppercase text-indigo-300 mb-1">
+          <div class="bg-black/45 rounded-2xl p-3.5 text-left">
+            <p class="text-[11px] font-bold uppercase text-orange-200 mb-1">
               Jawabanmu:
             </p>
             <p
@@ -1171,71 +1160,53 @@
         </div>
       </section>
 
-      <!-- ==================== 10. PEMAIN: MENUNGGU PENILAIAN ==================== -->
-      <section
-        id="view-player-grading"
-        class="hidden flex flex-col items-center justify-center min-h-[65vh] text-center"
-      >
-        <div class="glass-card rounded-3xl p-8 max-w-md w-full space-y-4">
-          <div
-            class="w-20 h-20 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center text-4xl mx-auto animate-pulse"
-          >
-            <i class="fa-solid fa-scale-balanced"></i>
-          </div>
-          <h2 class="text-2xl font-black">Host Sedang Menilai Jawaban...</h2>
-          <p class="text-sm text-indigo-200">
-            Tunggu sebentar, skor dan peringkatmu akan segera tampil di sini!
-          </p>
-        </div>
-      </section>
-
-      <!-- ==================== 11. PEMAIN: HASIL & PERINGKAT PRIBADI ==================== -->
+      <!-- ==================== 9. PEMAIN: HASIL AKHIR & PERINGKAT PRIBADI ==================== -->
       <section
         id="view-player-result"
         class="hidden max-w-md mx-auto space-y-5 text-center"
       >
         <div
-          class="glass-card rounded-3xl p-7 sm:p-8 space-y-5 border-2 border-yellow-400/35"
+          class="glass-card rounded-3xl p-7 sm:p-8 space-y-5 border-2 border-yellow-400/50"
         >
           <span
             id="pr-status-badge"
             class="inline-block px-4 py-1.5 rounded-full bg-yellow-400/20 text-yellow-300 text-xs font-extrabold uppercase tracking-widest"
           >
-            Hasil Ronde Ini
+            KUIS-IKTE SELESAI — HASIL AKHIR
           </span>
 
           <div>
-            <p class="text-xs text-indigo-300 font-bold uppercase">
-              Poin Ronde Ini
+            <p class="text-xs text-orange-200 font-bold uppercase">
+              Total Skor Akumulasi
             </p>
             <div
-              id="pr-round-points"
-              class="text-5xl font-black text-emerald-400 mt-1"
+              id="pr-total-score"
+              class="text-5xl font-black text-yellow-300 mt-1"
             >
-              +0
+              0
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3 pt-2">
-            <div class="bg-slate-950/60 rounded-2xl p-4">
-              <p class="text-xs text-indigo-300 font-bold">Total Skor</p>
+            <div class="bg-black/40 rounded-2xl p-4">
+              <p class="text-xs text-orange-200 font-bold">Jawaban Benar</p>
               <p
-                id="pr-total-score"
+                id="pr-correct-count"
                 class="text-2xl font-black text-white mt-1"
               >
                 0
               </p>
             </div>
-            <div class="bg-slate-950/60 rounded-2xl p-4">
-              <p class="text-xs text-indigo-300 font-bold">Peringkatmu</p>
+            <div class="bg-black/40 rounded-2xl p-4">
+              <p class="text-xs text-orange-200 font-bold">Peringkat Akhir</p>
               <p id="pr-rank" class="text-xl font-black text-yellow-400 mt-1">
                 #-
               </p>
             </div>
           </div>
 
-          <p id="pr-footer-note" class="text-xs text-indigo-200 pt-1">
-            Bersiap untuk soal berikutnya dari Host...
+          <p id="pr-footer-note" class="text-xs text-orange-100/85 pt-1">
+            Terima kasih sudah bermain Kuis-IKTE!
           </p>
         </div>
       </section>
@@ -1262,7 +1233,7 @@
       } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
       // =========================================================================
-      // 1. KONFIGURASI FIREBASE & PATH STRICT (RULE 1, 2, 3)
+      // 1. KONFIGURASI FIREBASE & PATH PERMANEN
       // =========================================================================
       const appId =
         typeof __app_id !== "undefined" ? __app_id : "kuisgambar-studio";
@@ -1288,13 +1259,16 @@
         db = null,
         currentUser = null;
 
-      // Path Firestore mengikuti aturan keamanan platform:
-      // Private Host Quizzes: /artifacts/{appId}/users/{userId}/kg_quizzes/{quizId}
-      // Private Host Settings: /artifacts/{appId}/users/{userId}/kg_settings/host
-      // Public Live Rooms: /artifacts/{appId}/public/data/kg_rooms/{roomPin}
-      // Public Live Players: /artifacts/{appId}/public/data/kg_players/{roomPin}_{playerId}
-      // Public Live Answers: /artifacts/{appId}/public/data/kg_answers/{roomPin}_q{qIdx}_{playerId}
+      // Path Permanen Bank Soal & Pengaturan Host (tetap tersimpan meski ganti browser/perangkat, kecuali dihapus Host)
       const hostQuizzesCol = () =>
+        collection(db, "artifacts", appId, "public", "data", "kg_quizzes");
+      const hostQuizDoc = (qid) =>
+        doc(db, "artifacts", appId, "public", "data", "kg_quizzes", qid);
+      const hostSettingsDoc = () =>
+        doc(db, "artifacts", appId, "public", "data", "kg_settings", "host");
+
+      // Path Lama (untuk migrasi otomatis jika sebelumnya sudah pernah buat soal)
+      const legacyHostQuizzesCol = () =>
         collection(
           db,
           "artifacts",
@@ -1303,17 +1277,7 @@
           currentUser.uid,
           "kg_quizzes",
         );
-      const hostQuizDoc = (qid) =>
-        doc(
-          db,
-          "artifacts",
-          appId,
-          "users",
-          currentUser.uid,
-          "kg_quizzes",
-          qid,
-        );
-      const hostSettingsDoc = () =>
+      const legacyHostSettingsDoc = () =>
         doc(
           db,
           "artifacts",
@@ -1324,6 +1288,7 @@
           "host",
         );
 
+      // Path Live Room, Players, Answers
       const roomDocRef = (pin) =>
         doc(db, "artifacts", appId, "public", "data", "kg_rooms", pin);
       const playersColRef = () =>
@@ -1352,64 +1317,62 @@
         );
 
       // =========================================================================
-      // 2. PAKET KUIS CONTOH BAWAAN (2 SOAL SVG KEREN SIAP PAKAI)
+      // 2. PAKET KUIS CONTOH BAWAAN
       // =========================================================================
       const STARTER_QUIZ_PACK = {
         id: "starter_pack_1",
-        title: "Paket Contoh: Tebak Ikon & Sains",
+        title: "Paket Contoh Kuis-IKTE",
         showImageOnMobile: false,
         updatedAt: Date.now(),
         questions: [
           {
             id: "sq1",
-            text: "Apa nama candi megah yang diilustrasikan pada gambar ini, dan terletak di provinsi mana?",
+            text: "Apa nama candi megah pada gambar ini?",
             imageType: "svg",
             imageData: `<svg viewBox="0 0 900 500" class="w-full h-full max-h-[420px] rounded-2xl" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="bgSunrise" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1e1b4b"/>
-                <stop offset="55%" stop-color="#7c2d12"/>
+                <stop offset="0%" stop-color="#450a0a"/>
+                <stop offset="55%" stop-color="#9a3412"/>
                 <stop offset="100%" stop-color="#f59e0b"/>
               </linearGradient>
             </defs>
             <rect width="900" height="500" fill="url(#bgSunrise)"/>
-            <circle cx="450" cy="250" r="110" fill="#fde047" opacity="0.85"/>
-            <rect y="390" width="900" height="110" fill="#0f172a"/>
-            <!-- Siluet Candi Bertingkat & Stupa -->
-            <rect x="170" y="340" width="560" height="55" rx="4" fill="#1e293b"/>
-            <rect x="230" y="290" width="440" height="52" rx="4" fill="#334155"/>
-            <rect x="300" y="245" width="300" height="48" rx="4" fill="#1e293b"/>
-            <!-- Stupa Utama -->
-            <path d="M390 245 Q450 130 510 245 Z" fill="#0f172a"/>
-            <rect x="444" y="125" width="12" height="55" rx="4" fill="#0f172a"/>
-            <!-- Stupa Samping -->
-            <path d="M270 290 Q295 235 320 290 Z" fill="#0f172a"/>
-            <path d="M580 290 Q605 235 630 290 Z" fill="#0f172a"/>
+            <circle cx="450" cy="250" r="110" fill="#fde047" opacity="0.9"/>
+            <rect y="390" width="900" height="110" fill="#1c0a00"/>
+            <rect x="170" y="340" width="560" height="55" rx="4" fill="#2a0e05"/>
+            <rect x="230" y="290" width="440" height="52" rx="4" fill="#3f1608"/>
+            <rect x="300" y="245" width="300" height="48" rx="4" fill="#2a0e05"/>
+            <path d="M390 245 Q450 130 510 245 Z" fill="#1c0a00"/>
+            <rect x="444" y="125" width="12" height="55" rx="4" fill="#1c0a00"/>
+            <path d="M270 290 Q295 235 320 290 Z" fill="#1c0a00"/>
+            <path d="M580 290 Q605 235 630 290 Z" fill="#1c0a00"/>
           </svg>`,
             timer: 30,
-            maxPoints: 100,
-            keywords: "borobudur, jawa tengah, magelang",
+            maxPoints: 1000,
+            keywords: "borobudur, candi borobudur",
+            matchMode: "any",
           },
           {
             id: "sq2",
-            text: "Proses biologi apakah yang ditunjukkan oleh ilustrasi ini? Jelaskan singkat hasilnya!",
+            text: "Proses biologi apakah yang ditunjukkan oleh ilustrasi ini?",
             imageType: "svg",
             imageData: `<svg viewBox="0 0 900 500" class="w-full h-full max-h-[420px] rounded-2xl" xmlns="http://www.w3.org/2000/svg">
-            <rect width="900" height="500" fill="#0c4a6e"/>
+            <rect width="900" height="500" fill="#7c2d12"/>
             <circle cx="150" cy="110" r="65" fill="#facc15"/>
             <line x1="225" y1="145" x2="360" y2="215" stroke="#fde047" stroke-width="8" stroke-dasharray="14 10"/>
             <rect y="390" width="900" height="110" fill="#451a03"/>
-            <!-- Batang & Daun -->
             <rect x="440" y="220" width="20" height="175" rx="8" fill="#15803d"/>
             <ellipse cx="385" cy="275" rx="70" ry="34" transform="rotate(-25 385 275)" fill="#22c55e"/>
             <ellipse cx="515" cy="255" rx="70" ry="34" transform="rotate(25 515 255)" fill="#16a34a"/>
-            <text x="640" y="160" fill="#67e8f9" font-family="Inter, sans-serif" font-weight="900" font-size="44">O₂</text>
-            <text x="640" y="210" fill="#bae6fd" font-family="Inter, sans-serif" font-weight="700" font-size="22">+ Glukosa</text>
-            <text x="235" y="340" fill="#cbd5e1" font-family="Inter, sans-serif" font-weight="800" font-size="28">CO₂ + H₂O</text>
+            <text x="640" y="160" fill="#fef08a" font-family="Inter, sans-serif" font-weight="900" font-size="44">O₂</text>
+            <text x="640" y="210" fill="#fed7aa" font-family="Inter, sans-serif" font-weight="700" font-size="22">+ Glukosa</text>
+            <text x="235" y="340" fill="#ffedd5" font-family="Inter, sans-serif" font-weight="800" font-size="28">CO₂ + H₂O</text>
           </svg>`,
-            timer: 45,
-            maxPoints: 100,
-            keywords: "fotosintesis, oksigen, glukosa",
+            timer: 30,
+            maxPoints: 1000,
+            keywords: "fotosintesis, photosynthesis",
+            matchMode: "any",
           },
         ],
       };
@@ -1430,9 +1393,6 @@
         roomData: null,
         players: [],
         answers: [],
-        draftGrades: {}, // { [playerId]: number }
-        gradeFilter: "all", // 'all' | 'ungraded' | 'graded'
-        gradeSearch: "",
         showAllLeaderboard: false,
         timerInterval: null,
         unsubRoom: null,
@@ -1440,18 +1400,21 @@
         unsubAnswers: null,
         tempModalImage: { type: "", data: "" },
         lastRenderedQIdx: -1,
+        localQuestionReceivedAt: 0,
+        advancingForQIdx: -1,
+        confettiFired: false,
       };
 
       // =========================================================================
-      // 4. UTILITAS UI
+      // 4. UTILITAS UI & KOREKSI OTOMATIS
       // =========================================================================
       function showToast(msg, type = "info") {
         const box = document.getElementById("toast-container");
         const styles = {
-          info: "bg-indigo-900 border-indigo-400 text-white",
+          info: "bg-red-900 border-orange-400 text-white",
           success: "bg-emerald-600 border-emerald-300 text-white",
-          error: "bg-rose-600 border-rose-300 text-white",
-          warning: "bg-amber-400 border-yellow-200 text-indigo-950",
+          error: "bg-red-700 border-red-300 text-white",
+          warning: "bg-amber-400 border-yellow-200 text-red-950",
         };
         const el = document.createElement("div");
         el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold transition-all duration-300 translate-x-4 opacity-0 ${styles[type] || styles.info}`;
@@ -1499,7 +1462,7 @@
           if (!state.isPlayerOnlyLink) hostAccessBtn.classList.remove("hidden");
           subtitle.textContent = state.isPlayerOnlyLink
             ? "Mode Pemain"
-            : "Live Quiz Gambar & Esai";
+            : "Live Quiz Gambar & Esai Otomatis";
         } else {
           leaveBtn.classList.remove("hidden");
           hostAccessBtn.classList.add("hidden");
@@ -1554,15 +1517,15 @@
 
       function renderImageHTML(q, maxHeightClass = "max-h-[420px]") {
         if (!q || !q.imageData) {
-          return `<div class="p-8 text-slate-400 text-xs">Tidak ada gambar</div>`;
+          return `<div class="p-8 text-orange-200/70 text-xs">Tidak ada gambar</div>`;
         }
         if (q.imageType === "svg") return q.imageData;
-        return `<img src="${q.imageData}" alt="Gambar Soal" class="w-full ${maxHeightClass} object-contain rounded-2xl shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/900x500/1e1b4b/facc15?text=Gambar+Tidak+Tersedia';" />`;
+        return `<img src="${q.imageData}" alt="Gambar Soal" class="w-full ${maxHeightClass} object-contain rounded-2xl shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/900x500/450a0a/facc15?text=Gambar+Tidak+Tersedia';" />`;
       }
 
       function triggerConfetti() {
-        const colors = ["#facc15", "#34d399", "#22d3ee", "#f472b6", "#fb923c"];
-        for (let i = 0; i < 70; i++) {
+        const colors = ["#facc15", "#fb923c", "#ef4444", "#fde047", "#f97316", "#ffffff"];
+        for (let i = 0; i < 75; i++) {
           const piece = document.createElement("div");
           piece.className = "confetti-piece";
           piece.style.left = Math.random() * 100 + "vw";
@@ -1573,6 +1536,91 @@
           document.body.appendChild(piece);
           setTimeout(() => piece.remove(), 5500);
         }
+      }
+
+      // Normalisasi teks untuk koreksi otomatis kata kunci
+      function normalizeText(str) {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      function hasKeywordMatch(normAnswer, normKeyword) {
+        if (!normKeyword) return false;
+        if (normKeyword.length <= 2) {
+          const escaped = normKeyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          return new RegExp(`(^|\\s)${escaped}($|\\s)`).test(normAnswer);
+        }
+        return normAnswer.includes(normKeyword);
+      }
+
+      // Mesin Koreksi & Skor Otomatis (Kebenaran Kata Kunci + Kecepatan Kirim)
+      function evaluateAnswer(ansObj, q, questionStartedAt) {
+        const maxPoints = Number(q.maxPoints) || 1000;
+        const durationSec = Number(q.timer) || 30;
+        const durationMs = durationSec * 1000;
+
+        if (!ansObj || !ansObj.answerText) {
+          return { isCorrect: false, points: 0, responseTimeMs: durationMs };
+        }
+
+        const normAns = normalizeText(ansObj.answerText);
+        const keywords = String(q.keywords || "")
+          .split(",")
+          .map((k) => normalizeText(k))
+          .filter(Boolean);
+
+        if (!normAns || keywords.length === 0) {
+          return { isCorrect: false, points: 0, responseTimeMs: durationMs };
+        }
+
+        const matchedCount = keywords.filter((kw) =>
+          hasKeywordMatch(normAns, kw),
+        ).length;
+        const mode = q.matchMode || "any";
+
+        let accuracy = 0;
+        if (mode === "all") {
+          accuracy = matchedCount === keywords.length ? 1 : 0;
+        } else if (mode === "proportional") {
+          accuracy = matchedCount / keywords.length;
+        } else {
+          accuracy = matchedCount > 0 ? 1 : 0;
+        }
+
+        if (accuracy <= 0) {
+          return { isCorrect: false, points: 0, responseTimeMs: durationMs };
+        }
+
+        // Gunakan waktu respon dari HP peserta agar kebal perbedaan jam antar perangkat
+        let responseTimeMs =
+          typeof ansObj.responseTimeMs === "number" && ansObj.responseTimeMs >= 0
+            ? ansObj.responseTimeMs
+            : Math.max(
+                0,
+                (ansObj.submittedAt || Date.now()) -
+                  (questionStartedAt || Date.now()),
+              );
+
+        responseTimeMs = Math.min(durationMs, Math.max(0, responseTimeMs));
+
+        // 50% poin dasar kebenaran + 50% bonus kecepatan pengiriman
+        const speedRatio = Math.max(
+          0,
+          Math.min(1, 1 - responseTimeMs / durationMs),
+        );
+        const speedMultiplier = 0.5 + 0.5 * speedRatio;
+        const points = Math.round(maxPoints * accuracy * speedMultiplier);
+
+        return {
+          isCorrect: true,
+          points,
+          responseTimeMs,
+        };
       }
 
       // Kompresi Gambar Canvas (lebar maks 900px, JPEG 0.75)
@@ -1607,29 +1655,69 @@
       }
 
       // =========================================================================
-      // 5. DASHBOARD HOST & PENYIMPANAN PAKET KUIS DI FIRESTORE
+      // 5. DASHBOARD HOST & PENYIMPANAN PERMANEN PAKET KUIS DI FIRESTORE
       // =========================================================================
       async function loadHostData() {
         if (!currentUser || !db) return;
         try {
+          // Ambil PIN Host permanen (dengan fallback migrasi dari path lama)
           const setSnap = await getDoc(hostSettingsDoc());
           if (setSnap.exists() && setSnap.data().hostPin) {
             state.hostPin = setSnap.data().hostPin;
+          } else {
+            try {
+              const oldSet = await getDoc(legacyHostSettingsDoc());
+              if (oldSet.exists() && oldSet.data().hostPin) {
+                state.hostPin = oldSet.data().hostPin;
+                await setDoc(hostSettingsDoc(), { hostPin: state.hostPin });
+              }
+            } catch {}
           }
+
+          // Ambil semua paket soal permanen
           const qSnap = await getDocs(hostQuizzesCol());
-          const packs = [];
+          const packMap = new Map();
           qSnap.forEach((d) => {
             const data = d.data();
             let questions = [];
             try {
               questions = JSON.parse(data.questionsJson || "[]");
             } catch {}
-            packs.push({ ...data, questions });
+            packMap.set(data.id || d.id, { ...data, id: data.id || d.id, questions });
           });
-          if (packs.length === 0) {
+
+          // Migrasi otomatis soal lama (jika pernah dibuat sebelum update ini)
+          try {
+            const legacySnap = await getDocs(legacyHostQuizzesCol());
+            for (const d of legacySnap.docs) {
+              const data = d.data();
+              const id = data.id || d.id;
+              if (!packMap.has(id)) {
+                let questions = [];
+                try {
+                  questions = JSON.parse(data.questionsJson || "[]");
+                } catch {}
+                const migrated = { ...data, id, questions };
+                await saveQuizPackToFirestore(migrated);
+                packMap.set(id, migrated);
+              }
+            }
+          } catch {}
+
+          const packs = Array.from(packMap.values());
+          // Hanya isi paket contoh jika belum pernah ada paket & belum pernah dihapus semua
+          const metaSnap = await getDoc(hostSettingsDoc());
+          const initializedStarter = metaSnap.exists() && metaSnap.data().starterSeeded;
+          if (packs.length === 0 && !initializedStarter) {
             await saveQuizPackToFirestore(STARTER_QUIZ_PACK);
+            await setDoc(
+              hostSettingsDoc(),
+              { hostPin: state.hostPin, starterSeeded: true },
+              { merge: true },
+            );
             packs.push(JSON.parse(JSON.stringify(STARTER_QUIZ_PACK)));
           }
+
           packs.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
           state.quizPacks = packs;
         } catch (err) {
@@ -1649,11 +1737,40 @@
         });
       }
 
+      async function syncEditingQuizToCloud(silent = true) {
+        if (!state.editingQuiz) return;
+        state.editingQuiz.title =
+          document.getElementById("editor-quiz-title").value.trim() ||
+          "Paket Kuis Tanpa Judul";
+        state.editingQuiz.updatedAt = Date.now();
+        try {
+          await saveQuizPackToFirestore(state.editingQuiz);
+          const idx = state.quizPacks.findIndex(
+            (p) => p.id === state.editingQuiz.id,
+          );
+          if (idx >= 0) {
+            state.quizPacks[idx] = JSON.parse(
+              JSON.stringify(state.editingQuiz),
+            );
+          } else {
+            state.quizPacks.unshift(
+              JSON.parse(JSON.stringify(state.editingQuiz)),
+            );
+          }
+          if (!silent) {
+            showToast("Paket kuis tersimpan permanen di Firestore!", "success");
+          }
+        } catch (err) {
+          console.error("Gagal auto-save:", err);
+          showToast("Gagal menyimpan perubahan ke server.", "error");
+        }
+      }
+
       function renderQuizPacksDashboard() {
         const grid = document.getElementById("quiz-packs-grid");
         grid.innerHTML = "";
         if (state.quizPacks.length === 0) {
-          grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-10 text-center text-indigo-200">Belum ada paket kuis. Klik <b>Buat Paket Kuis Baru</b>.</div>`;
+          grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-10 text-center text-orange-100">Belum ada paket kuis. Klik <b>Buat Paket Kuis Baru</b> untuk membuat soal pertamamu.</div>`;
           return;
         }
 
@@ -1661,25 +1778,25 @@
           const firstQ = pack.questions && pack.questions[0];
           const card = document.createElement("div");
           card.className =
-            "glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 hover:border-yellow-400/50 transition";
+            "glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 hover:border-yellow-400/60 transition";
           card.innerHTML = `
           <div class="space-y-3">
-            <div class="h-36 rounded-2xl bg-slate-950/60 overflow-hidden flex items-center justify-center p-1.5">
-              ${firstQ ? renderImageHTML(firstQ, "max-h-36") : '<span class="text-xs text-slate-400">Belum ada soal</span>'}
+            <div class="h-36 rounded-2xl bg-black/40 overflow-hidden flex items-center justify-center p-1.5">
+              ${firstQ ? renderImageHTML(firstQ, "max-h-36") : '<span class="text-xs text-orange-200/70">Belum ada soal</span>'}
             </div>
             <div>
               <h3 class="text-lg font-black text-white line-clamp-1">${escapeHtml(pack.title)}</h3>
-              <p class="text-xs text-indigo-300 mt-0.5">${(pack.questions || []).length} Soal &bull; ${pack.showImageOnMobile ? "Gambar di HP Aktif" : "Mode Proyektor (Hemat Sinyal)"}</p>
+              <p class="text-xs text-orange-200 mt-0.5">${(pack.questions || []).length} Soal &bull; ${pack.showImageOnMobile ? "Gambar di HP Aktif" : "Mode Proyektor (Hemat Sinyal)"}</p>
             </div>
           </div>
-          <div class="flex items-center gap-2 pt-2 border-t border-white/10">
-            <button class="btn-play-pack flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-indigo-950 font-black text-xs shadow transition" data-id="${pack.id}">
+          <div class="flex items-center gap-2 pt-2 border-t border-orange-300/15">
+            <button class="btn-play-pack flex-1 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-red-950 font-black text-xs shadow transition hover:brightness-110" data-id="${pack.id}">
               <i class="fa-solid fa-play mr-1"></i> Mulai Live
             </button>
             <button class="btn-edit-pack px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition" data-id="${pack.id}" title="Edit Paket">
               <i class="fa-solid fa-pen"></i>
             </button>
-            <button class="btn-del-pack px-3.5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 font-bold text-xs transition" data-id="${pack.id}" title="Hapus Paket">
+            <button class="btn-del-pack px-3.5 py-2.5 rounded-xl bg-red-600/30 hover:bg-red-600/55 text-red-100 font-bold text-xs transition" data-id="${pack.id}" title="Hapus Paket">
               <i class="fa-solid fa-trash"></i>
             </button>
           </div>
@@ -1707,7 +1824,7 @@
             if (!found) return;
             const ok = await showConfirm(
               "Hapus Paket Kuis?",
-              `Paket "${found.title}" akan dihapus permanen.`,
+              `Paket "${found.title}" akan dihapus permanen dari database.`,
             );
             if (!ok) return;
             try {
@@ -1716,7 +1833,7 @@
                 (p) => p.id !== found.id,
               );
               renderQuizPacksDashboard();
-              showToast("Paket kuis dihapus.", "info");
+              showToast("Paket kuis dihapus permanen.", "info");
             } catch (err) {
               showToast("Gagal menghapus paket.", "error");
             }
@@ -1735,6 +1852,12 @@
         showView("view-host-editor");
       }
 
+      function matchModeLabel(mode) {
+        if (mode === "all") return "Cocok Semua";
+        if (mode === "proportional") return "Proporsional";
+        return "Salah Satu Cocok";
+      }
+
       function renderEditorQuestions() {
         const list = document.getElementById("editor-questions-list");
         const qs = state.editingQuiz.questions || [];
@@ -1742,7 +1865,7 @@
         list.innerHTML = "";
 
         if (qs.length === 0) {
-          list.innerHTML = `<div class="glass-card rounded-3xl p-10 text-center text-indigo-200">Belum ada soal di paket ini. Klik <b>Tambah Soal</b> untuk mulai menyusun soal gambar.</div>`;
+          list.innerHTML = `<div class="glass-card rounded-3xl p-10 text-center text-orange-100">Belum ada soal di paket ini. Klik <b>Tambah Soal</b> untuk mulai menyusun soal gambar.</div>`;
           return;
         }
 
@@ -1751,21 +1874,28 @@
           row.className =
             "glass-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row gap-4 items-center";
           row.innerHTML = `
-          <div class="w-full md:w-52 h-32 rounded-2xl bg-slate-950/60 overflow-hidden flex items-center justify-center p-1 shrink-0">
+          <div class="w-full md:w-52 h-32 rounded-2xl bg-black/40 overflow-hidden flex items-center justify-center p-1 shrink-0">
             ${renderImageHTML(q, "max-h-32")}
           </div>
           <div class="flex-1 min-w-0 w-full space-y-2">
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-lg bg-yellow-400 text-indigo-950 font-black text-xs">Soal #${idx + 1}</span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-white/10 text-cyan-300 font-bold text-xs">
-                <i class="fa-regular fa-clock mr-1"></i>${q.timer > 0 ? q.timer + " Detik" : "Tanpa Batas"}
+              <span class="px-2.5 py-0.5 rounded-lg bg-yellow-400 text-red-950 font-black text-xs">Soal #${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-white/10 text-orange-200 font-bold text-xs">
+                <i class="fa-regular fa-clock mr-1"></i>${q.timer || 30} Detik (Auto-Next)
               </span>
-              <span class="px-2.5 py-0.5 rounded-lg bg-white/10 text-emerald-300 font-bold text-xs">
-                <i class="fa-solid fa-star mr-1"></i>${q.maxPoints} Poin
+              <span class="px-2.5 py-0.5 rounded-lg bg-white/10 text-yellow-300 font-bold text-xs">
+                <i class="fa-solid fa-star mr-1"></i>Maks. ${q.maxPoints || 1000} Poin
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-orange-500/25 text-orange-100 font-bold text-[11px]">
+                ${matchModeLabel(q.matchMode)}
               </span>
             </div>
-            <p class="text-sm sm:text-base font-bold text-white break-words">${q.text ? escapeHtml(q.text) : '<span class="italic text-slate-400">(Hanya gambar tanpa teks tambahan)</span>'}</p>
-            ${q.keywords ? `<p class="text-xs text-emerald-300/90"><i class="fa-solid fa-key mr-1"></i>Kata kunci: ${escapeHtml(q.keywords)}</p>` : ""}
+            <p class="text-sm sm:text-base font-bold text-white break-words">${q.text ? escapeHtml(q.text) : '<span class="italic text-orange-200/70">(Hanya gambar tanpa teks tambahan)</span>'}</p>
+            ${
+              q.keywords
+                ? `<p class="text-xs text-yellow-300"><i class="fa-solid fa-key mr-1"></i>Kata kunci: ${escapeHtml(q.keywords)}</p>`
+                : `<p class="text-xs text-red-300 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Belum ada kata kunci! Klik Edit agar bisa dinilai otomatis.</p>`
+            }
           </div>
           <div class="flex md:flex-col items-center gap-1.5 shrink-0">
             <div class="flex gap-1.5">
@@ -1773,9 +1903,9 @@
               <button class="btn-move-down w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 text-xs disabled:opacity-30" data-idx="${idx}" ${idx === qs.length - 1 ? "disabled" : ""} title="Geser Turun"><i class="fa-solid fa-arrow-down"></i></button>
             </div>
             <div class="flex gap-1.5">
-              <button class="btn-edit-q w-8 h-8 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/40 text-cyan-200 text-xs" data-idx="${idx}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn-edit-q w-8 h-8 rounded-xl bg-amber-500/25 hover:bg-amber-500/45 text-yellow-200 text-xs" data-idx="${idx}" title="Edit"><i class="fa-solid fa-pen"></i></button>
               <button class="btn-dup-q w-8 h-8 rounded-xl bg-white/10 hover:bg-white/25 text-xs" data-idx="${idx}" title="Duplikasi"><i class="fa-regular fa-copy"></i></button>
-              <button class="btn-del-q w-8 h-8 rounded-xl bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 text-xs" data-idx="${idx}" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+              <button class="btn-del-q w-8 h-8 rounded-xl bg-red-600/30 hover:bg-red-600/55 text-red-200 text-xs" data-idx="${idx}" title="Hapus"><i class="fa-solid fa-trash"></i></button>
             </div>
           </div>
         `;
@@ -1783,31 +1913,34 @@
         });
 
         list.querySelectorAll(".btn-move-up").forEach((b) =>
-          b.addEventListener("click", () => {
+          b.addEventListener("click", async () => {
             const i = parseInt(b.dataset.idx, 10);
             if (i > 0) {
               [qs[i - 1], qs[i]] = [qs[i], qs[i - 1]];
               renderEditorQuestions();
+              await syncEditingQuizToCloud(true);
             }
           }),
         );
         list.querySelectorAll(".btn-move-down").forEach((b) =>
-          b.addEventListener("click", () => {
+          b.addEventListener("click", async () => {
             const i = parseInt(b.dataset.idx, 10);
             if (i < qs.length - 1) {
               [qs[i + 1], qs[i]] = [qs[i], qs[i + 1]];
               renderEditorQuestions();
+              await syncEditingQuizToCloud(true);
             }
           }),
         );
         list.querySelectorAll(".btn-dup-q").forEach((b) =>
-          b.addEventListener("click", () => {
+          b.addEventListener("click", async () => {
             const i = parseInt(b.dataset.idx, 10);
             const copy = JSON.parse(JSON.stringify(qs[i]));
             copy.id = generateId("q");
             qs.splice(i + 1, 0, copy);
             renderEditorQuestions();
-            showToast("Soal diduplikasi.", "info");
+            await syncEditingQuizToCloud(true);
+            showToast("Soal diduplikasi & tersimpan.", "info");
           }),
         );
         list
@@ -1822,11 +1955,13 @@
             const i = parseInt(b.dataset.idx, 10);
             const ok = await showConfirm(
               "Hapus Soal?",
-              `Soal #${i + 1} akan dihapus dari paket ini.`,
+              `Soal #${i + 1} akan dihapus permanen dari paket ini.`,
             );
             if (ok) {
               qs.splice(i, 1);
               renderEditorQuestions();
+              await syncEditingQuizToCloud(true);
+              showToast("Soal dihapus.", "info");
             }
           }),
         );
@@ -1842,9 +1977,12 @@
           document.getElementById("q-modal-title").textContent =
             `Edit Soal #${editIdx + 1}`;
           document.getElementById("q-text").value = q.text || "";
-          document.getElementById("q-timer").value = String(q.timer ?? 30);
-          document.getElementById("q-points").value = q.maxPoints || 100;
+          document.getElementById("q-timer").value = String(
+            q.timer && q.timer > 0 ? q.timer : 30,
+          );
+          document.getElementById("q-points").value = q.maxPoints || 1000;
           document.getElementById("q-keywords").value = q.keywords || "";
+          document.getElementById("q-match-mode").value = q.matchMode || "any";
           document.getElementById("q-image-url").value =
             q.imageType === "url" ? q.imageData : "";
           state.tempModalImage = { type: q.imageType, data: q.imageData };
@@ -1856,7 +1994,8 @@
             "Tambah Soal Baru";
           document.getElementById("question-form").reset();
           document.getElementById("q-timer").value = "30";
-          document.getElementById("q-points").value = 100;
+          document.getElementById("q-points").value = 1000;
+          document.getElementById("q-match-mode").value = "any";
           state.tempModalImage = { type: "", data: "" };
           preview.innerHTML = defaultDropzonePlaceholder();
         }
@@ -1866,9 +2005,9 @@
 
       function defaultDropzonePlaceholder() {
         return `
-        <i class="fa-regular fa-image text-3xl text-indigo-300/60 mb-2"></i>
-        <p class="text-xs text-indigo-200 font-semibold">Tarik & lepas gambar ke sini, klik Pilih File, atau tekan Ctrl+V</p>
-        <p class="text-[11px] text-slate-400 mt-1">Otomatis dikompres (maks. lebar 900px, JPEG)</p>
+        <i class="fa-regular fa-image text-3xl text-orange-300/70 mb-2"></i>
+        <p class="text-xs text-orange-100 font-semibold">Tarik & lepas gambar ke sini, klik Pilih File, atau tekan Ctrl+V</p>
+        <p class="text-[11px] text-orange-200/70 mt-1">Otomatis dikompres (maks. lebar 900px, JPEG)</p>
       `;
       }
 
@@ -1946,11 +2085,11 @@
             list.sort(
               (a, b) =>
                 (b.totalScore || 0) - (a.totalScore || 0) ||
+                (a.totalResponseTimeMs || 0) - (b.totalResponseTimeMs || 0) ||
                 (a.joinedAt || 0) - (b.joinedAt || 0),
             );
             state.players = list;
 
-            // Jika pemain di-kick oleh Host
             if (state.role === "player" && state.playerId) {
               const stillHere = list.some((p) => p.playerId === state.playerId);
               if (!stillHere && state.roomData) {
@@ -1989,7 +2128,7 @@
       }
 
       // =========================================================================
-      // 7. LOGIKA HOST LIVE (LOBBY, PROYEKTOR, GRADING, LEADERBOARD, CSV)
+      // 7. LOGIKA HOST LIVE (LOBBY, PROYEKTOR AUTO-NEXT, SKOR OTOMATIS, PODIUM)
       // =========================================================================
       async function launchLiveRoomFromPack(pack) {
         if (!currentUser) {
@@ -2006,6 +2145,8 @@
         const pin = generateRoomPin();
         state.role = "host";
         state.roomPin = pin;
+        state.advancingForQIdx = -1;
+        state.confettiFired = false;
 
         try {
           await setDoc(roomDocRef(pin), {
@@ -2044,6 +2185,12 @@
         return `${base}?join=${pin}`;
       }
 
+      function hideTransitionOverlay() {
+        const ov = document.getElementById("hq-transition-overlay");
+        ov.classList.add("hidden");
+        ov.classList.remove("flex");
+      }
+
       function renderHostLiveState() {
         const r = state.roomData;
         if (!r) return;
@@ -2055,6 +2202,8 @@
           clearInterval(state.timerInterval);
           state.timerInterval = null;
         }
+
+        hideTransitionOverlay();
 
         if (r.status === "lobby") {
           showView("view-host-lobby");
@@ -2069,7 +2218,7 @@
               text: buildPlayerJoinUrl(r.roomPin),
               width: 156,
               height: 156,
-              colorDark: "#0f172a",
+              colorDark: "#450a0a",
               colorLight: "#ffffff",
             });
           }
@@ -2084,85 +2233,133 @@
           document.getElementById("hq-image-container").innerHTML =
             renderImageHTML(q, "max-h-[440px]");
           document.getElementById("hq-max-points-badge").textContent =
-            `Maks. ${q.maxPoints} Poin`;
+            `Maks. ${q.maxPoints || 1000} Poin`;
           updateHostAnswersUI();
-          startHostTimer(r.questionStartedAt, q.timer);
-        } else if (r.status === "grading" && q) {
-          showView("view-host-grading");
-          document.getElementById("hg-question-text").textContent =
-            `Soal #${qIdx + 1}: ${q.text || "(Soal Gambar)"}`;
-          const autoBtn = document.getElementById("btn-auto-grade-keywords");
-          if (q.keywords) {
-            document.getElementById("hg-keywords-info").textContent =
-              `Referensi Kata Kunci: ${q.keywords}`;
-            autoBtn.classList.remove("hidden");
-          } else {
-            document.getElementById("hg-keywords-info").textContent =
-              "Tidak ada kata kunci — nilai manual dengan tombol cepat di bawah.";
-            autoBtn.classList.add("hidden");
-          }
-          state.draftGrades = {};
-          state.gradeFilter = "all";
-          state.gradeSearch = "";
-          document.getElementById("hg-search-input").value = "";
-          updateHostAnswersUI();
-        } else if (r.status === "leaderboard" || r.status === "podium") {
+          startHostTimer(r.questionStartedAt, Number(q.timer) || 30, qIdx);
+        } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-host-leaderboard");
-          const isPodium = r.status === "podium";
-          document.getElementById("hl-badge").textContent = isPodium
-            ? "KUIS SELESAI — PODIUM JUARA"
-            : `Klasemen Setelah Soal #${qIdx + 1}`;
-          document.getElementById("hl-title").textContent = isPodium
-            ? "Selamat Para Juara!"
-            : "Papan Peringkat";
-
-          const nextBtn = document.getElementById("btn-next-question");
-          const csvBtn = document.getElementById("btn-export-csv");
-          const dashBtn = document.getElementById("btn-finish-to-dashboard");
-
-          if (isPodium) {
-            nextBtn.classList.add("hidden");
-            csvBtn.classList.remove("hidden");
-            dashBtn.classList.remove("hidden");
+          document.getElementById("hl-badge").textContent =
+            "KUIS-IKTE SELESAI — PODIUM JUARA";
+          document.getElementById("hl-title").textContent =
+            "Selamat Para Juara!";
+          if (!state.confettiFired) {
+            state.confettiFired = true;
             triggerConfetti();
-          } else {
-            csvBtn.classList.add("hidden");
-            dashBtn.classList.add("hidden");
-            nextBtn.classList.remove("hidden");
-            nextBtn.innerHTML =
-              qIdx + 1 < qs.length
-                ? `Soal Berikutnya <i class="fa-solid fa-forward ml-2"></i>`
-                : `Tampilkan Podium Akhir <i class="fa-solid fa-crown ml-2"></i>`;
           }
           renderLeaderboardUI();
         }
       }
 
-      function startHostTimer(startedAt, durationSec) {
+      function startHostTimer(startedAt, durationSec, qIdx) {
         const txt = document.getElementById("hq-timer-text");
         const bar = document.getElementById("hq-timer-bar");
-        if (!durationSec || durationSec <= 0) {
-          txt.innerHTML =
-            '<span class="text-3xl sm:text-4xl text-cyan-300">Tanpa Batas</span>';
-          bar.style.width = "100%";
-          return;
-        }
+        const safeDuration = durationSec > 0 ? durationSec : 30;
+
         const tick = () => {
           const elapsed = (Date.now() - (startedAt || Date.now())) / 1000;
-          const rem = Math.max(0, Math.ceil(durationSec - elapsed));
+          const rem = Math.max(0, Math.ceil(safeDuration - elapsed));
           txt.textContent = rem;
           bar.style.width =
             Math.max(
               0,
-              Math.min(100, ((durationSec - elapsed) / durationSec) * 100),
+              Math.min(100, ((safeDuration - elapsed) / safeDuration) * 100),
             ) + "%";
-          if (rem <= 0 && state.timerInterval) {
-            clearInterval(state.timerInterval);
-            state.timerInterval = null;
+
+          if (rem <= 0) {
+            if (state.timerInterval) {
+              clearInterval(state.timerInterval);
+              state.timerInterval = null;
+            }
+            handleQuestionTimeUp(qIdx, false);
           }
         };
         tick();
-        state.timerInterval = setInterval(tick, 250);
+        state.timerInterval = setInterval(tick, 200);
+      }
+
+      // Otomatis koreksi jawaban, akumulasi skor, dan lanjut soal berikutnya tanpa klik Host
+      async function handleQuestionTimeUp(qIdx, isManualSkip = false) {
+        if (!currentUser || !state.roomData || !state.roomPin) return;
+        if (state.roomData.status !== "question") return;
+        if (state.advancingForQIdx >= qIdx) return;
+        state.advancingForQIdx = qIdx;
+
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+
+        const qs = getRoomQuestions();
+        const q = qs[qIdx];
+        const hasNext = qIdx + 1 < qs.length;
+
+        const ov = document.getElementById("hq-transition-overlay");
+        document.getElementById("hq-transition-text").textContent = hasNext
+          ? `Waktu Soal #${qIdx + 1} Habis!`
+          : "Soal Terakhir Selesai!";
+        ov.classList.remove("hidden");
+        ov.classList.add("flex");
+
+        // Jeda singkat agar kiriman jawaban di detik terakhir masuk dengan aman
+        await new Promise((res) => setTimeout(res, isManualSkip ? 350 : 1100));
+
+        try {
+          const pin = state.roomPin;
+          const startedAt = state.roomData.questionStartedAt || Date.now();
+          const roundAnswers = state.answers.filter(
+            (a) => a.questionIndex === qIdx,
+          );
+          const ansByPlayer = new Map();
+          roundAnswers.forEach((a) => ansByPlayer.set(a.playerId, a));
+
+          // Hitung & simpan skor otomatis untuk setiap peserta
+          await Promise.all(
+            state.players.map(async (p) => {
+              const ans = ansByPlayer.get(p.playerId);
+              const evalRes = evaluateAnswer(ans, q, startedAt);
+
+              await updateDoc(playerDocRef(pin, p.playerId), {
+                totalScore: (p.totalScore || 0) + evalRes.points,
+                lastRoundPoints: evalRes.points,
+                lastRoundCorrect: evalRes.isCorrect,
+                lastRoundQIdx: qIdx,
+                correctCount: (p.correctCount || 0) + (evalRes.isCorrect ? 1 : 0),
+                totalResponseTimeMs:
+                  (p.totalResponseTimeMs || 0) +
+                  (evalRes.isCorrect ? evalRes.responseTimeMs : 0),
+              });
+
+              if (ans) {
+                updateDoc(answerDocRef(pin, qIdx, p.playerId), {
+                  earnedPoints: evalRes.points,
+                  isCorrect: evalRes.isCorrect,
+                  evaluatedResponseMs: evalRes.responseTimeMs,
+                }).catch(() => {});
+              }
+            }),
+          );
+
+          // Langsung lanjut ke soal berikutnya atau Podium Akhir
+          if (hasNext) {
+            await updateDoc(roomDocRef(pin), {
+              status: "question",
+              currentQuestionIndex: qIdx + 1,
+              questionStartedAt: Date.now(),
+            });
+          } else {
+            await updateDoc(roomDocRef(pin), {
+              status: "podium",
+            });
+          }
+        } catch (err) {
+          console.error("Gagal auto-next:", err);
+          hideTransitionOverlay();
+          state.advancingForQIdx = qIdx - 1;
+          showToast(
+            "Terjadi gangguan saat menghitung skor. Klik Lanjut Sekarang.",
+            "error",
+          );
+        }
       }
 
       function updateHostPlayersUI() {
@@ -2173,14 +2370,14 @@
 
         const lobbyBox = document.getElementById("host-lobby-players");
         if (state.players.length === 0) {
-          lobbyBox.innerHTML = `<p class="text-indigo-300/70 text-sm italic">Menunggu peserta bergabung...</p>`;
+          lobbyBox.innerHTML = `<p class="text-orange-200/70 text-sm italic">Menunggu peserta bergabung...</p>`;
         } else {
           lobbyBox.innerHTML = state.players
             .map(
               (p) => `
-          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 border border-white/15 text-sm font-bold text-white">
+          <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/15 border border-orange-300/20 text-sm font-bold text-white">
             ${escapeHtml(p.name)}
-            <button class="btn-kick-player text-rose-300 hover:text-rose-400 text-xs" data-pid="${p.playerId}" title="Keluarkan">
+            <button class="btn-kick-player text-red-300 hover:text-yellow-300 text-xs" data-pid="${p.playerId}" title="Keluarkan">
               <i class="fa-solid fa-circle-xmark"></i>
             </button>
           </span>
@@ -2207,166 +2404,40 @@
       function updateHostAnswersUI() {
         if (!state.roomData) return;
         const qIdx = state.roomData.currentQuestionIndex || 0;
-        const qs = getRoomQuestions();
-        const q = qs[qIdx];
-        const roundAnswers = state.answers
-          .filter((a) => a.questionIndex === qIdx)
-          .sort((a, b) => (a.submittedAt || 0) - (b.submittedAt || 0));
-
+        const roundAnswers = state.answers.filter(
+          (a) => a.questionIndex === qIdx,
+        );
         document.getElementById("hq-answered-count").textContent =
           roundAnswers.length;
-        if (state.roomData.status === "grading" && q) {
-          renderGradingList(roundAnswers, q);
-        }
-      }
-
-      function matchesKeywords(text, keywordsStr) {
-        if (!keywordsStr || !text) return false;
-        const lower = text.toLowerCase();
-        return keywordsStr
-          .split(",")
-          .map((k) => k.trim().toLowerCase())
-          .filter(Boolean)
-          .some((k) => lower.includes(k));
-      }
-
-      function renderGradingList(roundAnswers, q) {
-        const gradedCount = roundAnswers.filter(
-          (a) => state.draftGrades[a.playerId] !== undefined,
-        ).length;
-        document.getElementById("count-filter-all").textContent =
-          roundAnswers.length;
-        document.getElementById("count-filter-graded").textContent =
-          gradedCount;
-        document.getElementById("count-filter-ungraded").textContent =
-          roundAnswers.length - gradedCount;
-
-        const filtered = roundAnswers.filter((a) => {
-          const isGraded = state.draftGrades[a.playerId] !== undefined;
-          if (state.gradeFilter === "graded" && !isGraded) return false;
-          if (state.gradeFilter === "ungraded" && isGraded) return false;
-          if (state.gradeSearch) {
-            const s = state.gradeSearch.toLowerCase();
-            if (
-              !a.playerName.toLowerCase().includes(s) &&
-              !a.answerText.toLowerCase().includes(s)
-            )
-              return false;
-          }
-          return true;
-        });
-
-        const container = document.getElementById("hg-answers-list");
-        if (filtered.length === 0) {
-          container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-8 text-center text-indigo-200 text-sm">Tidak ada jawaban yang cocok dengan filter ini.</div>`;
-          return;
-        }
-
-        const fullPts = q.maxPoints || 100;
-        const halfPts = Math.round(fullPts * 0.5);
-        container.innerHTML = "";
-
-        filtered.forEach((ans, idx) => {
-          const val = state.draftGrades[ans.playerId];
-          const isMatch = matchesKeywords(ans.answerText, q.keywords);
-          const speedSec = state.roomData.questionStartedAt
-            ? Math.max(
-                0.1,
-                (ans.submittedAt - state.roomData.questionStartedAt) / 1000,
-              ).toFixed(1)
-            : "-";
-
-          const card = document.createElement("div");
-          card.className = `glass-card rounded-2xl p-4 space-y-3 border-2 transition ${val !== undefined ? "border-emerald-400/60" : "border-white/10"}`;
-          card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 flex-wrap">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-slate-950 text-yellow-300 font-black text-xs flex items-center justify-center">#${idx + 1}</span>
-              <span class="font-extrabold text-white text-sm">${escapeHtml(ans.playerName)}</span>
-              ${isMatch ? '<span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold">Cocok Kata Kunci</span>' : ""}
-            </div>
-            <span class="text-xs text-cyan-300 font-bold"><i class="fa-solid fa-stopwatch mr-1"></i>${speedSec} dtk</span>
-          </div>
-
-          <div class="bg-slate-950/60 rounded-xl p-3.5 text-sm text-white font-medium break-words">
-            ${escapeHtml(ans.answerText)}
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button class="btn-g-quick px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${val === fullPts ? "bg-emerald-400 text-indigo-950" : "bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/40"}" data-pid="${ans.playerId}" data-pts="${fullPts}">Benar (${fullPts})</button>
-            <button class="btn-g-quick px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${val === halfPts ? "bg-amber-400 text-indigo-950" : "bg-amber-500/20 text-amber-200 hover:bg-amber-500/40"}" data-pid="${ans.playerId}" data-pts="${halfPts}">Setengah (${halfPts})</button>
-            <button class="btn-g-quick px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${val === 0 ? "bg-rose-500 text-white" : "bg-rose-500/20 text-rose-200 hover:bg-rose-500/40"}" data-pid="${ans.playerId}" data-pts="0">Salah (0)</button>
-            <div class="flex items-center gap-1.5 ml-auto">
-              <span class="text-[11px] text-indigo-300 font-bold">Kustom:</span>
-              <input type="number" min="0" max="50000" value="${val !== undefined ? val : ""}" placeholder="0" class="inp-g-custom w-16 rounded-xl bg-white/10 border border-white/20 px-2 py-1 text-xs font-black text-yellow-300 text-center focus:outline-none focus:ring-2 focus:ring-yellow-400" data-pid="${ans.playerId}" />
-            </div>
-          </div>
-        `;
-          container.appendChild(card);
-        });
-
-        container.querySelectorAll(".btn-g-quick").forEach((b) =>
-          b.addEventListener("click", () => {
-            state.draftGrades[b.dataset.pid] = parseInt(b.dataset.pts, 10);
-            renderGradingList(roundAnswers, q);
-          }),
-        );
-        container.querySelectorAll(".inp-g-custom").forEach((inp) =>
-          inp.addEventListener("change", () => {
-            const v = parseInt(inp.value, 10);
-            state.draftGrades[inp.dataset.pid] = isNaN(v) ? 0 : Math.max(0, v);
-            renderGradingList(roundAnswers, q);
-          }),
-        );
-      }
-
-      async function applyGradesAndShowLeaderboard() {
-        if (!currentUser || !state.roomData) return;
-        const pin = state.roomPin;
-        try {
-          await Promise.all(
-            state.players.map((p) => {
-              const pts = state.draftGrades[p.playerId] || 0;
-              return updateDoc(playerDocRef(pin, p.playerId), {
-                totalScore: (p.totalScore || 0) + pts,
-                lastRoundPoints: pts,
-              });
-            }),
-          );
-          await updateDoc(roomDocRef(pin), { status: "leaderboard" });
-          showToast("Skor diperbarui & Klasemen ditampilkan!", "success");
-        } catch (err) {
-          console.error("Error apply grades:", err);
-          showToast("Gagal menyimpan poin.", "error");
-        }
       }
 
       function renderLeaderboardUI() {
         const podiumBox = document.getElementById("hl-podium");
         const listBox = document.getElementById("hl-full-list");
         const toggleBtn = document.getElementById("btn-toggle-all-ranks");
+        const totalQuestions = getRoomQuestions().length;
 
         const top3 = state.players.slice(0, 3);
         const slots = [
           {
             idx: 1,
             label: "Juara 2",
-            bg: "from-slate-300 to-slate-400 text-slate-900",
+            bg: "from-orange-300 to-amber-500 text-red-950",
             h: "sm:min-h-[165px]",
             icon: "🥈",
           },
           {
             idx: 0,
             label: "Juara 1",
-            bg: "from-yellow-300 to-amber-500 text-indigo-950",
-            h: "sm:min-h-[205px]",
+            bg: "from-yellow-300 via-amber-400 to-orange-500 text-red-950",
+            h: "sm:min-h-[210px]",
             icon: "🏆",
           },
           {
             idx: 2,
             label: "Juara 3",
-            bg: "from-amber-600 to-orange-700 text-white",
-            h: "sm:min-h-[140px]",
+            bg: "from-red-600 to-orange-700 text-white",
+            h: "sm:min-h-[145px]",
             icon: "🥉",
           },
         ];
@@ -2382,6 +2453,7 @@
             <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-80">${s.label}</span>
             <h4 class="text-xl font-black mt-1 truncate max-w-full">${escapeHtml(p.name)}</h4>
             <p class="text-2xl font-black mt-1.5">${p.totalScore || 0} <span class="text-xs font-bold">poin</span></p>
+            <p class="text-[11px] font-bold opacity-80 mt-0.5">Benar ${p.correctCount || 0} / ${totalQuestions}</p>
           </div>
         `;
           })
@@ -2405,43 +2477,54 @@
             : `Top 10 Peserta (dari ${state.players.length})`;
 
         listBox.innerHTML = shown
-          .map(
-            (p, i) => `
-        <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-white/10">
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-xl bg-slate-950 text-yellow-300 font-black text-sm flex items-center justify-center">#${i + 1}</span>
-            <span class="font-bold text-white">${escapeHtml(p.name)}</span>
+          .map((p, i) => {
+            const avgSec =
+              p.correctCount > 0
+                ? (p.totalResponseTimeMs / p.correctCount / 1000).toFixed(1) +
+                  " dtk"
+                : "-";
+            return `
+        <div class="flex items-center justify-between px-4 py-3 rounded-2xl bg-black/30 border border-orange-300/15">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-red-950 border border-yellow-400/35 text-yellow-300 font-black text-sm flex items-center justify-center shrink-0">#${i + 1}</span>
+            <div class="min-w-0">
+              <p class="font-bold text-white truncate">${escapeHtml(p.name)}</p>
+              <p class="text-[11px] text-orange-200/80">Benar: ${p.correctCount || 0}/${totalQuestions} &bull; Rata-rata: ${avgSec}</p>
+            </div>
           </div>
-          <div class="flex items-center gap-3">
-            ${p.lastRoundPoints > 0 ? `<span class="text-xs font-extrabold text-emerald-300">+${p.lastRoundPoints}</span>` : ""}
-            <span class="font-black text-yellow-300 text-lg">${p.totalScore || 0}</span>
-          </div>
+          <span class="font-black text-yellow-300 text-lg shrink-0">${p.totalScore || 0}</span>
         </div>
-      `,
-          )
+      `;
+          })
           .join("");
       }
 
       function exportLeaderboardCSV() {
-        let csv = "Peringkat,Nama Peserta,Total Skor\n";
+        const totalQ = getRoomQuestions().length;
+        let csv =
+          "Peringkat,Nama Peserta,Jawaban Benar,Total Soal,Rata-rata Waktu Benar (detik),Total Skor\n";
         state.players.forEach((p, i) => {
           const safeName = `"${String(p.name || "").replace(/"/g, '""')}"`;
-          csv += `${i + 1},${safeName},${p.totalScore || 0}\n`;
+          const avgSec =
+            p.correctCount > 0
+              ? (p.totalResponseTimeMs / p.correctCount / 1000).toFixed(2)
+              : "-";
+          csv += `${i + 1},${safeName},${p.correctCount || 0},${totalQ},${avgSec},${p.totalScore || 0}\n`;
         });
         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `Rekap_KuisGambar_${state.roomPin || "Live"}.csv`;
+        a.download = `Rekap_Kuis-IKTE_${state.roomPin || "Live"}.csv`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast("Rekap nilai CSV berhasil diunduh!", "success");
+        showToast("Rekap nilai CSV Kuis-IKTE berhasil diunduh!", "success");
       }
 
       // =========================================================================
-      // 8. LOGIKA PEMAIN (GABUNG, MENJAWAB, HASIL)
+      // 8. LOGIKA PEMAIN (GABUNG, MENJAWAB CEPAT, HASIL AKHIR)
       // =========================================================================
       async function joinRoomAsPlayer(pinInput, nameInput) {
         if (!currentUser) {
@@ -2465,12 +2548,18 @@
             name: name,
             totalScore: 0,
             lastRoundPoints: 0,
+            lastRoundCorrect: false,
+            lastRoundQIdx: -1,
+            correctCount: 0,
+            totalResponseTimeMs: 0,
             joinedAt: Date.now(),
           });
           state.role = "player";
           state.roomPin = pin;
           state.playerId = pid;
           state.playerName = name;
+          state.lastRenderedQIdx = -1;
+          state.confettiFired = false;
           saveSessionHash("player", pin, pid);
           subscribeToRoom(pin);
           showToast(`Berhasil gabung ke Room ${pin}!`, "success");
@@ -2510,9 +2599,9 @@
             imgWrap.innerHTML = renderImageHTML(q, "max-h-56");
           } else {
             imgWrap.innerHTML = `
-            <div class="w-full py-5 px-4 text-center bg-indigo-950/70 border border-cyan-400/25 rounded-2xl">
+            <div class="w-full py-5 px-4 text-center bg-red-950/80 border border-orange-400/30 rounded-2xl">
               <i class="fa-solid fa-tv text-yellow-400 text-2xl mb-1"></i>
-              <p class="text-xs sm:text-sm font-bold text-indigo-100">Lihat gambar soal di layar Proyektor Host</p>
+              <p class="text-xs sm:text-sm font-bold text-orange-100">Lihat gambar soal di layar Proyektor Host</p>
             </div>
           `;
           }
@@ -2522,6 +2611,18 @@
           );
           const formBox = document.getElementById("pq-answer-form-box");
           const subBox = document.getElementById("pq-submitted-box");
+          const submitBtn = document.getElementById("btn-submit-answer");
+
+          if (state.lastRenderedQIdx !== qIdx) {
+            state.lastRenderedQIdx = qIdx;
+            state.localQuestionReceivedAt = Date.now();
+            document.getElementById("pq-answer-input").value = "";
+            document.getElementById("pq-char-count").textContent =
+              "0 / 600 karakter";
+            submitBtn.disabled = false;
+            submitBtn.innerHTML =
+              '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Jawaban';
+          }
 
           if (existing) {
             formBox.classList.add("hidden");
@@ -2529,45 +2630,40 @@
             document.getElementById("pq-submitted-preview").textContent =
               existing.answerText;
           } else {
-            if (state.lastRenderedQIdx !== qIdx) {
-              document.getElementById("pq-answer-input").value = "";
-              document.getElementById("pq-char-count").textContent =
-                "0 / 600 karakter";
-              state.lastRenderedQIdx = qIdx;
-            }
             formBox.classList.remove("hidden");
             subBox.classList.add("hidden");
           }
 
+          updatePlayerRankAndLobbyUI();
+
           const tText = document.getElementById("pq-timer-text");
-          if (!q.timer || q.timer <= 0) {
-            tText.textContent = "∞";
-          } else {
-            const tick = () => {
-              const elapsed =
-                (Date.now() - (r.questionStartedAt || Date.now())) / 1000;
-              const rem = Math.max(0, Math.ceil(q.timer - elapsed));
-              tText.textContent = rem + "s";
-              if (rem <= 0 && state.timerInterval) {
+          const safeDuration = Number(q.timer) || 30;
+          const tick = () => {
+            const elapsed =
+              (Date.now() - state.localQuestionReceivedAt) / 1000;
+            const rem = Math.max(0, Math.ceil(safeDuration - elapsed));
+            tText.textContent = rem + "s";
+            if (rem <= 0) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = "Waktu Habis! Menuju soal berikutnya...";
+              if (state.timerInterval) {
                 clearInterval(state.timerInterval);
                 state.timerInterval = null;
               }
-            };
-            tick();
-            state.timerInterval = setInterval(tick, 350);
-          }
-        } else if (r.status === "grading") {
-          showView("view-player-grading");
-        } else if (r.status === "leaderboard" || r.status === "podium") {
+            }
+          };
+          tick();
+          state.timerInterval = setInterval(tick, 250);
+        } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-player-result");
-          const isEnd = r.status === "podium";
-          document.getElementById("pr-status-badge").textContent = isEnd
-            ? "KUIS SELESAI — HASIL AKHIR"
-            : `Hasil Soal #${qIdx + 1}`;
-          document.getElementById("pr-footer-note").textContent = isEnd
-            ? "Terima kasih sudah bermain KuisGambar Studio!"
-            : "Bersiap untuk soal berikutnya dari Host...";
-          if (isEnd) triggerConfetti();
+          document.getElementById("pr-status-badge").textContent =
+            "KUIS-IKTE SELESAI — HASIL AKHIR";
+          document.getElementById("pr-footer-note").textContent =
+            "Terima kasih sudah bermain Kuis-IKTE!";
+          if (!state.confettiFired) {
+            state.confettiFired = true;
+            triggerConfetti();
+          }
           updatePlayerRankAndLobbyUI();
         }
       }
@@ -2580,14 +2676,39 @@
         );
         if (idx >= 0) {
           const me = state.players[idx];
+          const totalQ = getRoomQuestions().length;
           state.playerName = me.name;
           document.getElementById("pl-my-name").textContent = me.name;
-          document.getElementById("pr-round-points").textContent =
-            `+${me.lastRoundPoints || 0}`;
+          document.getElementById("pq-live-score").textContent =
+            me.totalScore || 0;
           document.getElementById("pr-total-score").textContent =
             me.totalScore || 0;
+          document.getElementById("pr-correct-count").textContent =
+            `${me.correctCount || 0} / ${totalQ}`;
           document.getElementById("pr-rank").textContent =
             `#${idx + 1} dari ${state.players.length}`;
+
+          // Tampilkan feedback hasil soal sebelumnya saat masuk soal baru
+          const fb = document.getElementById("pq-prev-feedback");
+          const currQIdx = state.roomData?.currentQuestionIndex || 0;
+          if (
+            state.roomData?.status === "question" &&
+            currQIdx > 0 &&
+            me.lastRoundQIdx === currQIdx - 1
+          ) {
+            fb.classList.remove("hidden");
+            if (me.lastRoundCorrect) {
+              fb.className =
+                "rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-between bg-emerald-500/25 border border-emerald-400/50 text-emerald-200";
+              fb.innerHTML = `<span><i class="fa-solid fa-circle-check mr-1.5"></i>Soal #${currQIdx}: BENAR!</span><span class="text-yellow-300">+${me.lastRoundPoints || 0} Poin</span>`;
+            } else {
+              fb.className =
+                "rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-between bg-red-600/35 border border-red-400/50 text-red-100";
+              fb.innerHTML = `<span><i class="fa-solid fa-circle-xmark mr-1.5"></i>Soal #${currQIdx}: Belum tepat</span><span>+0 Poin</span>`;
+            }
+          } else {
+            fb.classList.add("hidden");
+          }
         }
       }
 
@@ -2600,6 +2721,10 @@
         }
 
         const qIdx = state.roomData.currentQuestionIndex || 0;
+        const responseTimeMs = Math.max(
+          100,
+          Date.now() - (state.localQuestionReceivedAt || Date.now()),
+        );
         const btn = document.getElementById("btn-submit-answer");
         btn.disabled = true;
         btn.textContent = "Mengirim...";
@@ -2611,6 +2736,7 @@
             playerId: state.playerId,
             playerName: state.playerName || "Peserta",
             answerText: text,
+            responseTimeMs: responseTimeMs,
             submittedAt: Date.now(),
           });
           document.getElementById("pq-answer-form-box").classList.add("hidden");
@@ -2618,6 +2744,8 @@
             .getElementById("pq-submitted-box")
             .classList.remove("hidden");
           document.getElementById("pq-submitted-preview").textContent = text;
+          document.getElementById("pq-submitted-speed").textContent =
+            `Terkirim dalam ${(responseTimeMs / 1000).toFixed(1)} detik • Otomatis lanjut saat waktu habis!`;
           showToast("Jawaban terkirim!", "success");
         } catch (err) {
           console.error("Submit error:", err);
@@ -2631,6 +2759,7 @@
 
       function leaveSession() {
         cleanupListeners();
+        hideTransitionOverlay();
         state.role = null;
         state.roomPin = null;
         state.playerId = null;
@@ -2638,6 +2767,9 @@
         state.roomData = null;
         state.players = [];
         state.answers = [];
+        state.advancingForQIdx = -1;
+        state.lastRenderedQIdx = -1;
+        state.confettiFired = false;
         clearSessionHash();
         showView("view-landing");
       }
@@ -2645,7 +2777,6 @@
       // =========================================================================
       // 9. EVENT LISTENERS
       // =========================================================================
-      // Akses Host PIN Gate
       const openHostGate = () => {
         if (state.hostUnlocked) {
           state.role = "host";
@@ -2690,7 +2821,7 @@
             await loadHostData();
             renderQuizPacksDashboard();
             showView("view-host-dashboard");
-            showToast("Selamat datang di Studio Host!", "success");
+            showToast("Selamat datang di Studio Host Kuis-IKTE!", "success");
           } else {
             showToast("PIN Host salah! (Default: 1234)", "error");
           }
@@ -2704,7 +2835,7 @@
             "Ubah PIN Host";
           document.getElementById("confirm-message").innerHTML = `
         <p class="mb-3">Masukkan PIN baru untuk melindungi Dashboard Host:</p>
-        <input type="text" id="new-host-pin-input" maxlength="10" value="${escapeHtml(state.hostPin)}" class="w-full rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-center text-xl font-black tracking-widest text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
+        <input type="text" id="new-host-pin-input" maxlength="10" value="${escapeHtml(state.hostPin)}" class="w-full rounded-xl bg-black/40 border border-orange-300/30 px-4 py-2.5 text-center text-xl font-black tracking-widest text-yellow-300 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
       `;
           modal.classList.remove("hidden");
           modal.classList.add("flex");
@@ -2721,11 +2852,16 @@
               return;
             }
             state.hostPin = val;
-            if (currentUser && db)
-              await setDoc(hostSettingsDoc(), { hostPin: val });
+            if (currentUser && db) {
+              await setDoc(
+                hostSettingsDoc(),
+                { hostPin: val },
+                { merge: true },
+              );
+            }
             modal.classList.add("hidden");
             modal.classList.remove("flex");
-            showToast("PIN Host berhasil diperbarui!", "success");
+            showToast("PIN Host berhasil diperbarui permanen!", "success");
           };
         });
 
@@ -2757,78 +2893,49 @@
       // Dashboard & Editor Paket
       document
         .getElementById("btn-new-quiz-pack")
-        .addEventListener("click", () => {
+        .addEventListener("click", async () => {
           const newPack = {
             id: generateId("quiz"),
-            title: "Paket Kuis Baru",
+            title: "Paket Kuis-IKTE Baru",
             showImageOnMobile: false,
             questions: [],
             updatedAt: Date.now(),
           };
           openQuizEditor(newPack);
+          await syncEditingQuizToCloud(true);
         });
 
       document
         .getElementById("btn-back-dashboard")
-        .addEventListener("click", () => {
+        .addEventListener("click", async () => {
+          await syncEditingQuizToCloud(true);
           renderQuizPacksDashboard();
           showView("view-host-dashboard");
         });
 
       document
+        .getElementById("editor-quiz-title")
+        .addEventListener("change", () => syncEditingQuizToCloud(true));
+
+      document
         .getElementById("toggle-show-img-mobile")
-        .addEventListener("change", (e) => {
+        .addEventListener("change", async (e) => {
           state.editingQuiz.showImageOnMobile = e.target.checked;
           document.getElementById("label-show-img-mobile").textContent = e
             .target.checked
             ? "ON (Tampil di HP)"
             : "OFF (Hemat Sinyal)";
+          await syncEditingQuizToCloud(true);
         });
 
       document
         .getElementById("btn-save-quiz-pack")
-        .addEventListener("click", async () => {
-          state.editingQuiz.title =
-            document.getElementById("editor-quiz-title").value.trim() ||
-            "Paket Kuis Tanpa Judul";
-          state.editingQuiz.updatedAt = Date.now();
-          try {
-            await saveQuizPackToFirestore(state.editingQuiz);
-            const idx = state.quizPacks.findIndex(
-              (p) => p.id === state.editingQuiz.id,
-            );
-            if (idx >= 0)
-              state.quizPacks[idx] = JSON.parse(
-                JSON.stringify(state.editingQuiz),
-              );
-            else
-              state.quizPacks.unshift(
-                JSON.parse(JSON.stringify(state.editingQuiz)),
-              );
-            showToast("Paket kuis tersimpan di Firestore!", "success");
-          } catch (err) {
-            showToast("Gagal menyimpan paket kuis.", "error");
-          }
-        });
+        .addEventListener("click", () => syncEditingQuizToCloud(false));
 
       document
         .getElementById("btn-launch-live")
         .addEventListener("click", async () => {
-          state.editingQuiz.title =
-            document.getElementById("editor-quiz-title").value.trim() ||
-            "Paket Kuis";
-          await saveQuizPackToFirestore(state.editingQuiz);
-          const idx = state.quizPacks.findIndex(
-            (p) => p.id === state.editingQuiz.id,
-          );
-          if (idx >= 0)
-            state.quizPacks[idx] = JSON.parse(
-              JSON.stringify(state.editingQuiz),
-            );
-          else
-            state.quizPacks.unshift(
-              JSON.parse(JSON.stringify(state.editingQuiz)),
-            );
+          await syncEditingQuizToCloud(true);
           launchLiveRoomFromPack(state.editingQuiz);
         });
 
@@ -2864,7 +2971,6 @@
           : defaultDropzonePlaceholder();
       });
 
-      // Drag & Drop pada dropzone
       const dropzone = document.getElementById("img-dropzone");
       ["dragenter", "dragover"].forEach((ev) =>
         dropzone.addEventListener(ev, (e) => {
@@ -2883,7 +2989,6 @@
         if (file && file.type.startsWith("image/")) handleImageBlobInput(file);
       });
 
-      // Paste gambar langsung dari Clipboard (Ctrl+V / Cmd+V) saat modal soal terbuka
       window.addEventListener("paste", (e) => {
         const modalOpen = !document
           .getElementById("question-modal")
@@ -2904,7 +3009,7 @@
 
       document
         .getElementById("question-form")
-        .addEventListener("submit", (e) => {
+        .addEventListener("submit", async (e) => {
           e.preventDefault();
           const idx = parseInt(
             document.getElementById("q-edit-index").value,
@@ -2916,17 +3021,19 @@
             imageType: state.tempModalImage.type || "url",
             imageData:
               state.tempModalImage.data ||
-              "https://placehold.co/900x500/1e1b4b/facc15?text=Soal+KuisGambar",
-            timer: parseInt(document.getElementById("q-timer").value, 10),
+              "https://placehold.co/900x500/450a0a/facc15?text=Soal+Kuis-IKTE",
+            timer: parseInt(document.getElementById("q-timer").value, 10) || 30,
             maxPoints:
-              parseInt(document.getElementById("q-points").value, 10) || 100,
+              parseInt(document.getElementById("q-points").value, 10) || 1000,
             keywords: document.getElementById("q-keywords").value.trim(),
+            matchMode: document.getElementById("q-match-mode").value || "any",
           };
           if (idx >= 0) state.editingQuiz.questions[idx] = qObj;
           else state.editingQuiz.questions.push(qObj);
           renderEditorQuestions();
           closeQuestionModal();
-          showToast("Soal disimpan ke paket.", "success");
+          await syncEditingQuizToCloud(true);
+          showToast("Soal disimpan permanen ke Firestore!", "success");
         });
 
       // Kontrol Live Host
@@ -2946,6 +3053,8 @@
         .getElementById("btn-start-quiz")
         .addEventListener("click", async () => {
           if (!currentUser || !state.roomPin) return;
+          state.advancingForQIdx = -1;
+          state.confettiFired = false;
           await updateDoc(roomDocRef(state.roomPin), {
             status: "question",
             currentQuestionIndex: 0,
@@ -2978,82 +3087,19 @@
         .getElementById("btn-close-zoom")
         .addEventListener("click", closeZoom);
 
+      // Tombol skip manual jika semua peserta sudah selesai lebih cepat
       document
-        .getElementById("btn-close-answers")
-        .addEventListener("click", async () => {
-          if (!currentUser || !state.roomPin) return;
-          await updateDoc(roomDocRef(state.roomPin), { status: "grading" });
-        });
-
-      // Filter & Auto-Grade Kata Kunci
-      document.querySelectorAll(".grade-filter-btn").forEach((btn) =>
-        btn.addEventListener("click", () => {
-          state.gradeFilter = btn.dataset.filter;
-          document.querySelectorAll(".grade-filter-btn").forEach((b) => {
-            b.className =
-              b === btn
-                ? "grade-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950"
-                : "grade-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-white hover:bg-white/20";
-          });
-          updateHostAnswersUI();
-        }),
-      );
-
-      document
-        .getElementById("hg-search-input")
-        .addEventListener("input", (e) => {
-          state.gradeSearch = e.target.value.trim();
-          updateHostAnswersUI();
-        });
-
-      document
-        .getElementById("btn-auto-grade-keywords")
+        .getElementById("btn-skip-next-question")
         .addEventListener("click", () => {
-          const qIdx = state.roomData.currentQuestionIndex || 0;
-          const q = getRoomQuestions()[qIdx];
-          if (!q || !q.keywords) return;
-          let count = 0;
-          state.answers
-            .filter((a) => a.questionIndex === qIdx)
-            .forEach((a) => {
-              if (matchesKeywords(a.answerText, q.keywords)) {
-                state.draftGrades[a.playerId] = q.maxPoints || 100;
-                count++;
-              }
-            });
-          updateHostAnswersUI();
-          showToast(
-            `${count} jawaban cocok kata kunci diberi poin penuh!`,
-            "success",
-          );
+          const qIdx = state.roomData?.currentQuestionIndex || 0;
+          handleQuestionTimeUp(qIdx, true);
         });
-
-      document
-        .getElementById("btn-apply-grades")
-        .addEventListener("click", applyGradesAndShowLeaderboard);
 
       document
         .getElementById("btn-toggle-all-ranks")
         .addEventListener("click", () => {
           state.showAllLeaderboard = !state.showAllLeaderboard;
           renderLeaderboardUI();
-        });
-
-      document
-        .getElementById("btn-next-question")
-        .addEventListener("click", async () => {
-          if (!currentUser || !state.roomData) return;
-          const qs = getRoomQuestions();
-          const next = (state.roomData.currentQuestionIndex || 0) + 1;
-          if (next < qs.length) {
-            await updateDoc(roomDocRef(state.roomPin), {
-              status: "question",
-              currentQuestionIndex: next,
-              questionStartedAt: Date.now(),
-            });
-          } else {
-            await updateDoc(roomDocRef(state.roomPin), { status: "podium" });
-          }
         });
 
       document
@@ -3064,6 +3110,7 @@
         .addEventListener("click", () => {
           cleanupListeners();
           state.roomPin = null;
+          state.advancingForQIdx = -1;
           clearSessionHash();
           renderQuizPacksDashboard();
           showView("view-host-dashboard");
@@ -3092,13 +3139,12 @@
         .addEventListener("click", submitPlayerAnswer);
 
       // =========================================================================
-      // 10. BOOTSTRAP FIREBASE AUTH (RULE 3) & DETEKSI ?join=PIN
+      // 10. BOOTSTRAP FIREBASE AUTH & DETEKSI ?join=PIN
       // =========================================================================
       async function initApp() {
         const dot = document.getElementById("connection-dot");
         const txt = document.getElementById("connection-text");
 
-        // Cek URL parameter ?join=PIN (Mode Khusus Pemain)
         const urlParams = new URLSearchParams(window.location.search);
         const joinPin = urlParams.get("join");
         if (joinPin) {
@@ -3114,7 +3160,7 @@
         }
 
         if (!firebaseConfig) {
-          dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+          dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
           txt.textContent = "Firebase Belum Aktif";
           return;
         }
@@ -3140,7 +3186,6 @@
 
           await loadHostData();
 
-          // Auto-Rejoin jika refresh halaman
           const saved = parseSessionHash();
           if (saved.role === "player" && saved.room && saved.pid) {
             const pSnap = await getDoc(playerDocRef(saved.room, saved.pid));
@@ -3168,7 +3213,7 @@
           }
         } catch (err) {
           console.error("Init error:", err);
-          dot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+          dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
           txt.textContent = "Koneksi Gagal";
         }
       }
