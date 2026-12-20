@@ -32,7 +32,7 @@
         background-attachment: fixed;
         min-height: 100vh;
         color: #fffbeb;
-        overflow-x: hidden;
+        overflow-x: clip;
       }
 
       .glass-card {
@@ -1095,24 +1095,37 @@
           </div>
         </div>
 
+        <!-- Sticky Timer & Info Bar (Tetap terlihat saat scroll / ngetik di HP) -->
         <div
-          class="flex items-center justify-between gap-2 glass-card px-4 py-3 rounded-2xl"
+          id="pq-sticky-hud"
+          class="sticky top-[69px] z-30 rounded-2xl bg-red-950/95 backdrop-blur-md border border-yellow-400/40 shadow-2xl overflow-hidden"
         >
-          <span
-            id="pq-number"
-            class="px-3 py-1 rounded-xl bg-yellow-400 text-red-950 font-black text-xs sm:text-sm"
-            >Soal 1 / 2</span
-          >
-          <span
-            class="px-3 py-1 rounded-xl bg-black/40 border border-orange-300/25 text-orange-100 font-bold text-xs"
-          >
-            Skor: <strong id="pq-live-score" class="text-yellow-300">0</strong>
-          </span>
-          <div
-            class="flex items-center gap-1.5 font-black text-lg text-yellow-300 tabular-nums"
-          >
-            <i class="fa-regular fa-clock"></i>
-            <span id="pq-timer-text">30s</span>
+          <div class="flex items-center justify-between gap-2 px-4 py-2.5">
+            <span
+              id="pq-number"
+              class="px-3 py-1 rounded-xl bg-yellow-400 text-red-950 font-black text-xs sm:text-sm"
+              >Soal 1 / 2</span
+            >
+            <span
+              class="px-3 py-1 rounded-xl bg-black/45 border border-orange-300/25 text-orange-100 font-bold text-xs"
+            >
+              Skor: <strong id="pq-live-score" class="text-yellow-300">0</strong>
+            </span>
+            <div
+              id="pq-timer-badge"
+              class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/50 border border-yellow-400/40 font-black text-base sm:text-lg text-yellow-300 tabular-nums transition-colors"
+            >
+              <i class="fa-regular fa-clock text-sm"></i>
+              <span id="pq-timer-text">30s</span>
+            </div>
+          </div>
+          <!-- Progress Bar Waktu Mundur -->
+          <div class="w-full h-1.5 bg-black/60">
+            <div
+              id="pq-timer-bar"
+              class="h-full bg-gradient-to-r from-yellow-300 via-orange-500 to-red-600 transition-all duration-150"
+              style="width: 100%"
+            ></div>
           </div>
         </div>
 
@@ -1499,7 +1512,6 @@
 
         const startedMs = extractTimestampMs(roomData?.questionStartedAt);
         if (!startedMs) {
-          // Saat serverTimestamp belum selesai diakui server (~50-150ms pertama)
           return {
             remainingMs: activeDurationMs,
             elapsedTotalMs: Math.max(0, originalDurationMs - activeDurationMs),
@@ -2592,11 +2604,10 @@
         let liveCorrect = 0;
         let liveWrong = 0;
 
-        // Gabungkan totalScore sebelumnya + pratinjau skor ronde ini secara real-time
         const liveRows = state.players.map((p) => {
           const ans = ansMap.get(p.playerId);
           let roundPoints = 0;
-          let status = "waiting"; // 'waiting' | 'correct' | 'wrong'
+          let status = "waiting";
           let responseSec = null;
 
           if (ans) {
@@ -2836,7 +2847,7 @@
       }
 
       // =========================================================================
-      // 8. LOGIKA PEMAIN (GABUNG, TIMER SEREMPAK, PAUSE OVERLAY, HASIL AKHIR)
+      // 8. LOGIKA PEMAIN (GABUNG, STICKY TIMER SEREMPAK, PAUSE OVERLAY, HASIL AKHIR)
       // =========================================================================
       async function joinRoomAsPlayer(pinInput, nameInput) {
         if (!currentUser) {
@@ -2879,6 +2890,32 @@
           console.error("Gagal join:", err);
           showToast("Gagal bergabung ke room.", "error");
         }
+      }
+
+      function updatePlayerStickyTimerUI(tState) {
+        const tText = document.getElementById("pq-timer-text");
+        const tBar = document.getElementById("pq-timer-bar");
+        const tBadge = document.getElementById("pq-timer-badge");
+        const remSec = Math.ceil(tState.remainingMs / 1000);
+        const pct = Math.max(
+          0,
+          Math.min(100, (tState.remainingMs / tState.originalDurationMs) * 100),
+        );
+
+        tText.textContent = remSec + "s";
+        if (tBar) tBar.style.width = pct + "%";
+
+        if (tBadge) {
+          if (!tState.isPaused && remSec <= 5 && remSec > 0) {
+            tBadge.className =
+              "flex items-center gap-1.5 px-3 py-1 rounded-xl bg-red-600/85 border border-red-300 font-black text-base sm:text-lg text-white tabular-nums animate-pulse transition-colors";
+          } else {
+            tBadge.className =
+              "flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/50 border border-yellow-400/40 font-black text-base sm:text-lg text-yellow-300 tabular-nums transition-colors";
+          }
+        }
+
+        return remSec;
       }
 
       function renderPlayerLiveState() {
@@ -2953,8 +2990,7 @@
           // Cek status Pause dari Host
           if (r.isPaused) {
             const tState = getSynchronizedTimerState(r, q);
-            const remSec = Math.ceil(tState.remainingMs / 1000);
-            document.getElementById("pq-timer-text").textContent = remSec + "s";
+            const remSec = updatePlayerStickyTimerUI(tState);
             document.getElementById("pq-paused-time-text").textContent = remSec;
             pauseOverlay.classList.remove("hidden");
             pauseOverlay.classList.add("flex");
@@ -2968,13 +3004,11 @@
 
           updatePlayerRankAndLobbyUI();
 
-          const tText = document.getElementById("pq-timer-text");
           const tick = () => {
             const currentRoom = state.roomData;
             if (!currentRoom || currentRoom.status !== "question") return;
             const tState = getSynchronizedTimerState(currentRoom, q);
-            const remSec = Math.ceil(tState.remainingMs / 1000);
-            tText.textContent = remSec + "s";
+            updatePlayerStickyTimerUI(tState);
 
             if (tState.remainingMs <= 0) {
               submitBtn.disabled = true;
