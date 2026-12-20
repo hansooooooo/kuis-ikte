@@ -49,7 +49,6 @@
         border: 1px solid rgba(253, 186, 116, 0.18);
       }
 
-      /* Animasi konfeti podium */
       @keyframes confettiFall {
         0% {
           transform: translateY(-10vh) rotate(0deg);
@@ -70,13 +69,11 @@
         animation: confettiFall linear forwards;
       }
 
-      /* Drag-over highlight */
       .dropzone-active {
         border-color: #facc15 !important;
         background: rgba(250, 204, 21, 0.15) !important;
       }
 
-      /* Scrollbar rapi */
       ::-webkit-scrollbar {
         width: 8px;
         height: 8px;
@@ -130,23 +127,6 @@
           </button>
         </div>
       </div>
-    </div>
-
-    <!-- Modal Zoom Gambar Fullscreen (Proyektor Host) -->
-    <div
-      id="zoom-modal"
-      class="fixed inset-0 z-[75] hidden items-center justify-center bg-black/90 backdrop-blur-md p-4 cursor-zoom-out"
-    >
-      <button
-        id="btn-close-zoom"
-        class="absolute top-4 right-4 w-11 h-11 rounded-2xl bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-xl"
-      >
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div
-        id="zoom-content"
-        class="max-w-6xl max-h-[90vh] w-full flex items-center justify-center"
-      ></div>
     </div>
 
     <!-- Modal PIN Akses Host -->
@@ -289,8 +269,8 @@
             >
           </h2>
           <p id="landing-subtitle" class="text-orange-100/90 text-sm sm:text-base">
-            Masukkan Kode PIN Room dari layar proyektor. Jawab cepat & tepat
-            untuk meraih poin maksimal!
+            Masukkan Kode PIN Room dari Host. Waktu berjalan serempak untuk
+            semua pemain — jawab cepat & tepat!
           </p>
         </div>
 
@@ -363,7 +343,7 @@
               Anda Host / Pembuat Soal?
             </p>
             <p class="text-xs text-orange-100/80">
-              Kelola paket soal permanen & jalankan kuis otomatis.
+              Kelola paket soal permanen & pantau Scoreboard Real-Time.
             </p>
           </div>
           <button
@@ -465,7 +445,7 @@
           </div>
         </div>
 
-        <!-- Pengaturan Sesi Live: Mode Hemat Sinyal / Proyektor -->
+        <!-- Pengaturan Gambar di HP Peserta -->
         <div
           class="glass-dark rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-orange-400/25"
         >
@@ -473,16 +453,16 @@
             <div
               class="w-10 h-10 rounded-xl bg-orange-500/20 text-yellow-300 flex items-center justify-center text-lg shrink-0 mt-0.5"
             >
-              <i class="fa-solid fa-wifi"></i>
+              <i class="fa-solid fa-mobile-screen"></i>
             </div>
             <div>
               <h3 class="font-bold text-sm sm:text-base text-white">
                 Tampilkan Gambar di HP Peserta
               </h3>
               <p class="text-xs text-orange-100/80">
-                <b>OFF (Mode Hemat Sinyal / Proyektor):</b> Gambar besar hanya
-                tampil di layar Host. HP 80 peserta cukup menerima teks & kotak
-                esai agar Wi-Fi lancar.
+                <b>Disarankan ON:</b> Karena layar Host hanya menampilkan
+                Scoreboard Real-Time, aktifkan ini agar peserta melihat gambar
+                soal langsung di HP mereka.
               </p>
             </div>
           </div>
@@ -493,6 +473,7 @@
               type="checkbox"
               id="toggle-show-img-mobile"
               class="sr-only peer"
+              checked
             />
             <div
               class="w-14 h-7 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-amber-500"
@@ -500,7 +481,7 @@
             <span
               id="label-show-img-mobile"
               class="ml-3 text-xs font-bold text-yellow-300 w-32"
-              >OFF (Hemat Sinyal)</span
+              >ON (Tampil di HP)</span
             >
           </label>
         </div>
@@ -511,10 +492,10 @@
         >
           <i class="fa-solid fa-wand-magic-sparkles text-yellow-300 mt-0.5"></i>
           <div>
-            <b>Mode Otomatis Aktif:</b> Setiap soal akan otomatis lanjut ke soal
-            berikutnya begitu timer habis. Skor peserta dihitung otomatis
-            berdasarkan <b>kecocokan kata kunci</b> (50% poin dasar) +
-            <b>kecepatan mengirim jawaban</b> (hingga 50% bonus kecepatan).
+            <b>Mode Otomatis & Tersinkronisasi:</b> Timer berjalan serempak
+            mengikuti jam server, huruf besar/kecil diabaikan otomatis, dan Host
+            tinggal memantau <b>Scoreboard Real-Time</b> dengan tombol
+            <b>Pause</b> & <b>Hentikan Kuis</b> kapan saja.
           </div>
         </div>
 
@@ -686,8 +667,8 @@
                   class="w-full rounded-xl bg-black/40 border border-yellow-400/35 px-4 py-2.5 text-sm text-white placeholder-orange-200/45 focus:outline-none focus:ring-2 focus:ring-yellow-400"
                 />
                 <p class="text-[11px] text-orange-200/80 mt-1">
-                  Tidak peka huruf besar/kecil atau tanda baca. Bisa masukkan
-                  beberapa variasi/sinonim jawaban benar.
+                  Bebas huruf besar/kecil (CAPSLOCK maupun huruf kecil dianggap
+                  sama) & otomatis mengabaikan tanda baca.
                 </p>
               </div>
 
@@ -826,8 +807,8 @@
         </div>
       </section>
 
-      <!-- ==================== 5. HOST LIVE: FASE 2 — SOAL AKTIF (PROYEKTOR AUTO-NEXT) ==================== -->
-      <section id="view-host-question" class="hidden space-y-4 relative">
+      <!-- ==================== 5. HOST LIVE: FASE 2 — REALTIME SCOREBOARD & KONTROL ==================== -->
+      <section id="view-host-question" class="hidden space-y-5 relative">
         <!-- Overlay Transisi Singkat Saat Menghitung Skor -->
         <div
           id="hq-transition-overlay"
@@ -842,119 +823,150 @@
             Waktu Habis!
           </h2>
           <p class="text-orange-200 text-sm sm:text-base mt-2">
-            Menghitung skor otomatis & lanjut ke soal berikutnya...
+            Menyimpan skor & lanjut ke soal berikutnya...
           </p>
         </div>
 
+        <!-- Bar Kontrol Utama Host -->
         <div
-          class="flex flex-wrap items-center justify-between gap-3 glass-card px-5 py-3 rounded-2xl"
+          class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
         >
-          <div class="flex items-center gap-3 flex-wrap">
+          <div class="flex flex-wrap items-center gap-2.5">
             <span
               id="hq-number"
               class="px-3.5 py-1.5 rounded-xl bg-yellow-400 text-red-950 font-black text-sm"
               >Soal 1 / 2</span
             >
-            <span class="text-xs font-bold text-orange-100"
-              >PIN:
-              <strong id="hq-room-code" class="text-white">------</strong></span
-            >
             <span
-              class="px-2.5 py-1 rounded-lg bg-orange-500/25 border border-orange-400/40 text-yellow-200 text-[11px] font-bold"
+              id="hq-status-badge"
+              class="px-3 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-extrabold text-xs uppercase tracking-wider"
             >
-              <i class="fa-solid fa-forward-fast mr-1"></i> Auto-Next Aktif
+              <i class="fa-solid fa-circle text-[8px] mr-1.5 animate-pulse"></i>
+              BERJALAN
             </span>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-xs font-bold text-orange-100 px-2"
+              >PIN:
+              <strong id="hq-room-code" class="text-yellow-300 tracking-wider">------</strong></span
+            >
             <div
-              class="px-4 py-1.5 rounded-xl bg-yellow-400/15 border border-yellow-400/40 text-yellow-300 font-extrabold text-sm"
+              class="px-3.5 py-1.5 rounded-xl bg-black/40 border border-orange-300/20 text-yellow-300 font-extrabold text-xs sm:text-sm"
             >
               <i class="fa-solid fa-paper-plane mr-1.5"></i>
               <span id="hq-answered-count">0</span> /
-              <span id="hq-total-players">0</span> Sudah Menjawab
+              <span id="hq-total-players">0</span> Menjawab
             </div>
+          </div>
+
+          <!-- Tombol Kontrol: Pause, Skip, Stop -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="btn-toggle-pause"
+              class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-red-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-pause"></i> Pause Kuis
+            </button>
             <button
               id="btn-skip-next-question"
-              class="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 hover:brightness-110 text-white font-black text-xs sm:text-sm shadow-lg transition"
+              class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
             >
-              Lanjut Sekarang <i class="fa-solid fa-forward ml-1.5"></i>
+              Soal Berikutnya <i class="fa-solid fa-forward"></i>
+            </button>
+            <button
+              id="btn-stop-quiz"
+              class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-stop"></i> Hentikan Kuis
             </button>
           </div>
         </div>
 
-        <!-- Progress Bar Timer -->
-        <div class="w-full bg-black/40 h-3 rounded-full overflow-hidden border border-orange-300/15">
-          <div
-            id="hq-timer-bar"
-            class="h-full bg-gradient-to-r from-yellow-300 via-orange-500 to-red-600 transition-all duration-300"
-            style="width: 100%"
-          ></div>
-        </div>
-
-        <!-- Layar Proyektor Utama -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <!-- Gambar Besar (Klik untuk Zoom Penuh) -->
-          <div
-            id="hq-image-card"
-            class="lg:col-span-8 glass-card rounded-3xl p-4 flex items-center justify-center min-h-[320px] sm:min-h-[440px] bg-black/40 relative group cursor-zoom-in overflow-hidden"
-          >
+        <!-- Panel Timer Tersinkronisasi -->
+        <div class="glass-card rounded-3xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
             <div
-              id="hq-image-container"
-              class="w-full flex items-center justify-center"
-            ></div>
-            <span
-              class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-black/75 text-white text-xs font-bold opacity-0 group-hover:opacity-100 transition pointer-events-none"
+              id="hq-timer-text"
+              class="w-24 h-20 rounded-2xl bg-black/50 border-2 border-yellow-400/50 flex items-center justify-center text-4xl sm:text-5xl font-black text-yellow-400 tabular-nums shrink-0"
             >
-              <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Klik untuk
-              Zoom Penuh
-            </span>
+              30
+            </div>
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-yellow-300">
+                Waktu Tersinkronisasi (Server Clock)
+              </p>
+              <p id="hq-quiz-title-live" class="text-lg sm:text-xl font-black text-white">
+                Scoreboard Real-Time Kuis-IKTE
+              </p>
+              <p id="hq-timer-hint" class="text-xs text-orange-200/85 mt-0.5">
+                Semua pemain melihat hitungan detik yang sama. Otomatis lanjut saat 0.
+              </p>
+            </div>
           </div>
 
-          <!-- Panel Kanan: Timer Besar & Teks Pertanyaan -->
-          <div class="lg:col-span-4 flex flex-col gap-4">
-            <div class="glass-card rounded-3xl p-6 text-center">
-              <p
-                class="text-xs font-bold uppercase tracking-widest text-orange-200 mb-1"
-              >
-                Sisa Waktu
-              </p>
-              <div
-                id="hq-timer-text"
-                class="text-6xl sm:text-7xl font-black text-yellow-400 tabular-nums"
-              >
-                30
-              </div>
-              <p class="text-[11px] text-orange-200/80 mt-2">
-                Otomatis pindah saat waktu 0
-              </p>
+          <div class="w-full sm:w-64 space-y-1.5">
+            <div class="flex justify-between text-[11px] font-bold text-orange-200">
+              <span>Progres Waktu Soal</span>
+              <span id="hq-max-points-badge" class="text-yellow-300">Maks. 1000 Poin</span>
             </div>
+            <div class="w-full bg-black/50 h-3.5 rounded-full overflow-hidden border border-orange-300/20">
+              <div
+                id="hq-timer-bar"
+                class="h-full bg-gradient-to-r from-yellow-300 via-orange-500 to-red-600 transition-all duration-200"
+                style="width: 100%"
+              ></div>
+            </div>
+          </div>
+        </div>
 
-            <div
-              class="glass-card rounded-3xl p-6 flex-1 flex flex-col justify-between"
-            >
-              <div>
-                <p
-                  class="text-xs font-bold uppercase tracking-widest text-yellow-300 mb-2"
-                >
-                  Instruksi / Pertanyaan
-                </p>
-                <h2
-                  id="hq-question-text"
-                  class="text-lg sm:text-2xl font-extrabold leading-snug text-white"
-                ></h2>
-              </div>
-              <div
-                class="mt-4 pt-3 border-t border-orange-300/20 flex items-center justify-between text-xs font-bold"
-              >
-                <span
-                  id="hq-max-points-badge"
-                  class="px-3 py-1 rounded-lg bg-yellow-400/20 text-yellow-300"
-                  >Maks. 1000 Poin</span
-                >
-                <span class="text-orange-200">Koreksi & Skor Otomatis</span>
-              </div>
+        <!-- Banner Info Saat Kuis Dijeda -->
+        <div
+          id="hq-paused-banner"
+          class="hidden rounded-2xl px-5 py-4 bg-amber-400/20 border-2 border-amber-400 text-yellow-200 flex items-center justify-between gap-4"
+        >
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-circle-pause text-2xl text-yellow-300"></i>
+            <div>
+              <p class="font-black text-sm sm:text-base text-white">
+                KUIS SEDANG DIJEDA (PAUSED)
+              </p>
+              <p class="text-xs text-yellow-100/90">
+                Timer dan kotak jawaban di semua HP peserta dibekukan sementara.
+                Klik <b>Lanjutkan Kuis</b> untuk meneruskan.
+              </p>
             </div>
+          </div>
+        </div>
+
+        <!-- LIVE REALTIME SCOREBOARD -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-yellow-400"></i>
+                Scoreboard Real-Time
+              </h3>
+              <p class="text-xs text-orange-200">
+                Peringkat dan skor diperbarui otomatis setiap kali peserta
+                mengirim jawaban.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300">
+                <i class="fa-solid fa-check mr-1"></i>Benar: <span id="hq-live-correct-count">0</span>
+              </span>
+              <span class="px-2.5 py-1 rounded-lg bg-red-500/20 text-red-200">
+                <i class="fa-solid fa-xmark mr-1"></i>Salah: <span id="hq-live-wrong-count">0</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Daftar Peringkat Live -->
+          <div
+            id="hq-live-scoreboard"
+            class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1"
+          >
+            <p class="text-sm text-orange-200/70 italic text-center py-8">
+              Belum ada peserta di room ini...
+            </p>
           </div>
         </div>
       </section>
@@ -1060,8 +1072,29 @@
       <!-- ==================== 8. PEMAIN: LAYAR MENJAWAB (HP) ==================== -->
       <section
         id="view-player-question"
-        class="hidden max-w-xl mx-auto space-y-4"
+        class="hidden max-w-xl mx-auto space-y-4 relative"
       >
+        <!-- Overlay Pause di Layar Pemain -->
+        <div
+          id="pq-paused-overlay"
+          class="hidden fixed inset-0 z-50 bg-red-950/90 backdrop-blur-md flex-col items-center justify-center text-center p-6"
+        >
+          <div
+            class="w-20 h-20 rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-4xl text-yellow-300 mb-4"
+          >
+            <i class="fa-solid fa-pause"></i>
+          </div>
+          <h2 class="text-3xl font-black text-white">Kuis Dijeda Host</h2>
+          <p class="text-orange-200 text-sm sm:text-base mt-2 max-w-sm">
+            Waktu berhenti sementara. Tunggu Host melanjutkan kuis...
+          </p>
+          <div
+            class="mt-5 px-5 py-2.5 rounded-2xl bg-black/50 border border-yellow-400/40 text-yellow-300 font-black text-xl tabular-nums"
+          >
+            Sisa Waktu: <span id="pq-paused-time-text">--</span>s
+          </div>
+        </div>
+
         <div
           class="flex items-center justify-between gap-2 glass-card px-4 py-3 rounded-2xl"
         >
@@ -1089,7 +1122,7 @@
           class="hidden rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-between"
         ></div>
 
-        <!-- Gambar (Hanya jika diaktifkan Host) & Teks Soal -->
+        <!-- Gambar & Teks Soal -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <div
             id="pq-image-wrapper"
@@ -1115,7 +1148,7 @@
             id="pq-answer-input"
             rows="3"
             maxlength="600"
-            placeholder="Ketik jawaban secepat & setepat mungkin..."
+            placeholder="Ketik jawaban secepat & setepat mungkin (bebas huruf besar/kecil)..."
             class="w-full rounded-2xl bg-black/45 border border-orange-300/25 p-4 text-white text-base placeholder-orange-200/45 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           ></textarea>
           <div
@@ -1230,6 +1263,7 @@
         deleteDoc,
         onSnapshot,
         collection,
+        serverTimestamp,
       } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
       // =========================================================================
@@ -1259,15 +1293,17 @@
         db = null,
         currentUser = null;
 
-      // Path Permanen Bank Soal & Pengaturan Host (tetap tersimpan meski ganti browser/perangkat, kecuali dihapus Host)
+      // Path Permanen Bank Soal & Pengaturan Host
       const hostQuizzesCol = () =>
         collection(db, "artifacts", appId, "public", "data", "kg_quizzes");
       const hostQuizDoc = (qid) =>
         doc(db, "artifacts", appId, "public", "data", "kg_quizzes", qid);
       const hostSettingsDoc = () =>
         doc(db, "artifacts", appId, "public", "data", "kg_settings", "host");
+      const clockSyncDocRef = (uid) =>
+        doc(db, "artifacts", appId, "public", "data", "kg_clock_sync", uid);
 
-      // Path Lama (untuk migrasi otomatis jika sebelumnya sudah pernah buat soal)
+      // Path Lama (migrasi otomatis)
       const legacyHostQuizzesCol = () =>
         collection(
           db,
@@ -1322,7 +1358,7 @@
       const STARTER_QUIZ_PACK = {
         id: "starter_pack_1",
         title: "Paket Contoh Kuis-IKTE",
-        showImageOnMobile: false,
+        showImageOnMobile: true,
         updatedAt: Date.now(),
         questions: [
           {
@@ -1378,7 +1414,7 @@
       };
 
       // =========================================================================
-      // 3. STATE APLIKASI
+      // 3. STATE APLIKASI & SINKRONISASI JAM SERVER
       // =========================================================================
       const state = {
         isPlayerOnlyLink: false,
@@ -1400,13 +1436,92 @@
         unsubAnswers: null,
         tempModalImage: { type: "", data: "" },
         lastRenderedQIdx: -1,
-        localQuestionReceivedAt: 0,
         advancingForQIdx: -1,
         confettiFired: false,
+        serverClockOffset: 0, // serverTimeMs - Date.now()
       };
 
+      // Kalibrasi selisih jam perangkat dengan jam server Firestore
+      async function calibrateServerClock() {
+        if (!currentUser || !db) return;
+        try {
+          const t0 = Date.now();
+          await setDoc(clockSyncDocRef(currentUser.uid), {
+            ts: serverTimestamp(),
+          });
+          const snap = await getDoc(clockSyncDocRef(currentUser.uid));
+          const t1 = Date.now();
+          if (snap.exists() && snap.data().ts && snap.data().ts.toMillis) {
+            const serverMs = snap.data().ts.toMillis();
+            const halfRtt = Math.round((t1 - t0) / 2);
+            state.serverClockOffset = serverMs - (t1 - halfRtt);
+          }
+        } catch (err) {
+          console.warn("Clock sync fallback ke jam lokal:", err);
+          state.serverClockOffset = 0;
+        }
+      }
+
+      function getServerNow() {
+        return Date.now() + state.serverClockOffset;
+      }
+
+      function extractTimestampMs(ts) {
+        if (!ts) return null;
+        if (typeof ts.toMillis === "function") return ts.toMillis();
+        if (typeof ts === "number") return ts;
+        if (typeof ts.seconds === "number") return ts.seconds * 1000;
+        return null;
+      }
+
+      // Hitung sisa waktu & waktu terpakai secara serempak untuk Host & semua Pemain
+      function getSynchronizedTimerState(roomData, q) {
+        const originalDurationMs =
+          Number(roomData?.originalDurationMs) || (Number(q?.timer) || 30) * 1000;
+        const activeDurationMs =
+          Number(roomData?.questionDurationMs) || originalDurationMs;
+
+        if (roomData?.isPaused) {
+          const remMs = Math.max(
+            0,
+            Math.min(
+              originalDurationMs,
+              Number(roomData?.pausedRemainingMs ?? activeDurationMs),
+            ),
+          );
+          return {
+            remainingMs: remMs,
+            elapsedTotalMs: Math.max(0, originalDurationMs - remMs),
+            originalDurationMs,
+            isPaused: true,
+          };
+        }
+
+        const startedMs = extractTimestampMs(roomData?.questionStartedAt);
+        if (!startedMs) {
+          // Saat serverTimestamp belum selesai diakui server (~50-150ms pertama)
+          return {
+            remainingMs: activeDurationMs,
+            elapsedTotalMs: Math.max(0, originalDurationMs - activeDurationMs),
+            originalDurationMs,
+            isPaused: false,
+          };
+        }
+
+        const elapsedSinceStartMs = Math.max(0, getServerNow() - startedMs);
+        const remainingMs = Math.max(0, activeDurationMs - elapsedSinceStartMs);
+        const elapsedTotalMs = Math.max(0, originalDurationMs - remainingMs);
+
+        return {
+          remainingMs,
+          elapsedTotalMs,
+          originalDurationMs,
+          isPaused: false,
+        };
+      }
+
       // =========================================================================
-      // 4. UTILITAS UI & KOREKSI OTOMATIS
+      // 4. UTILITAS UI & KOREKSI OTOMATIS (BEBAS HURUF BESAR / KECIL)
       // =========================================================================
       function showToast(msg, type = "info") {
         const box = document.getElementById("toast-container");
@@ -1467,7 +1582,9 @@
           leaveBtn.classList.remove("hidden");
           hostAccessBtn.classList.add("hidden");
           subtitle.textContent =
-            state.role === "host" ? "Mode Host & Proyektor" : "Mode Pemain";
+            state.role === "host"
+              ? "Mode Host — Scoreboard Real-Time"
+              : "Mode Pemain";
         }
       }
 
@@ -1538,9 +1655,11 @@
         }
       }
 
-      // Normalisasi teks untuk koreksi otomatis kata kunci
+      // Normalisasi teks ketat agar huruf besar (CAPSLOCK), huruf kecil, aksen, karakter tak terlihat & tanda baca dianggap sama
       function normalizeText(str) {
         return String(str || "")
+          .normalize("NFKC")
+          .replace(/[\u200B-\u200D\uFEFF\u00A0]/g, " ")
           .toLowerCase()
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
@@ -1553,15 +1672,15 @@
         if (!normKeyword) return false;
         if (normKeyword.length <= 2) {
           const escaped = normKeyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-          return new RegExp(`(^|\\s)${escaped}($|\\s)`).test(normAnswer);
+          return new RegExp(`(^|\\s)${escaped}($|\\s)`, "i").test(normAnswer);
         }
         return normAnswer.includes(normKeyword);
       }
 
-      // Mesin Koreksi & Skor Otomatis (Kebenaran Kata Kunci + Kecepatan Kirim)
-      function evaluateAnswer(ansObj, q, questionStartedAt) {
-        const maxPoints = Number(q.maxPoints) || 1000;
-        const durationSec = Number(q.timer) || 30;
+      // Mesin Koreksi & Skor Otomatis (Bebas Huruf Besar/Kecil + Kecepatan Kirim)
+      function evaluateAnswer(ansObj, q) {
+        const maxPoints = Number(q?.maxPoints) || 1000;
+        const durationSec = Number(q?.timer) || 30;
         const durationMs = durationSec * 1000;
 
         if (!ansObj || !ansObj.answerText) {
@@ -1569,8 +1688,8 @@
         }
 
         const normAns = normalizeText(ansObj.answerText);
-        const keywords = String(q.keywords || "")
-          .split(",")
+        const keywords = String(q?.keywords || "")
+          .split(/[,;\n]+/)
           .map((k) => normalizeText(k))
           .filter(Boolean);
 
@@ -1581,7 +1700,7 @@
         const matchedCount = keywords.filter((kw) =>
           hasKeywordMatch(normAns, kw),
         ).length;
-        const mode = q.matchMode || "any";
+        const mode = q?.matchMode || "any";
 
         let accuracy = 0;
         if (mode === "all") {
@@ -1596,15 +1715,10 @@
           return { isCorrect: false, points: 0, responseTimeMs: durationMs };
         }
 
-        // Gunakan waktu respon dari HP peserta agar kebal perbedaan jam antar perangkat
         let responseTimeMs =
           typeof ansObj.responseTimeMs === "number" && ansObj.responseTimeMs >= 0
             ? ansObj.responseTimeMs
-            : Math.max(
-                0,
-                (ansObj.submittedAt || Date.now()) -
-                  (questionStartedAt || Date.now()),
-              );
+            : durationMs * 0.5;
 
         responseTimeMs = Math.min(durationMs, Math.max(0, responseTimeMs));
 
@@ -1660,7 +1774,6 @@
       async function loadHostData() {
         if (!currentUser || !db) return;
         try {
-          // Ambil PIN Host permanen (dengan fallback migrasi dari path lama)
           const setSnap = await getDoc(hostSettingsDoc());
           if (setSnap.exists() && setSnap.data().hostPin) {
             state.hostPin = setSnap.data().hostPin;
@@ -1674,7 +1787,6 @@
             } catch {}
           }
 
-          // Ambil semua paket soal permanen
           const qSnap = await getDocs(hostQuizzesCol());
           const packMap = new Map();
           qSnap.forEach((d) => {
@@ -1686,7 +1798,6 @@
             packMap.set(data.id || d.id, { ...data, id: data.id || d.id, questions });
           });
 
-          // Migrasi otomatis soal lama (jika pernah dibuat sebelum update ini)
           try {
             const legacySnap = await getDocs(legacyHostQuizzesCol());
             for (const d of legacySnap.docs) {
@@ -1705,7 +1816,6 @@
           } catch {}
 
           const packs = Array.from(packMap.values());
-          // Hanya isi paket contoh jika belum pernah ada paket & belum pernah dihapus semua
           const metaSnap = await getDoc(hostSettingsDoc());
           const initializedStarter = metaSnap.exists() && metaSnap.data().starterSeeded;
           if (packs.length === 0 && !initializedStarter) {
@@ -1731,7 +1841,7 @@
         await setDoc(hostQuizDoc(pack.id), {
           id: pack.id,
           title: pack.title || "Paket Kuis Tanpa Judul",
-          showImageOnMobile: !!pack.showImageOnMobile,
+          showImageOnMobile: pack.showImageOnMobile !== false,
           questionsJson: JSON.stringify(pack.questions || []),
           updatedAt: Date.now(),
         });
@@ -1786,7 +1896,7 @@
             </div>
             <div>
               <h3 class="text-lg font-black text-white line-clamp-1">${escapeHtml(pack.title)}</h3>
-              <p class="text-xs text-orange-200 mt-0.5">${(pack.questions || []).length} Soal &bull; ${pack.showImageOnMobile ? "Gambar di HP Aktif" : "Mode Proyektor (Hemat Sinyal)"}</p>
+              <p class="text-xs text-orange-200 mt-0.5">${(pack.questions || []).length} Soal &bull; ${pack.showImageOnMobile !== false ? "Gambar di HP Aktif" : "Gambar HP Nonaktif"}</p>
             </div>
           </div>
           <div class="flex items-center gap-2 pt-2 border-t border-orange-300/15">
@@ -1845,9 +1955,9 @@
         state.editingQuiz = pack;
         document.getElementById("editor-quiz-title").value = pack.title;
         const toggle = document.getElementById("toggle-show-img-mobile");
-        toggle.checked = !!pack.showImageOnMobile;
+        toggle.checked = pack.showImageOnMobile !== false;
         document.getElementById("label-show-img-mobile").textContent =
-          toggle.checked ? "ON (Tampil di HP)" : "OFF (Hemat Sinyal)";
+          toggle.checked ? "ON (Tampil di HP)" : "OFF (Sembunyi)";
         renderEditorQuestions();
         showView("view-host-editor");
       }
@@ -2032,7 +2142,7 @@
       }
 
       // =========================================================================
-      // 6. REAL-TIME LISTENER FIRESTORE (ANTI-BENTROK 80+ PESERTA)
+      // 6. REAL-TIME LISTENER FIRESTORE
       // =========================================================================
       function cleanupListeners() {
         if (state.unsubRoom) {
@@ -2102,8 +2212,12 @@
               }
             }
 
-            if (state.role === "host") updateHostPlayersUI();
-            else if (state.role === "player") updatePlayerRankAndLobbyUI();
+            if (state.role === "host") {
+              updateHostPlayersUI();
+              renderHostLiveScoreboard();
+            } else if (state.role === "player") {
+              updatePlayerRankAndLobbyUI();
+            }
           },
           (err) => {
             console.error("Players snapshot error:", err);
@@ -2119,7 +2233,10 @@
               if (data.roomPin === pin) list.push(data);
             });
             state.answers = list;
-            if (state.role === "host") updateHostAnswersUI();
+            if (state.role === "host") {
+              updateHostAnswersUI();
+              renderHostLiveScoreboard();
+            }
           },
           (err) => {
             console.error("Answers snapshot error:", err);
@@ -2128,7 +2245,7 @@
       }
 
       // =========================================================================
-      // 7. LOGIKA HOST LIVE (LOBBY, PROYEKTOR AUTO-NEXT, SKOR OTOMATIS, PODIUM)
+      // 7. LOGIKA HOST LIVE (LOBBY, REALTIME SCOREBOARD, PAUSE, STOP, PODIUM)
       // =========================================================================
       async function launchLiveRoomFromPack(pack) {
         if (!currentUser) {
@@ -2156,7 +2273,12 @@
             status: "lobby",
             currentQuestionIndex: 0,
             questionStartedAt: null,
-            showImageOnMobile: !!pack.showImageOnMobile,
+            questionDurationMs: 30000,
+            originalDurationMs: 30000,
+            isPaused: false,
+            pausedRemainingMs: null,
+            endedEarly: false,
+            showImageOnMobile: pack.showImageOnMobile !== false,
             questionsJson: JSON.stringify(pack.questions),
             createdAt: Date.now(),
           });
@@ -2228,18 +2350,42 @@
           document.getElementById("hq-number").textContent =
             `Soal ${qIdx + 1} / ${qs.length}`;
           document.getElementById("hq-room-code").textContent = r.roomPin;
-          document.getElementById("hq-question-text").textContent =
-            q.text || "Perhatikan gambar di samping dan ketik jawaban esaimu!";
-          document.getElementById("hq-image-container").innerHTML =
-            renderImageHTML(q, "max-h-[440px]");
+          document.getElementById("hq-quiz-title-live").textContent =
+            r.quizTitle || "Scoreboard Real-Time Kuis-IKTE";
           document.getElementById("hq-max-points-badge").textContent =
             `Maks. ${q.maxPoints || 1000} Poin`;
+
+          // Update tampilan tombol Pause & Status Badge
+          const pauseBtn = document.getElementById("btn-toggle-pause");
+          const statusBadge = document.getElementById("hq-status-badge");
+          const pausedBanner = document.getElementById("hq-paused-banner");
+          if (r.isPaused) {
+            pauseBtn.innerHTML = '<i class="fa-solid fa-play"></i> Lanjutkan Kuis';
+            pauseBtn.className =
+              "px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-red-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5";
+            statusBadge.innerHTML = '<i class="fa-solid fa-pause mr-1.5"></i>DIJEDA';
+            statusBadge.className =
+              "px-3 py-1.5 rounded-xl bg-amber-400/25 border border-amber-400/60 text-yellow-200 font-extrabold text-xs uppercase tracking-wider";
+            pausedBanner.classList.remove("hidden");
+          } else {
+            pauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i> Pause Kuis';
+            pauseBtn.className =
+              "px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-red-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5";
+            statusBadge.innerHTML =
+              '<i class="fa-solid fa-circle text-[8px] mr-1.5 animate-pulse"></i>BERJALAN';
+            statusBadge.className =
+              "px-3 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-extrabold text-xs uppercase tracking-wider";
+            pausedBanner.classList.add("hidden");
+          }
+
           updateHostAnswersUI();
-          startHostTimer(r.questionStartedAt, Number(q.timer) || 30, qIdx);
+          renderHostLiveScoreboard();
+          startHostTimer(q, qIdx);
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-host-leaderboard");
-          document.getElementById("hl-badge").textContent =
-            "KUIS-IKTE SELESAI — PODIUM JUARA";
+          document.getElementById("hl-badge").textContent = r.endedEarly
+            ? "KUIS DIHENTIKAN HOST — PODIUM JUARA"
+            : "KUIS-IKTE SELESAI — PODIUM JUARA";
           document.getElementById("hl-title").textContent =
             "Selamat Para Juara!";
           if (!state.confettiFired) {
@@ -2250,35 +2396,93 @@
         }
       }
 
-      function startHostTimer(startedAt, durationSec, qIdx) {
+      function startHostTimer(q, qIdx) {
         const txt = document.getElementById("hq-timer-text");
         const bar = document.getElementById("hq-timer-bar");
-        const safeDuration = durationSec > 0 ? durationSec : 30;
 
         const tick = () => {
-          const elapsed = (Date.now() - (startedAt || Date.now())) / 1000;
-          const rem = Math.max(0, Math.ceil(safeDuration - elapsed));
-          txt.textContent = rem;
-          bar.style.width =
-            Math.max(
-              0,
-              Math.min(100, ((safeDuration - elapsed) / safeDuration) * 100),
-            ) + "%";
+          const r = state.roomData;
+          if (!r || r.status !== "question") return;
+          const tState = getSynchronizedTimerState(r, q);
+          const remSec = Math.ceil(tState.remainingMs / 1000);
+          txt.textContent = remSec;
+          const pct = Math.max(
+            0,
+            Math.min(100, (tState.remainingMs / tState.originalDurationMs) * 100),
+          );
+          bar.style.width = pct + "%";
 
-          if (rem <= 0) {
+          if (!tState.isPaused && tState.remainingMs <= 0) {
             if (state.timerInterval) {
               clearInterval(state.timerInterval);
               state.timerInterval = null;
             }
-            handleQuestionTimeUp(qIdx, false);
+            handleQuestionTimeUp(qIdx, { isManualSkip: false, stopEarly: false });
           }
         };
+
         tick();
-        state.timerInterval = setInterval(tick, 200);
+        if (!state.roomData?.isPaused) {
+          state.timerInterval = setInterval(tick, 150);
+        }
       }
 
-      // Otomatis koreksi jawaban, akumulasi skor, dan lanjut soal berikutnya tanpa klik Host
-      async function handleQuestionTimeUp(qIdx, isManualSkip = false) {
+      // Pause / Resume Kuis oleh Host
+      async function togglePauseQuiz() {
+        if (!currentUser || !state.roomPin || !state.roomData) return;
+        if (state.roomData.status !== "question") return;
+
+        const qs = getRoomQuestions();
+        const qIdx = state.roomData.currentQuestionIndex || 0;
+        const q = qs[qIdx];
+        if (!q) return;
+
+        try {
+          if (!state.roomData.isPaused) {
+            const tState = getSynchronizedTimerState(state.roomData, q);
+            await updateDoc(roomDocRef(state.roomPin), {
+              isPaused: true,
+              pausedRemainingMs: Math.max(1000, Math.round(tState.remainingMs)),
+            });
+            showToast("Kuis dijeda! Waktu semua pemain berhenti.", "warning");
+          } else {
+            const resumeMs = Math.max(
+              1000,
+              Number(state.roomData.pausedRemainingMs) ||
+                (Number(q.timer) || 30) * 1000,
+            );
+            await updateDoc(roomDocRef(state.roomPin), {
+              isPaused: false,
+              questionDurationMs: resumeMs,
+              questionStartedAt: serverTimestamp(),
+              pausedRemainingMs: null,
+            });
+            showToast("Kuis dilanjutkan serempak!", "success");
+          }
+        } catch (err) {
+          console.error("Gagal toggle pause:", err);
+          showToast("Gagal mengubah status jeda.", "error");
+        }
+      }
+
+      // Hentikan Kuis Sewaktu-waktu
+      async function handleStopQuizEarly() {
+        if (!currentUser || !state.roomPin || !state.roomData) return;
+        const ok = await showConfirm(
+          "Hentikan Kuis Sekarang?",
+          "Jawaban pada soal yang sedang berjalan akan langsung dihitung dan kuis segera berakhir ke Podium Juara.",
+        );
+        if (!ok) return;
+
+        const qIdx = state.roomData.currentQuestionIndex || 0;
+        await handleQuestionTimeUp(qIdx, { isManualSkip: true, stopEarly: true });
+      }
+
+      // Evaluasi otomatis, akumulasi skor, lalu lanjut soal berikutnya atau Podium
+      async function handleQuestionTimeUp(
+        qIdx,
+        { isManualSkip = false, stopEarly = false } = {},
+      ) {
         if (!currentUser || !state.roomData || !state.roomPin) return;
         if (state.roomData.status !== "question") return;
         if (state.advancingForQIdx >= qIdx) return;
@@ -2291,32 +2495,31 @@
 
         const qs = getRoomQuestions();
         const q = qs[qIdx];
-        const hasNext = qIdx + 1 < qs.length;
+        const hasNext = !stopEarly && qIdx + 1 < qs.length;
 
         const ov = document.getElementById("hq-transition-overlay");
-        document.getElementById("hq-transition-text").textContent = hasNext
-          ? `Waktu Soal #${qIdx + 1} Habis!`
-          : "Soal Terakhir Selesai!";
+        document.getElementById("hq-transition-text").textContent = stopEarly
+          ? "Menghentikan Kuis..."
+          : hasNext
+            ? `Waktu Soal #${qIdx + 1} Habis!`
+            : "Soal Terakhir Selesai!";
         ov.classList.remove("hidden");
         ov.classList.add("flex");
 
-        // Jeda singkat agar kiriman jawaban di detik terakhir masuk dengan aman
-        await new Promise((res) => setTimeout(res, isManualSkip ? 350 : 1100));
+        await new Promise((res) => setTimeout(res, isManualSkip ? 300 : 1000));
 
         try {
           const pin = state.roomPin;
-          const startedAt = state.roomData.questionStartedAt || Date.now();
           const roundAnswers = state.answers.filter(
             (a) => a.questionIndex === qIdx,
           );
           const ansByPlayer = new Map();
           roundAnswers.forEach((a) => ansByPlayer.set(a.playerId, a));
 
-          // Hitung & simpan skor otomatis untuk setiap peserta
           await Promise.all(
             state.players.map(async (p) => {
               const ans = ansByPlayer.get(p.playerId);
-              const evalRes = evaluateAnswer(ans, q, startedAt);
+              const evalRes = evaluateAnswer(ans, q);
 
               await updateDoc(playerDocRef(pin, p.playerId), {
                 totalScore: (p.totalScore || 0) + evalRes.points,
@@ -2339,16 +2542,24 @@
             }),
           );
 
-          // Langsung lanjut ke soal berikutnya atau Podium Akhir
           if (hasNext) {
+            const nextQ = qs[qIdx + 1];
+            const nextDurationMs = (Number(nextQ?.timer) || 30) * 1000;
             await updateDoc(roomDocRef(pin), {
               status: "question",
               currentQuestionIndex: qIdx + 1,
-              questionStartedAt: Date.now(),
+              questionStartedAt: serverTimestamp(),
+              questionDurationMs: nextDurationMs,
+              originalDurationMs: nextDurationMs,
+              isPaused: false,
+              pausedRemainingMs: null,
             });
           } else {
             await updateDoc(roomDocRef(pin), {
               status: "podium",
+              isPaused: false,
+              pausedRemainingMs: null,
+              endedEarly: !!stopEarly,
             });
           }
         } catch (err) {
@@ -2356,10 +2567,111 @@
           hideTransitionOverlay();
           state.advancingForQIdx = qIdx - 1;
           showToast(
-            "Terjadi gangguan saat menghitung skor. Klik Lanjut Sekarang.",
+            "Terjadi gangguan saat menghitung skor. Coba klik tombol lagi.",
             "error",
           );
         }
+      }
+
+      // Render Scoreboard Real-Time di Layar Host selama soal berjalan
+      function renderHostLiveScoreboard() {
+        const board = document.getElementById("hq-live-scoreboard");
+        if (!board || !state.roomData || state.roomData.status !== "question") return;
+
+        const qs = getRoomQuestions();
+        const qIdx = state.roomData.currentQuestionIndex || 0;
+        const q = qs[qIdx];
+        if (!q) return;
+
+        const roundAnswers = state.answers.filter(
+          (a) => a.questionIndex === qIdx,
+        );
+        const ansMap = new Map();
+        roundAnswers.forEach((a) => ansMap.set(a.playerId, a));
+
+        let liveCorrect = 0;
+        let liveWrong = 0;
+
+        // Gabungkan totalScore sebelumnya + pratinjau skor ronde ini secara real-time
+        const liveRows = state.players.map((p) => {
+          const ans = ansMap.get(p.playerId);
+          let roundPoints = 0;
+          let status = "waiting"; // 'waiting' | 'correct' | 'wrong'
+          let responseSec = null;
+
+          if (ans) {
+            const ev = evaluateAnswer(ans, q);
+            roundPoints = ev.points;
+            status = ev.isCorrect ? "correct" : "wrong";
+            responseSec = (ev.responseTimeMs / 1000).toFixed(1);
+            if (ev.isCorrect) liveCorrect++;
+            else liveWrong++;
+          }
+
+          return {
+            ...p,
+            liveTotalScore: (p.totalScore || 0) + roundPoints,
+            roundPoints,
+            status,
+            responseSec,
+            liveCorrectTotal:
+              (p.correctCount || 0) + (status === "correct" ? 1 : 0),
+          };
+        });
+
+        liveRows.sort(
+          (a, b) =>
+            b.liveTotalScore - a.liveTotalScore ||
+            b.roundPoints - a.roundPoints ||
+            (a.joinedAt || 0) - (b.joinedAt || 0),
+        );
+
+        document.getElementById("hq-live-correct-count").textContent = liveCorrect;
+        document.getElementById("hq-live-wrong-count").textContent = liveWrong;
+
+        if (liveRows.length === 0) {
+          board.innerHTML = `<p class="text-sm text-orange-200/70 italic text-center py-8">Belum ada peserta di room ini...</p>`;
+          return;
+        }
+
+        board.innerHTML = liveRows
+          .map((p, idx) => {
+            const rankBadgeStyle =
+              idx === 0
+                ? "bg-yellow-400 text-red-950 border-yellow-200"
+                : idx === 1
+                  ? "bg-orange-300 text-red-950 border-orange-200"
+                  : idx === 2
+                    ? "bg-amber-600 text-white border-amber-400"
+                    : "bg-red-950 text-yellow-300 border-yellow-400/30";
+
+            let statusPill = `<span class="px-2.5 py-1 rounded-lg bg-white/10 text-orange-200/80 text-[11px] font-bold">Menunggu...</span>`;
+            if (p.status === "correct") {
+              statusPill = `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-[11px] font-extrabold"><i class="fa-solid fa-check mr-1"></i>+${p.roundPoints} (${p.responseSec}s)</span>`;
+            } else if (p.status === "wrong") {
+              statusPill = `<span class="px-2.5 py-1 rounded-lg bg-red-600/35 border border-red-400/40 text-red-200 text-[11px] font-bold"><i class="fa-solid fa-xmark mr-1"></i>Salah (${p.responseSec}s)</span>`;
+            }
+
+            return `
+              <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-black/35 border ${idx === 0 ? "border-yellow-400/50" : "border-orange-300/15"} transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-xl border font-black text-sm flex items-center justify-center shrink-0 ${rankBadgeStyle}">#${idx + 1}</span>
+                  <div class="min-w-0">
+                    <p class="font-extrabold text-white truncate text-sm sm:text-base">${escapeHtml(p.name)}</p>
+                    <p class="text-[11px] text-orange-200/80">Total Benar: ${p.liveCorrectTotal} soal</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  ${statusPill}
+                  <div class="text-right min-w-[70px]">
+                    <p class="font-black text-yellow-300 text-lg sm:text-xl leading-none tabular-nums">${p.liveTotalScore}</p>
+                    <p class="text-[10px] text-orange-200/70 font-bold uppercase mt-0.5">Poin</p>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
       }
 
       function updateHostPlayersUI() {
@@ -2524,7 +2836,7 @@
       }
 
       // =========================================================================
-      // 8. LOGIKA PEMAIN (GABUNG, MENJAWAB CEPAT, HASIL AKHIR)
+      // 8. LOGIKA PEMAIN (GABUNG, TIMER SEREMPAK, PAUSE OVERLAY, HASIL AKHIR)
       // =========================================================================
       async function joinRoomAsPlayer(pinInput, nameInput) {
         if (!currentUser) {
@@ -2581,6 +2893,10 @@
           state.timerInterval = null;
         }
 
+        const pauseOverlay = document.getElementById("pq-paused-overlay");
+        pauseOverlay.classList.add("hidden");
+        pauseOverlay.classList.remove("flex");
+
         if (r.status === "lobby") {
           showView("view-player-lobby");
           document.getElementById("pl-my-name").textContent =
@@ -2595,13 +2911,13 @@
             q.text || "Lihat gambar soal dan ketik jawaban esaimu di bawah.";
 
           const imgWrap = document.getElementById("pq-image-wrapper");
-          if (r.showImageOnMobile) {
+          if (r.showImageOnMobile !== false) {
             imgWrap.innerHTML = renderImageHTML(q, "max-h-56");
           } else {
             imgWrap.innerHTML = `
             <div class="w-full py-5 px-4 text-center bg-red-950/80 border border-orange-400/30 rounded-2xl">
-              <i class="fa-solid fa-tv text-yellow-400 text-2xl mb-1"></i>
-              <p class="text-xs sm:text-sm font-bold text-orange-100">Lihat gambar soal di layar Proyektor Host</p>
+              <i class="fa-solid fa-image text-yellow-400 text-2xl mb-1"></i>
+              <p class="text-xs sm:text-sm font-bold text-orange-100">Gambar dinonaktifkan oleh Host</p>
             </div>
           `;
           }
@@ -2612,11 +2928,11 @@
           const formBox = document.getElementById("pq-answer-form-box");
           const subBox = document.getElementById("pq-submitted-box");
           const submitBtn = document.getElementById("btn-submit-answer");
+          const ansInput = document.getElementById("pq-answer-input");
 
           if (state.lastRenderedQIdx !== qIdx) {
             state.lastRenderedQIdx = qIdx;
-            state.localQuestionReceivedAt = Date.now();
-            document.getElementById("pq-answer-input").value = "";
+            ansInput.value = "";
             document.getElementById("pq-char-count").textContent =
               "0 / 600 karakter";
             submitBtn.disabled = false;
@@ -2634,30 +2950,52 @@
             subBox.classList.add("hidden");
           }
 
+          // Cek status Pause dari Host
+          if (r.isPaused) {
+            const tState = getSynchronizedTimerState(r, q);
+            const remSec = Math.ceil(tState.remainingMs / 1000);
+            document.getElementById("pq-timer-text").textContent = remSec + "s";
+            document.getElementById("pq-paused-time-text").textContent = remSec;
+            pauseOverlay.classList.remove("hidden");
+            pauseOverlay.classList.add("flex");
+            ansInput.disabled = true;
+            submitBtn.disabled = true;
+            updatePlayerRankAndLobbyUI();
+            return;
+          } else {
+            ansInput.disabled = false;
+          }
+
           updatePlayerRankAndLobbyUI();
 
           const tText = document.getElementById("pq-timer-text");
-          const safeDuration = Number(q.timer) || 30;
           const tick = () => {
-            const elapsed =
-              (Date.now() - state.localQuestionReceivedAt) / 1000;
-            const rem = Math.max(0, Math.ceil(safeDuration - elapsed));
-            tText.textContent = rem + "s";
-            if (rem <= 0) {
+            const currentRoom = state.roomData;
+            if (!currentRoom || currentRoom.status !== "question") return;
+            const tState = getSynchronizedTimerState(currentRoom, q);
+            const remSec = Math.ceil(tState.remainingMs / 1000);
+            tText.textContent = remSec + "s";
+
+            if (tState.remainingMs <= 0) {
               submitBtn.disabled = true;
               submitBtn.textContent = "Waktu Habis! Menuju soal berikutnya...";
               if (state.timerInterval) {
                 clearInterval(state.timerInterval);
                 state.timerInterval = null;
               }
+            } else if (!existing) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML =
+                '<i class="fa-solid fa-paper-plane mr-2"></i> Kirim Jawaban';
             }
           };
           tick();
-          state.timerInterval = setInterval(tick, 250);
+          state.timerInterval = setInterval(tick, 150);
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-player-result");
-          document.getElementById("pr-status-badge").textContent =
-            "KUIS-IKTE SELESAI — HASIL AKHIR";
+          document.getElementById("pr-status-badge").textContent = r.endedEarly
+            ? "KUIS DIHENTIKAN HOST — HASIL AKHIR"
+            : "KUIS-IKTE SELESAI — HASIL AKHIR";
           document.getElementById("pr-footer-note").textContent =
             "Terima kasih sudah bermain Kuis-IKTE!";
           if (!state.confettiFired) {
@@ -2688,7 +3026,6 @@
           document.getElementById("pr-rank").textContent =
             `#${idx + 1} dari ${state.players.length}`;
 
-          // Tampilkan feedback hasil soal sebelumnya saat masuk soal baru
           const fb = document.getElementById("pq-prev-feedback");
           const currQIdx = state.roomData?.currentQuestionIndex || 0;
           if (
@@ -2714,17 +3051,22 @@
 
       async function submitPlayerAnswer() {
         if (!currentUser || !state.roomData) return;
+        if (state.roomData.isPaused) {
+          showToast("Kuis sedang dijeda oleh Host.", "warning");
+          return;
+        }
         const text = document.getElementById("pq-answer-input").value.trim();
         if (!text) {
           showToast("Ketik jawabanmu dulu ya!", "warning");
           return;
         }
 
+        const qs = getRoomQuestions();
         const qIdx = state.roomData.currentQuestionIndex || 0;
-        const responseTimeMs = Math.max(
-          100,
-          Date.now() - (state.localQuestionReceivedAt || Date.now()),
-        );
+        const q = qs[qIdx];
+        const tState = getSynchronizedTimerState(state.roomData, q);
+        const responseTimeMs = Math.max(100, Math.round(tState.elapsedTotalMs));
+
         const btn = document.getElementById("btn-submit-answer");
         btn.disabled = true;
         btn.textContent = "Mengirim...";
@@ -2745,7 +3087,7 @@
             .classList.remove("hidden");
           document.getElementById("pq-submitted-preview").textContent = text;
           document.getElementById("pq-submitted-speed").textContent =
-            `Terkirim dalam ${(responseTimeMs / 1000).toFixed(1)} detik • Otomatis lanjut saat waktu habis!`;
+            `Terkirim dalam ${(responseTimeMs / 1000).toFixed(1)} detik • Menunggu waktu habis...`;
           showToast("Jawaban terkirim!", "success");
         } catch (err) {
           console.error("Submit error:", err);
@@ -2760,6 +3102,11 @@
       function leaveSession() {
         cleanupListeners();
         hideTransitionOverlay();
+        const pauseOverlay = document.getElementById("pq-paused-overlay");
+        if (pauseOverlay) {
+          pauseOverlay.classList.add("hidden");
+          pauseOverlay.classList.remove("flex");
+        }
         state.role = null;
         state.roomPin = null;
         state.playerId = null;
@@ -2865,7 +3212,6 @@
           };
         });
 
-      // Navigasi Header
       document
         .getElementById("btn-brand-home")
         .addEventListener("click", async () => {
@@ -2890,14 +3236,13 @@
           if (ok) leaveSession();
         });
 
-      // Dashboard & Editor Paket
       document
         .getElementById("btn-new-quiz-pack")
         .addEventListener("click", async () => {
           const newPack = {
             id: generateId("quiz"),
             title: "Paket Kuis-IKTE Baru",
-            showImageOnMobile: false,
+            showImageOnMobile: true,
             questions: [],
             updatedAt: Date.now(),
           };
@@ -2924,7 +3269,7 @@
           document.getElementById("label-show-img-mobile").textContent = e
             .target.checked
             ? "ON (Tampil di HP)"
-            : "OFF (Hemat Sinyal)";
+            : "OFF (Sembunyi)";
           await syncEditingQuizToCloud(true);
         });
 
@@ -2939,7 +3284,6 @@
           launchLiveRoomFromPack(state.editingQuiz);
         });
 
-      // Modal Soal (Upload, Drag & Drop, Paste Ctrl+V, URL)
       document
         .getElementById("btn-add-question")
         .addEventListener("click", () => openQuestionModal(-1));
@@ -3053,47 +3397,36 @@
         .getElementById("btn-start-quiz")
         .addEventListener("click", async () => {
           if (!currentUser || !state.roomPin) return;
+          const qs = getRoomQuestions();
+          const firstDurationMs = (Number(qs[0]?.timer) || 30) * 1000;
           state.advancingForQIdx = -1;
           state.confettiFired = false;
           await updateDoc(roomDocRef(state.roomPin), {
             status: "question",
             currentQuestionIndex: 0,
-            questionStartedAt: Date.now(),
+            questionStartedAt: serverTimestamp(),
+            questionDurationMs: firstDurationMs,
+            originalDurationMs: firstDurationMs,
+            isPaused: false,
+            pausedRemainingMs: null,
+            endedEarly: false,
           });
         });
 
-      // Zoom gambar proyektor
-      document.getElementById("hq-image-card").addEventListener("click", () => {
-        const qs = getRoomQuestions();
-        const q = qs[state.roomData?.currentQuestionIndex || 0];
-        if (!q) return;
-        document.getElementById("zoom-content").innerHTML = renderImageHTML(
-          q,
-          "max-h-[88vh]",
-        );
-        const zm = document.getElementById("zoom-modal");
-        zm.classList.remove("hidden");
-        zm.classList.add("flex");
-      });
-      const closeZoom = () => {
-        const zm = document.getElementById("zoom-modal");
-        zm.classList.add("hidden");
-        zm.classList.remove("flex");
-      };
       document
-        .getElementById("zoom-modal")
-        .addEventListener("click", closeZoom);
-      document
-        .getElementById("btn-close-zoom")
-        .addEventListener("click", closeZoom);
+        .getElementById("btn-toggle-pause")
+        .addEventListener("click", togglePauseQuiz);
 
-      // Tombol skip manual jika semua peserta sudah selesai lebih cepat
       document
         .getElementById("btn-skip-next-question")
         .addEventListener("click", () => {
           const qIdx = state.roomData?.currentQuestionIndex || 0;
-          handleQuestionTimeUp(qIdx, true);
+          handleQuestionTimeUp(qIdx, { isManualSkip: true, stopEarly: false });
         });
+
+      document
+        .getElementById("btn-stop-quiz")
+        .addEventListener("click", handleStopQuizEarly);
 
       document
         .getElementById("btn-toggle-all-ranks")
@@ -3139,7 +3472,7 @@
         .addEventListener("click", submitPlayerAnswer);
 
       // =========================================================================
-      // 10. BOOTSTRAP FIREBASE AUTH & DETEKSI ?join=PIN
+      // 10. BOOTSTRAP FIREBASE AUTH, SINKRONISASI JAM & DETEKSI ?join=PIN
       // =========================================================================
       async function initApp() {
         const dot = document.getElementById("connection-dot");
@@ -3180,6 +3513,8 @@
           } else {
             currentUser = (await signInAnonymously(auth)).user;
           }
+
+          await calibrateServerClock();
 
           dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
           txt.textContent = "Terhubung Live";
