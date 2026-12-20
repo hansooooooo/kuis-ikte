@@ -2,7 +2,10 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content"
+    />
     <title>Kuis-IKTE — Kuis Live Gambar & Esai</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -1095,39 +1098,47 @@
           </div>
         </div>
 
-        <!-- Sticky Timer & Info Bar (Tetap terlihat saat scroll / ngetik di HP) -->
+        <!-- Floating Timer & Info Bar (Mengikuti visualViewport saat keyboard HP muncul) -->
         <div
           id="pq-sticky-hud"
-          class="sticky top-[69px] z-30 rounded-2xl bg-red-950/95 backdrop-blur-md border border-yellow-400/40 shadow-2xl overflow-hidden"
+          class="fixed left-0 right-0 z-40 px-4 pointer-events-none"
+          style="top: 74px"
         >
-          <div class="flex items-center justify-between gap-2 px-4 py-2.5">
-            <span
-              id="pq-number"
-              class="px-3 py-1 rounded-xl bg-yellow-400 text-red-950 font-black text-xs sm:text-sm"
-              >Soal 1 / 2</span
-            >
-            <span
-              class="px-3 py-1 rounded-xl bg-black/45 border border-orange-300/25 text-orange-100 font-bold text-xs"
-            >
-              Skor: <strong id="pq-live-score" class="text-yellow-300">0</strong>
-            </span>
-            <div
-              id="pq-timer-badge"
-              class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/50 border border-yellow-400/40 font-black text-base sm:text-lg text-yellow-300 tabular-nums transition-colors"
-            >
-              <i class="fa-regular fa-clock text-sm"></i>
-              <span id="pq-timer-text">30s</span>
+          <div
+            class="max-w-xl mx-auto rounded-2xl bg-red-950/95 backdrop-blur-md border border-yellow-400/50 shadow-2xl overflow-hidden pointer-events-auto"
+          >
+            <div class="flex items-center justify-between gap-2 px-4 py-2.5">
+              <span
+                id="pq-number"
+                class="px-3 py-1 rounded-xl bg-yellow-400 text-red-950 font-black text-xs sm:text-sm"
+                >Soal 1 / 2</span
+              >
+              <span
+                class="px-3 py-1 rounded-xl bg-black/45 border border-orange-300/25 text-orange-100 font-bold text-xs"
+              >
+                Skor: <strong id="pq-live-score" class="text-yellow-300">0</strong>
+              </span>
+              <div
+                id="pq-timer-badge"
+                class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/50 border border-yellow-400/40 font-black text-base sm:text-lg text-yellow-300 tabular-nums transition-colors"
+              >
+                <i class="fa-regular fa-clock text-sm"></i>
+                <span id="pq-timer-text">30s</span>
+              </div>
+            </div>
+            <!-- Progress Bar Waktu Mundur -->
+            <div class="w-full h-1.5 bg-black/60">
+              <div
+                id="pq-timer-bar"
+                class="h-full bg-gradient-to-r from-yellow-300 via-orange-500 to-red-600 transition-all duration-150"
+                style="width: 100%"
+              ></div>
             </div>
           </div>
-          <!-- Progress Bar Waktu Mundur -->
-          <div class="w-full h-1.5 bg-black/60">
-            <div
-              id="pq-timer-bar"
-              class="h-full bg-gradient-to-r from-yellow-300 via-orange-500 to-red-600 transition-all duration-150"
-              style="width: 100%"
-            ></div>
-          </div>
         </div>
+
+        <!-- Ruang kompensasi agar konten tidak tertutup Floating Timer Bar -->
+        <div class="h-16"></div>
 
         <!-- Banner Hasil Soal Sebelumnya -->
         <div
@@ -1147,16 +1158,33 @@
           ></h3>
         </div>
 
-        <!-- Kotak Ketik Esai -->
+        <!-- Kotak Ketik Esai (dengan Timer & Bar Mini tepat di atas kolom ketik) -->
         <div
           id="pq-answer-form-box"
           class="glass-card rounded-3xl p-4 sm:p-5 space-y-3"
         >
-          <label
-            for="pq-answer-input"
-            class="block text-xs font-extrabold uppercase tracking-wider text-yellow-300"
-            >Jawaban Esaimu:</label
-          >
+          <div class="flex items-center justify-between gap-2">
+            <label
+              for="pq-answer-input"
+              class="block text-xs font-extrabold uppercase tracking-wider text-yellow-300"
+              >Jawaban Esaimu:</label
+            >
+            <div
+              id="pq-inline-timer-badge"
+              class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/50 border border-yellow-400/40 font-black text-xs text-yellow-300 tabular-nums transition-colors"
+            >
+              <i class="fa-regular fa-clock text-[11px]"></i>
+              <span>Sisa: <strong id="pq-inline-timer-text">30s</strong></span>
+            </div>
+          </div>
+          <!-- Progress Bar Mini tepat di atas kotak ketik -->
+          <div class="w-full h-1.5 bg-black/55 rounded-full overflow-hidden">
+            <div
+              id="pq-inline-timer-bar"
+              class="h-full bg-gradient-to-r from-yellow-300 via-orange-500 to-red-600 transition-all duration-150"
+              style="width: 100%"
+            ></div>
+          </div>
           <textarea
             id="pq-answer-input"
             rows="3"
@@ -1597,6 +1625,28 @@
             state.role === "host"
               ? "Mode Host — Scoreboard Real-Time"
               : "Mode Pemain";
+        }
+
+        if (viewId === "view-player-question") {
+          requestAnimationFrame(syncPlayerHudPosition);
+        }
+      }
+
+      // Menjaga Floating Timer HUD selalu terlihat di atas layar saat keyboard HP muncul
+      function syncPlayerHudPosition() {
+        const hud = document.getElementById("pq-sticky-hud");
+        const view = document.getElementById("view-player-question");
+        if (!hud || !view || view.classList.contains("hidden")) return;
+
+        const header = document.getElementById("main-header");
+        const vv = window.visualViewport;
+        if (vv && vv.offsetTop > 2) {
+          hud.style.top = Math.round(vv.offsetTop + 6) + "px";
+        } else {
+          const headerBottom = header
+            ? Math.max(0, Math.round(header.getBoundingClientRect().bottom))
+            : 69;
+          hud.style.top = headerBottom + 6 + "px";
         }
       }
 
@@ -2847,7 +2897,7 @@
       }
 
       // =========================================================================
-      // 8. LOGIKA PEMAIN (GABUNG, STICKY TIMER SEREMPAK, PAUSE OVERLAY, HASIL AKHIR)
+      // 8. LOGIKA PEMAIN (GABUNG, FLOATING + INLINE TIMER, PAUSE, HASIL AKHIR)
       // =========================================================================
       async function joinRoomAsPlayer(pinInput, nameInput) {
         if (!currentUser) {
@@ -2896,23 +2946,32 @@
         const tText = document.getElementById("pq-timer-text");
         const tBar = document.getElementById("pq-timer-bar");
         const tBadge = document.getElementById("pq-timer-badge");
+
+        const inlineText = document.getElementById("pq-inline-timer-text");
+        const inlineBar = document.getElementById("pq-inline-timer-bar");
+        const inlineBadge = document.getElementById("pq-inline-timer-badge");
+
         const remSec = Math.ceil(tState.remainingMs / 1000);
         const pct = Math.max(
           0,
           Math.min(100, (tState.remainingMs / tState.originalDurationMs) * 100),
         );
+        const isUrgent = !tState.isPaused && remSec <= 5 && remSec > 0;
 
         tText.textContent = remSec + "s";
         if (tBar) tBar.style.width = pct + "%";
+        if (inlineText) inlineText.textContent = remSec + "s";
+        if (inlineBar) inlineBar.style.width = pct + "%";
 
         if (tBadge) {
-          if (!tState.isPaused && remSec <= 5 && remSec > 0) {
-            tBadge.className =
-              "flex items-center gap-1.5 px-3 py-1 rounded-xl bg-red-600/85 border border-red-300 font-black text-base sm:text-lg text-white tabular-nums animate-pulse transition-colors";
-          } else {
-            tBadge.className =
-              "flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/50 border border-yellow-400/40 font-black text-base sm:text-lg text-yellow-300 tabular-nums transition-colors";
-          }
+          tBadge.className = isUrgent
+            ? "flex items-center gap-1.5 px-3 py-1 rounded-xl bg-red-600/85 border border-red-300 font-black text-base sm:text-lg text-white tabular-nums animate-pulse transition-colors"
+            : "flex items-center gap-1.5 px-3 py-1 rounded-xl bg-black/50 border border-yellow-400/40 font-black text-base sm:text-lg text-yellow-300 tabular-nums transition-colors";
+        }
+        if (inlineBadge) {
+          inlineBadge.className = isUrgent
+            ? "flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-red-600/85 border border-red-300 font-black text-xs text-white tabular-nums animate-pulse transition-colors"
+            : "flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/50 border border-yellow-400/40 font-black text-xs text-yellow-300 tabular-nums transition-colors";
         }
 
         return remSec;
@@ -2986,6 +3045,8 @@
             formBox.classList.remove("hidden");
             subBox.classList.add("hidden");
           }
+
+          syncPlayerHudPosition();
 
           // Cek status Pause dari Host
           if (r.isPaused) {
@@ -3494,12 +3555,25 @@
           );
         });
 
-      document
-        .getElementById("pq-answer-input")
-        .addEventListener("input", (e) => {
-          document.getElementById("pq-char-count").textContent =
-            `${e.target.value.length} / 600 karakter`;
-        });
+      const pqAnswerInput = document.getElementById("pq-answer-input");
+      pqAnswerInput.addEventListener("input", (e) => {
+        document.getElementById("pq-char-count").textContent =
+          `${e.target.value.length} / 600 karakter`;
+      });
+      pqAnswerInput.addEventListener("focus", () => {
+        setTimeout(syncPlayerHudPosition, 120);
+        setTimeout(syncPlayerHudPosition, 350);
+      });
+      pqAnswerInput.addEventListener("blur", () => {
+        setTimeout(syncPlayerHudPosition, 150);
+      });
+
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncPlayerHudPosition);
+        window.visualViewport.addEventListener("scroll", syncPlayerHudPosition);
+      }
+      window.addEventListener("scroll", syncPlayerHudPosition, { passive: true });
+      window.addEventListener("resize", syncPlayerHudPosition);
 
       document
         .getElementById("btn-submit-answer")
