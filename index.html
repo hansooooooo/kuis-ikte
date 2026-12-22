@@ -974,6 +974,39 @@
         </div>
       </section>
 
+      <section id="view-host-reveal" class="hidden max-w-2xl mx-auto space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+          <p id="host-reveal-number" class="text-xs font-extrabold uppercase tracking-widest text-yellow-300"></p>
+          <div id="host-reveal-image" class="rounded-2xl overflow-hidden flex justify-center"></div>
+          <h3 id="host-reveal-question" class="text-base sm:text-lg font-extrabold text-white break-words"></h3>
+          <div id="host-reveal-answer" class="rounded-2xl bg-emerald-500/20 border border-emerald-400/50 p-4"></div>
+        </div>
+        
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-black text-white">Jawaban Para Pemain 😂</h3>
+          <div id="host-reveal-list" class="space-y-2"></div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="btn-reveal-next" class="px-6 py-4 rounded-2xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-red-950 font-black shadow-xl disabled:opacity-50"></button>
+          <button id="btn-reveal-stop" class="px-5 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold">Akhiri Kuis</button>
+        </div>
+      </section>
+
+      <section id="view-player-reveal" class="hidden max-w-2xl mx-auto space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+          <p id="player-reveal-number" class="text-xs font-extrabold uppercase tracking-widest text-yellow-300"></p>
+          <div id="player-reveal-image" class="rounded-2xl overflow-hidden flex justify-center"></div>
+          <h3 id="player-reveal-question" class="text-base sm:text-lg font-extrabold text-white break-words"></h3>
+          <div id="player-reveal-answer" class="rounded-2xl bg-emerald-500/20 border border-emerald-400/50 p-4"></div>
+        </div>
+        <div id="player-reveal-me" class="rounded-2xl bg-black/45 border border-yellow-400/40 p-4 text-center"></div>
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
+          <h3 class="font-black text-white">Jawaban Para Pemain 😂</h3>
+          <div id="player-reveal-list" class="space-y-2"></div>
+        </div>
+        <p class="text-center text-xs text-orange-200">Menunggu Host lanjut...</p>
+      </section>
+
       <!-- ==================== 6. HOST LIVE: PODIUM & KLASEMEN AKHIR ==================== -->
       <section id="view-host-leaderboard" class="hidden space-y-6">
         <div class="text-center space-y-1.5">
@@ -1116,7 +1149,7 @@
               <span
                 class="px-3 py-1 rounded-xl bg-black/45 border border-orange-300/25 text-orange-100 font-bold text-xs"
               >
-                Skor: <strong id="pq-live-score" class="text-yellow-300">0</strong>
+                Skor: <strong id="pq-live-score" class="text-yellow-300">0</strong> &bull; Peringkat: <strong id="pq-live-rank" class="text-yellow-300">-</strong>
               </span>
               <div
                 id="pq-timer-badge"
@@ -1282,6 +1315,10 @@
           <p id="pr-footer-note" class="text-xs text-orange-100/85 pt-1">
             Terima kasih sudah bermain Kuis-IKTE!
           </p>
+        </div>
+        <div class="glass-card rounded-3xl p-5 space-y-3 text-left">
+          <h3 class="font-black text-white text-center">Klasemen Keseluruhan</h3>
+          <div id="pr-full-list" class="space-y-2"></div>
         </div>
       </section>
     </main>
@@ -2280,6 +2317,7 @@
             } else if (state.role === "player") {
               updatePlayerRankAndLobbyUI();
             }
+            renderRevealUI();
           },
           (err) => {
             console.error("Players snapshot error:", err);
@@ -2299,6 +2337,7 @@
               updateHostAnswersUI();
               renderHostLiveScoreboard();
             }
+            renderRevealUI();
           },
           (err) => {
             console.error("Answers snapshot error:", err);
@@ -2443,6 +2482,13 @@
           updateHostAnswersUI();
           renderHostLiveScoreboard();
           startHostTimer(q, qIdx);
+        } else if (r.status === "reveal" && q) {
+          showView("view-host-reveal");
+          const btn = document.getElementById("btn-reveal-next");
+          btn.disabled = false;
+          btn.textContent =
+            qIdx + 1 < qs.length ? "Lanjut Soal Berikutnya →" : "Lihat Podium Juara 🏆";
+          renderRevealUI();
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-host-leaderboard");
           document.getElementById("hl-badge").textContent = r.endedEarly
@@ -2604,26 +2650,12 @@
             }),
           );
 
-          if (hasNext) {
-            const nextQ = qs[qIdx + 1];
-            const nextDurationMs = (Number(nextQ?.timer) || 30) * 1000;
-            await updateDoc(roomDocRef(pin), {
-              status: "question",
-              currentQuestionIndex: qIdx + 1,
-              questionStartedAt: serverTimestamp(),
-              questionDurationMs: nextDurationMs,
-              originalDurationMs: nextDurationMs,
-              isPaused: false,
-              pausedRemainingMs: null,
-            });
-          } else {
-            await updateDoc(roomDocRef(pin), {
-              status: "podium",
-              isPaused: false,
-              pausedRemainingMs: null,
-              endedEarly: !!stopEarly,
-            });
-          }
+          await updateDoc(roomDocRef(pin), {
+            status: stopEarly ? "podium" : "reveal",
+            isPaused: false,
+            pausedRemainingMs: null,
+            endedEarly: !!stopEarly,
+          });
         } catch (err) {
           console.error("Gagal auto-next:", err);
           hideTransitionOverlay();
@@ -2632,6 +2664,115 @@
             "Terjadi gangguan saat menghitung skor. Coba klik tombol lagi.",
             "error",
           );
+        }
+      }
+
+      // Lanjut dari halaman jawaban: soal berikutnya atau Podium
+      async function advanceFromReveal({ stop = false } = {}) {
+        if (!state.roomPin || state.roomData?.status !== "reveal") return;
+        const qs = getRoomQuestions();
+        const next = (state.roomData.currentQuestionIndex || 0) + 1;
+        const btn = document.getElementById("btn-reveal-next");
+        btn.disabled = true;
+        try {
+          if (!stop && next < qs.length) {
+            const ms = (Number(qs[next]?.timer) || 30) * 1000;
+            await updateDoc(roomDocRef(state.roomPin), {
+              status: "question",
+              currentQuestionIndex: next,
+              questionStartedAt: serverTimestamp(),
+              questionDurationMs: ms,
+              originalDurationMs: ms,
+              isPaused: false,
+              pausedRemainingMs: null,
+            });
+          } else {
+            await updateDoc(roomDocRef(state.roomPin), {
+              status: "podium",
+              endedEarly: stop && next < qs.length,
+            });
+          }
+        } catch (err) {
+          console.error("Gagal lanjut:", err);
+          btn.disabled = false;
+          showToast("Gagal melanjutkan kuis. Coba lagi.", "error");
+        }
+      }
+
+      // Halaman jawaban benar + jawaban semua pemain (Host & Pemain)
+      function renderRevealUI() {
+        const r = state.roomData;
+        if (r?.status !== "reveal") return;
+        const role = state.role === "host" ? "host" : "player";
+        const qs = getRoomQuestions();
+        const qIdx = r.currentQuestionIndex || 0;
+        const q = qs[qIdx];
+        if (!q) return;
+        const el = (name) => document.getElementById(`${role}-reveal-${name}`);
+
+        el("number").textContent = `Waktu habis • Soal ${qIdx + 1} / ${qs.length}`;
+        el("question").textContent = q.text || "";
+        const imgKey = `${r.roomPin}-${qIdx}`;
+        if (el("image").dataset.key !== imgKey) {
+          el("image").dataset.key = imgKey;
+          el("image").innerHTML =
+            role === "host" || r.showImageOnMobile !== false
+              ? renderImageHTML(q, "max-h-48")
+              : "";
+        }
+
+        const keys = String(q.keywords || "")
+          .split(/[,;\n]+/)
+          .map((k) => k.trim())
+          .filter(Boolean);
+        const hint =
+          keys.length > 1
+            ? q.matchMode === "all"
+              ? " (harus memuat semua)"
+              : q.matchMode === "proportional"
+                ? " (poin sesuai jumlah yang cocok)"
+                : " (cukup salah satu)"
+            : "";
+        el("answer").innerHTML = `
+          <p class="text-[11px] font-extrabold uppercase text-emerald-200">Jawaban Benar${hint}</p>
+          <p class="text-xl font-black text-white break-words">${keys.length ? keys.map(escapeHtml).join(" • ") : "Kunci jawaban belum diisi"}</p>`;
+
+        const rows = state.players.map((p) => {
+          const ans = state.answers.find(
+            (a) => a.questionIndex === qIdx && a.playerId === p.playerId,
+          );
+          return { p, ans, ev: evaluateAnswer(ans, q) };
+        });
+        // Urutan: yang salah dulu (biar seru), lalu benar, lalu tidak menjawab
+        const group = (x) => (!x.ans ? 2 : x.ev.isCorrect ? 1 : 0);
+        rows.sort((a, b) => group(a) - group(b));
+
+        el("list").innerHTML = rows
+          .map(({ p, ans, ev }) => {
+            const badge = !ans
+              ? '<span class="text-orange-200/70">Tidak menjawab</span>'
+              : ev.isCorrect
+                ? `<span class="text-emerald-300">✔ +${ev.points}</span>`
+                : '<span class="text-red-300">✘ Salah</span>';
+            const me = p.playerId === state.playerId;
+            return `
+              <div class="rounded-2xl px-4 py-3 bg-black/35 border ${me ? "border-yellow-400" : "border-orange-300/15"}">
+                <div class="flex justify-between gap-3 text-xs font-bold">
+                  <span class="text-yellow-300 truncate">${escapeHtml(p.name)}${me ? " (Kamu)" : ""}</span>
+                  <span class="shrink-0">${badge}</span>
+                </div>
+                ${ans ? `<p class="text-white mt-1 break-words whitespace-pre-wrap">${escapeHtml(ans.answerText)}</p>` : ""}
+              </div>`;
+          })
+          .join("");
+
+        if (role === "player") {
+          const idx = state.players.findIndex((p) => p.playerId === state.playerId);
+          if (idx >= 0)
+            document.getElementById("player-reveal-me").innerHTML = `
+              <p class="text-xs font-bold text-orange-200">Peringkatmu sekarang</p>
+              <p class="text-3xl font-black text-yellow-300">#${idx + 1} <span class="text-base text-white">dari ${state.players.length}</span></p>
+              <p class="text-sm font-bold text-white">Total skor: ${state.players[idx].totalScore || 0}</p>`;
         }
       }
 
@@ -3073,7 +3214,7 @@
 
             if (tState.remainingMs <= 0) {
               submitBtn.disabled = true;
-              submitBtn.textContent = "Waktu Habis! Menuju soal berikutnya...";
+              submitBtn.textContent = "Waktu Habis! Menuju jawaban...";
               if (state.timerInterval) {
                 clearInterval(state.timerInterval);
                 state.timerInterval = null;
@@ -3086,6 +3227,11 @@
           };
           tick();
           state.timerInterval = setInterval(tick, 150);
+        } else if (r.status === "reveal" && q) {
+          document.activeElement?.blur();
+          showView("view-player-reveal");
+          window.scrollTo(0, 0);
+          renderRevealUI();
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-player-result");
           document.getElementById("pr-status-badge").textContent = r.endedEarly
@@ -3120,6 +3266,22 @@
             `${me.correctCount || 0} / ${totalQ}`;
           document.getElementById("pr-rank").textContent =
             `#${idx + 1} dari ${state.players.length}`;
+
+          // Peringkat baru bermakna setelah soal pertama dinilai
+          document.getElementById("pq-live-rank").textContent =
+            me.lastRoundQIdx >= 0
+              ? `#${idx + 1}/${state.players.length}`
+              : "-";
+
+          document.getElementById("pr-full-list").innerHTML = state.players
+            .map(
+              (p, i) => `
+              <div class="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-black/30 border ${i === idx ? "border-yellow-400" : "border-orange-300/15"}">
+                <span class="font-bold text-white truncate">${["🥇", "🥈", "🥉"][i] || `#${i + 1}`} ${escapeHtml(p.name)}${i === idx ? " (Kamu)" : ""}</span>
+                <span class="font-black text-yellow-300 shrink-0">${p.totalScore || 0}</span>
+              </div>`,
+            )
+            .join("");
 
           const fb = document.getElementById("pq-prev-feedback");
           const currQIdx = state.roomData?.currentQuestionIndex || 0;
@@ -3542,6 +3704,16 @@
           clearSessionHash();
           renderQuizPacksDashboard();
           showView("view-host-dashboard");
+        });
+
+      document
+        .getElementById("btn-reveal-next")
+        .addEventListener("click", () => advanceFromReveal());
+      document
+        .getElementById("btn-reveal-stop")
+        .addEventListener("click", async () => {
+          if (await showConfirm("Akhiri Kuis?", "Kuis langsung berakhir ke Podium Juara."))
+            await advanceFromReveal({ stop: true });
         });
 
       // Form Pemain
