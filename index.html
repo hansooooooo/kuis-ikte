@@ -2676,10 +2676,13 @@
         const tick = () => {
           const r = state.roomData;
           if (r?.status !== "reveal" || state.holdReveal) return;
-          const started = extractTimestampMs(r.revealStartedAt);
-          const leftMs = started
-            ? REVEAL_SECONDS * 1000 - (getServerNow() - started)
-            : REVEAL_SECONDS * 1000;
+          // Pakai jam perangkat sendiri agar tidak terpengaruh selisih jam server
+          const key = `${r.roomPin}-${r.currentQuestionIndex || 0}`;
+          if (state.revealKey !== key) {
+            state.revealKey = key;
+            state.revealEndsAt = Date.now() + REVEAL_SECONDS * 1000;
+          }
+          const leftMs = state.revealEndsAt - Date.now();
           const sec = Math.max(0, Math.min(REVEAL_SECONDS, Math.ceil(leftMs / 1000)));
           const isLast =
             (r.currentQuestionIndex || 0) + 1 >= getRoomQuestions().length;
@@ -3890,5 +3893,6 @@
 
       window.addEventListener("DOMContentLoaded", initApp);
     </script>
+    <div style="position:fixed;bottom:4px;right:8px;z-index:90;font-size:11px;opacity:.7;pointer-events:none">Versi: jeda 5 detik</div>
   </body>
 </html>
