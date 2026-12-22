@@ -1004,7 +1004,7 @@
           <h3 class="font-black text-white">Jawaban Para Pemain 😂</h3>
           <div id="player-reveal-list" class="space-y-2"></div>
         </div>
-        <p class="text-center text-xs text-orange-200">Menunggu Host lanjut...</p>
+        <p id="player-reveal-wait" class="text-center text-sm font-bold text-orange-200"></p>
       </section>
 
       <!-- ==================== 6. HOST LIVE: PODIUM & KLASEMEN AKHIR ==================== -->
@@ -1253,7 +1253,7 @@
             Jawaban Terkirim!
           </h3>
           <p id="pq-submitted-speed" class="text-xs font-bold text-orange-200">
-            Tercatat otomatis • Menunggu waktu habis untuk lanjut soal berikutnya...
+            Tercatat otomatis • Menunggu pemain lain menjawab...
           </p>
           <div class="bg-black/45 rounded-2xl p-3.5 text-left">
             <p class="text-[11px] font-bold uppercase text-orange-200 mb-1">
@@ -2336,6 +2336,7 @@
             if (state.role === "host") {
               updateHostAnswersUI();
               renderHostLiveScoreboard();
+              checkAllAnswered();
             }
             renderRevealUI();
           },
@@ -2484,11 +2485,9 @@
           startHostTimer(q, qIdx);
         } else if (r.status === "reveal" && q) {
           showView("view-host-reveal");
-          const btn = document.getElementById("btn-reveal-next");
-          btn.disabled = false;
-          btn.textContent =
-            qIdx + 1 < qs.length ? "Lanjut Soal Berikutnya →" : "Lihat Podium Juara 🏆";
+          document.getElementById("btn-reveal-next").disabled = false;
           renderRevealUI();
+          startRevealCountdown();
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-host-leaderboard");
           document.getElementById("hl-badge").textContent = r.endedEarly
@@ -2589,7 +2588,7 @@
       // Evaluasi otomatis, akumulasi skor, lalu lanjut soal berikutnya atau Podium
       async function handleQuestionTimeUp(
         qIdx,
-        { isManualSkip = false, stopEarly = false } = {},
+        { isManualSkip = false, stopEarly = false, allAnswered = false } = {},
       ) {
         if (!currentUser || !state.roomData || !state.roomPin) return;
         if (state.roomData.status !== "question") return;
@@ -2608,8 +2607,10 @@
         const ov = document.getElementById("hq-transition-overlay");
         document.getElementById("hq-transition-text").textContent = stopEarly
           ? "Menghentikan Kuis..."
-          : hasNext
-            ? `Waktu Soal #${qIdx + 1} Habis!`
+          : allAnswered
+            ? "Semua Sudah Menjawab!"
+            : hasNext
+              ? `Waktu Soal #${qIdx + 1} Habis!`
             : "Soal Terakhir Selesai!";
         ov.classList.remove("hidden");
         ov.classList.add("flex");
@@ -2652,6 +2653,7 @@
 
           await updateDoc(roomDocRef(pin), {
             status: stopEarly ? "podium" : "reveal",
+            revealStartedAt: serverTimestamp(),
             isPaused: false,
             pausedRemainingMs: null,
             endedEarly: !!stopEarly,
@@ -2665,6 +2667,54 @@
             "error",
           );
         }
+      }
+
+      const REVEAL_SECONDS = 5; // lama halaman jawaban tampil
+
+      // Hitung mundur halaman jawaban; hanya Host yang memindahkan soal
+      function startRevealCountdown() {
+        const tick = () => {
+          const r = state.roomData;
+          if (r?.status !== "reveal" || state.holdReveal) return;
+          const started = extractTimestampMs(r.revealStartedAt);
+          const leftMs = started
+            ? REVEAL_SECONDS * 1000 - (getServerNow() - started)
+            : REVEAL_SECONDS * 1000;
+          const sec = Math.max(0, Math.min(REVEAL_SECONDS, Math.ceil(leftMs / 1000)));
+          const isLast =
+            (r.currentQuestionIndex || 0) + 1 >= getRoomQuestions().length;
+          const label = isLast ? "Podium Juara" : "Soal berikutnya";
+          if (state.role === "host")
+            document.getElementById("btn-reveal-next").textContent =
+              `${label} (${sec}s) →`;
+          else
+            document.getElementById("player-reveal-wait").textContent =
+              `${label} dalam ${sec} detik...`;
+          if (leftMs <= 0) {
+            clearInterval(state.timerInterval);
+            state.timerInterval = null;
+            if (state.role === "host") advanceFromReveal();
+          }
+        };
+        state.timerInterval = setInterval(tick, 200);
+        tick();
+      }
+
+      // Semua pemain sudah menjawab: tidak perlu menunggu waktu habis
+      function checkAllAnswered() {
+        const r = state.roomData;
+        if (state.role !== "host" || r?.status !== "question" || r.isPaused) return;
+        const qIdx = r.currentQuestionIndex || 0;
+        const answered = new Set(
+          state.answers
+            .filter((a) => a.questionIndex === qIdx)
+            .map((a) => a.playerId),
+        );
+        if (
+          state.players.length > 0 &&
+          state.players.every((p) => answered.has(p.playerId))
+        )
+          handleQuestionTimeUp(qIdx, { allAnswered: true });
       }
 
       // Lanjut dari halaman jawaban: soal berikutnya atau Podium
@@ -2710,7 +2760,7 @@
         if (!q) return;
         const el = (name) => document.getElementById(`${role}-reveal-${name}`);
 
-        el("number").textContent = `Waktu habis • Soal ${qIdx + 1} / ${qs.length}`;
+        el("number").textContent = `Jawaban Soal ${qIdx + 1} / ${qs.length}`;
         el("question").textContent = q.text || "";
         const imgKey = `${r.roomPin}-${qIdx}`;
         if (el("image").dataset.key !== imgKey) {
@@ -3232,6 +3282,7 @@
           showView("view-player-reveal");
           window.scrollTo(0, 0);
           renderRevealUI();
+          startRevealCountdown();
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-player-result");
           document.getElementById("pr-status-badge").textContent = r.endedEarly
@@ -3344,7 +3395,7 @@
             .classList.remove("hidden");
           document.getElementById("pq-submitted-preview").textContent = text;
           document.getElementById("pq-submitted-speed").textContent =
-            `Terkirim dalam ${(responseTimeMs / 1000).toFixed(1)} detik • Menunggu waktu habis...`;
+            `Terkirim dalam ${(responseTimeMs / 1000).toFixed(1)} detik • Menunggu pemain lain...`;
           showToast("Jawaban terkirim!", "success");
         } catch (err) {
           console.error("Submit error:", err);
@@ -3712,8 +3763,12 @@
       document
         .getElementById("btn-reveal-stop")
         .addEventListener("click", async () => {
-          if (await showConfirm("Akhiri Kuis?", "Kuis langsung berakhir ke Podium Juara."))
-            await advanceFromReveal({ stop: true });
+          state.holdReveal = true;
+          const ok = await showConfirm("Akhiri Kuis?", "Kuis langsung berakhir ke Podium Juara.");
+          if (ok) await advanceFromReveal({ stop: true });
+          state.holdReveal = false;
+          // Mulai ulang interval bila sempat berhenti di detik 0
+          if (!ok && !state.timerInterval) startRevealCountdown();
         });
 
       // Form Pemain
