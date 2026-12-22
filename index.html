@@ -72,6 +72,33 @@
         animation: confettiFall linear forwards;
       }
 
+      @keyframes popupBounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.75) translateY(20px);
+        }
+        70% {
+          opacity: 1;
+          transform: scale(1.03) translateY(-2px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      .animate-popup-in {
+        animation: popupBounceIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes shrinkBar {
+        from {
+          width: 100%;
+        }
+        to {
+          width: 0%;
+        }
+      }
+
       .dropzone-active {
         border-color: #facc15 !important;
         background: rgba(250, 204, 21, 0.15) !important;
@@ -190,6 +217,72 @@
             Buka Studio Host <i class="fa-solid fa-arrow-right ml-1.5"></i>
           </button>
         </form>
+      </div>
+    </div>
+
+    <!-- Pop-up Hasil Jawaban Pemain (Benar / Salah / Waktu Habis) -->
+    <div
+      id="player-result-popup"
+      class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-5"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        id="player-result-popup-card"
+        class="relative overflow-hidden max-w-sm w-full rounded-3xl p-6 sm:p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.85)] border-2"
+      >
+        <div
+          id="prp-icon-wrap"
+          class="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl shadow-xl"
+        ></div>
+        <p
+          id="prp-round-label"
+          class="text-xs font-extrabold uppercase tracking-widest text-white/90 mb-1"
+        >
+          Hasil Soal #1
+        </p>
+        <h3
+          id="prp-title"
+          class="text-2xl sm:text-3xl font-black text-white tracking-tight drop-shadow"
+        >
+          JAWABAN BENAR!
+        </h3>
+        <div class="mt-4 flex justify-center">
+          <span
+            id="prp-points-badge"
+            class="inline-flex items-center gap-1.5 px-5 py-2 rounded-2xl font-black text-xl shadow-lg"
+          >
+            +1000 POIN
+          </span>
+        </div>
+        <p
+          id="prp-subtitle"
+          class="text-sm font-semibold text-white/95 mt-3.5 leading-snug"
+        ></p>
+        <div
+          id="prp-correct-box"
+          class="hidden mt-3.5 rounded-2xl bg-black/35 border border-white/25 px-4 py-2.5 text-left"
+        >
+          <p
+            class="text-[11px] font-extrabold uppercase tracking-wider text-white/80"
+          >
+            Jawaban Benar:
+          </p>
+          <p
+            id="prp-correct-text"
+            class="text-sm sm:text-base font-black text-yellow-200 break-words mt-0.5"
+          ></p>
+        </div>
+        <button
+          id="btn-close-result-popup"
+          type="button"
+          class="mt-5 w-full py-3 rounded-2xl bg-white/20 hover:bg-white/30 active:scale-[0.98] border border-white/35 text-white font-extrabold text-sm transition"
+        >
+          Lihat Jawaban Pemain Lain
+        </button>
+        <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-black/30">
+          <div id="prp-progress-bar" class="h-full bg-white/90"></div>
+        </div>
       </div>
     </div>
 
@@ -826,7 +919,7 @@
             Waktu Habis!
           </h2>
           <p class="text-orange-200 text-sm sm:text-base mt-2">
-            Menyimpan skor & lanjut ke soal berikutnya...
+            Menyimpan skor & menampilkan pembahasan (5 detik)...
           </p>
         </div>
 
@@ -872,7 +965,7 @@
               id="btn-skip-next-question"
               class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition flex items-center gap-1.5"
             >
-              Soal Berikutnya <i class="fa-solid fa-forward"></i>
+              Lihat Jawaban <i class="fa-solid fa-forward"></i>
             </button>
             <button
               id="btn-stop-quiz"
@@ -900,7 +993,7 @@
                 Scoreboard Real-Time Kuis-IKTE
               </p>
               <p id="hq-timer-hint" class="text-xs text-orange-200/85 mt-0.5">
-                Semua pemain melihat hitungan detik yang sama. Otomatis lanjut saat 0.
+                Menunggu waktu habis (0s) lalu jeda 5 detik untuk lihat jawaban benar & pemain lain.
               </p>
             </div>
           </div>
@@ -974,14 +1067,15 @@
         </div>
       </section>
 
+      <!-- ==================== 5B. HOST LIVE: FASE REVEAL (JEDA 5 DETIK) ==================== -->
       <section id="view-host-reveal" class="hidden max-w-2xl mx-auto space-y-4">
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <p id="host-reveal-number" class="text-xs font-extrabold uppercase tracking-widest text-yellow-300"></p>
           <div id="host-reveal-image" class="rounded-2xl overflow-hidden flex justify-center"></div>
           <h3 id="host-reveal-question" class="text-base sm:text-lg font-extrabold text-white break-words"></h3>
-          <div id="host-reveal-answer" class="rounded-2xl bg-emerald-500/20 border border-emerald-400/50 p-4"></div>
+          <div id="host-reveal-answer" class="rounded-2xl bg-emerald-600/35 border-2 border-emerald-400 p-4 shadow-lg"></div>
         </div>
-        
+
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <h3 class="font-black text-white">Jawaban Para Pemain 😂</h3>
           <div id="host-reveal-list" class="space-y-2"></div>
@@ -992,19 +1086,22 @@
         </div>
       </section>
 
+      <!-- ==================== 5C. PEMAIN LIVE: FASE REVEAL (JEDA 5 DETIK) ==================== -->
       <section id="view-player-reveal" class="hidden max-w-2xl mx-auto space-y-4">
+        <div id="player-reveal-me" class="rounded-3xl p-5 text-center shadow-2xl border-2"></div>
+
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <p id="player-reveal-number" class="text-xs font-extrabold uppercase tracking-widest text-yellow-300"></p>
           <div id="player-reveal-image" class="rounded-2xl overflow-hidden flex justify-center"></div>
           <h3 id="player-reveal-question" class="text-base sm:text-lg font-extrabold text-white break-words"></h3>
-          <div id="player-reveal-answer" class="rounded-2xl bg-emerald-500/20 border border-emerald-400/50 p-4"></div>
+          <div id="player-reveal-answer" class="rounded-2xl bg-emerald-600/35 border-2 border-emerald-400 p-4 shadow-lg"></div>
         </div>
-        <div id="player-reveal-me" class="rounded-2xl bg-black/45 border border-yellow-400/40 p-4 text-center"></div>
+
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <h3 class="font-black text-white">Jawaban Para Pemain 😂</h3>
           <div id="player-reveal-list" class="space-y-2"></div>
         </div>
-        <p id="player-reveal-wait" class="text-center text-sm font-bold text-orange-200"></p>
+        <p id="player-reveal-wait" class="text-center text-sm font-extrabold text-yellow-300 py-1"></p>
       </section>
 
       <!-- ==================== 6. HOST LIVE: PODIUM & KLASEMEN AKHIR ==================== -->
@@ -1173,12 +1270,6 @@
         <!-- Ruang kompensasi agar konten tidak tertutup Floating Timer Bar -->
         <div class="h-16"></div>
 
-        <!-- Banner Hasil Soal Sebelumnya -->
-        <div
-          id="pq-prev-feedback"
-          class="hidden rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-between"
-        ></div>
-
         <!-- Gambar & Teks Soal -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <div
@@ -1239,7 +1330,7 @@
           </button>
         </div>
 
-        <!-- Status Terkirim -->
+        <!-- Status Terkirim (Menunggu Waktu Soal Habis) -->
         <div
           id="pq-submitted-box"
           class="hidden glass-card rounded-3xl p-7 text-center space-y-3 border-2 border-yellow-400/50"
@@ -1253,8 +1344,20 @@
             Jawaban Terkirim!
           </h3>
           <p id="pq-submitted-speed" class="text-xs font-bold text-orange-200">
-            Tercatat otomatis • Menunggu pemain lain menjawab...
+            Tercatat otomatis • Menunggu waktu soal habis...
           </p>
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-black/45 border border-yellow-400/35 text-xs sm:text-sm font-extrabold text-yellow-100"
+          >
+            <i class="fa-regular fa-hourglass-half text-yellow-400 animate-pulse"></i>
+            <span
+              >Jawaban benar muncul setelah waktu habis (<strong
+                id="pq-submitted-countdown"
+                class="text-yellow-300 tabular-nums"
+                >--</strong
+              >s)</span
+            >
+          </div>
           <div class="bg-black/45 rounded-2xl p-3.5 text-left">
             <p class="text-[11px] font-bold uppercase text-orange-200 mb-1">
               Jawabanmu:
@@ -1515,6 +1618,12 @@
         tempModalImage: { type: "", data: "" },
         lastRenderedQIdx: -1,
         advancingForQIdx: -1,
+        advancingFromRevealKey: null,
+        revealKey: null,
+        revealEndsAt: 0,
+        holdReveal: false,
+        lastPopupKey: null,
+        popupTimeout: null,
         confettiFired: false,
         serverClockOffset: 0, // serverTimeMs - Date.now()
       };
@@ -1598,7 +1707,7 @@
       }
 
       // =========================================================================
-      // 4. UTILITAS UI & KOREKSI OTOMATIS (BEBAS HURUF BESAR / KECIL)
+      // 4. UTILITAS UI, POP-UP HASIL & KOREKSI OTOMATIS
       // =========================================================================
       function showToast(msg, type = "info") {
         const box = document.getElementById("toast-container");
@@ -1638,7 +1747,100 @@
         });
       }
 
+      function hidePlayerResultPopup() {
+        if (state.popupTimeout) {
+          clearTimeout(state.popupTimeout);
+          state.popupTimeout = null;
+        }
+        const modal = document.getElementById("player-result-popup");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      }
+
+      function showPlayerResultPopup(qIdx, q, myAns, ev) {
+        hidePlayerResultPopup();
+
+        const modal = document.getElementById("player-result-popup");
+        const card = document.getElementById("player-result-popup-card");
+        const iconWrap = document.getElementById("prp-icon-wrap");
+        const roundLabel = document.getElementById("prp-round-label");
+        const title = document.getElementById("prp-title");
+        const pointsBadge = document.getElementById("prp-points-badge");
+        const subtitle = document.getElementById("prp-subtitle");
+        const correctBox = document.getElementById("prp-correct-box");
+        const correctText = document.getElementById("prp-correct-text");
+        const progressBar = document.getElementById("prp-progress-bar");
+
+        const keys = String(q?.keywords || "")
+          .split(/[,;\n]+/)
+          .map((k) => k.trim())
+          .filter(Boolean);
+        const correctAnswerLabel = keys.length
+          ? keys.join(" • ")
+          : "Kunci jawaban belum diisi";
+
+        roundLabel.textContent = `Hasil Soal #${qIdx + 1}`;
+
+        if (myAns && ev.isCorrect) {
+          card.className =
+            "relative overflow-hidden max-w-sm w-full rounded-3xl p-6 sm:p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.85)] border-2 bg-gradient-to-b from-emerald-500 via-emerald-600 to-green-800 border-emerald-200 animate-popup-in";
+          iconWrap.className =
+            "w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl shadow-xl bg-white text-emerald-600";
+          iconWrap.innerHTML = '<i class="fa-solid fa-check"></i>';
+          title.textContent = "JAWABAN BENAR!";
+          pointsBadge.className =
+            "inline-flex items-center gap-1.5 px-5 py-2 rounded-2xl font-black text-xl shadow-lg bg-white text-emerald-700";
+          pointsBadge.textContent = `+${ev.points} POIN`;
+          subtitle.textContent = "Mantap! Jawabanmu tepat sasaran.";
+          correctBox.classList.add("hidden");
+        } else if (myAns && !ev.isCorrect) {
+          card.className =
+            "relative overflow-hidden max-w-sm w-full rounded-3xl p-6 sm:p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.85)] border-2 bg-gradient-to-b from-rose-500 via-red-600 to-red-800 border-rose-200 animate-popup-in";
+          iconWrap.className =
+            "w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl shadow-xl bg-white text-red-600";
+          iconWrap.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          title.textContent = "JAWABAN SALAH!";
+          pointsBadge.className =
+            "inline-flex items-center gap-1.5 px-5 py-2 rounded-2xl font-black text-xl shadow-lg bg-white text-red-700";
+          pointsBadge.textContent = "+0 POIN";
+          subtitle.textContent = "Belum tepat, semangat di soal berikutnya!";
+          correctText.textContent = correctAnswerLabel;
+          correctBox.classList.remove("hidden");
+        } else {
+          card.className =
+            "relative overflow-hidden max-w-sm w-full rounded-3xl p-6 sm:p-7 text-center shadow-[0_25px_70px_rgba(0,0,0,0.85)] border-2 bg-gradient-to-b from-amber-500 via-orange-600 to-orange-800 border-yellow-200 animate-popup-in";
+          iconWrap.className =
+            "w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl shadow-xl bg-white text-orange-600";
+          iconWrap.innerHTML = '<i class="fa-solid fa-hourglass-end"></i>';
+          title.textContent = "WAKTU HABIS!";
+          pointsBadge.className =
+            "inline-flex items-center gap-1.5 px-5 py-2 rounded-2xl font-black text-xl shadow-lg bg-white text-orange-700";
+          pointsBadge.textContent = "+0 POIN";
+          subtitle.textContent = "Kamu belum sempat mengirim jawaban.";
+          correctText.textContent = correctAnswerLabel;
+          correctBox.classList.remove("hidden");
+        }
+
+        // Restart animasi progress bar pop-up (2,2 detik)
+        progressBar.style.animation = "none";
+        void progressBar.offsetWidth;
+        progressBar.style.animation = "shrinkBar 2.2s linear forwards";
+
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        state.popupTimeout = setTimeout(() => {
+          hidePlayerResultPopup();
+        }, 2200);
+      }
+
       function showView(viewId) {
+        if (viewId !== "view-player-reveal") {
+          hidePlayerResultPopup();
+        }
+
         document
           .querySelectorAll("#app-root > section")
           .forEach((s) => s.classList.add("hidden"));
@@ -2336,7 +2538,6 @@
             if (state.role === "host") {
               updateHostAnswersUI();
               renderHostLiveScoreboard();
-              checkAllAnswered();
             }
             renderRevealUI();
           },
@@ -2365,6 +2566,10 @@
         state.role = "host";
         state.roomPin = pin;
         state.advancingForQIdx = -1;
+        state.advancingFromRevealKey = null;
+        state.revealKey = null;
+        state.revealEndsAt = 0;
+        state.lastPopupKey = null;
         state.confettiFired = false;
 
         try {
@@ -2519,6 +2724,7 @@
           );
           bar.style.width = pct + "%";
 
+          // Hanya masuk ke jeda 5 detik pembahasan setelah waktu soal benar-benar habis
           if (!tState.isPaused && tState.remainingMs <= 0) {
             if (state.timerInterval) {
               clearInterval(state.timerInterval);
@@ -2585,10 +2791,10 @@
         await handleQuestionTimeUp(qIdx, { isManualSkip: true, stopEarly: true });
       }
 
-      // Evaluasi otomatis, akumulasi skor, lalu lanjut soal berikutnya atau Podium
+      // Evaluasi otomatis saat waktu habis, akumulasi skor, lalu masuk jeda 5 detik pembahasan atau Podium
       async function handleQuestionTimeUp(
         qIdx,
-        { isManualSkip = false, stopEarly = false, allAnswered = false } = {},
+        { isManualSkip = false, stopEarly = false } = {},
       ) {
         if (!currentUser || !state.roomData || !state.roomPin) return;
         if (state.roomData.status !== "question") return;
@@ -2607,10 +2813,8 @@
         const ov = document.getElementById("hq-transition-overlay");
         document.getElementById("hq-transition-text").textContent = stopEarly
           ? "Menghentikan Kuis..."
-          : allAnswered
-            ? "Semua Sudah Menjawab!"
-            : hasNext
-              ? `Waktu Soal #${qIdx + 1} Habis!`
+          : hasNext
+            ? `Waktu Soal #${qIdx + 1} Habis!`
             : "Soal Terakhir Selesai!";
         ov.classList.remove("hidden");
         ov.classList.add("flex");
@@ -2669,14 +2873,13 @@
         }
       }
 
-      const REVEAL_SECONDS = 5; // lama halaman jawaban tampil
+      const REVEAL_SECONDS = 5; // lama jeda pembahasan jawaban tampil setelah waktu soal habis
 
-      // Hitung mundur halaman jawaban; hanya Host yang memindahkan soal
+      // Hitung mundur jeda 5 detik halaman jawaban; hanya Host yang memindahkan soal
       function startRevealCountdown() {
         const tick = () => {
           const r = state.roomData;
           if (r?.status !== "reveal" || state.holdReveal) return;
-          // Pakai jam perangkat sendiri agar tidak terpengaruh selisih jam server
           const key = `${r.roomPin}-${r.currentQuestionIndex || 0}`;
           if (state.revealKey !== key) {
             state.revealKey = key;
@@ -2703,28 +2906,16 @@
         tick();
       }
 
-      // Semua pemain sudah menjawab: tidak perlu menunggu waktu habis
-      function checkAllAnswered() {
-        const r = state.roomData;
-        if (state.role !== "host" || r?.status !== "question" || r.isPaused) return;
-        const qIdx = r.currentQuestionIndex || 0;
-        const answered = new Set(
-          state.answers
-            .filter((a) => a.questionIndex === qIdx)
-            .map((a) => a.playerId),
-        );
-        if (
-          state.players.length > 0 &&
-          state.players.every((p) => answered.has(p.playerId))
-        )
-          handleQuestionTimeUp(qIdx, { allAnswered: true });
-      }
-
       // Lanjut dari halaman jawaban: soal berikutnya atau Podium
       async function advanceFromReveal({ stop = false } = {}) {
         if (!state.roomPin || state.roomData?.status !== "reveal") return;
+        const currQIdx = state.roomData.currentQuestionIndex || 0;
+        const key = `${state.roomPin}-${currQIdx}-${stop ? "stop" : "next"}`;
+        if (state.advancingFromRevealKey === key) return;
+        state.advancingFromRevealKey = key;
+
         const qs = getRoomQuestions();
-        const next = (state.roomData.currentQuestionIndex || 0) + 1;
+        const next = currQIdx + 1;
         const btn = document.getElementById("btn-reveal-next");
         btn.disabled = true;
         try {
@@ -2747,6 +2938,7 @@
           }
         } catch (err) {
           console.error("Gagal lanjut:", err);
+          state.advancingFromRevealKey = null;
           btn.disabled = false;
           showToast("Gagal melanjutkan kuis. Coba lagi.", "error");
         }
@@ -2787,8 +2979,8 @@
                 : " (cukup salah satu)"
             : "";
         el("answer").innerHTML = `
-          <p class="text-[11px] font-extrabold uppercase text-emerald-200">Jawaban Benar${hint}</p>
-          <p class="text-xl font-black text-white break-words">${keys.length ? keys.map(escapeHtml).join(" • ") : "Kunci jawaban belum diisi"}</p>`;
+          <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-100">Jawaban Benar${hint}</p>
+          <p class="text-xl font-black text-white break-words mt-0.5">${keys.length ? keys.map(escapeHtml).join(" • ") : "Kunci jawaban belum diisi"}</p>`;
 
         const rows = state.players.map((p) => {
           const ans = state.answers.find(
@@ -2803,29 +2995,54 @@
         el("list").innerHTML = rows
           .map(({ p, ans, ev }) => {
             const badge = !ans
-              ? '<span class="text-orange-200/70">Tidak menjawab</span>'
+              ? '<span class="px-2 py-0.5 rounded-lg bg-white/10 text-orange-200/80">Tidak menjawab</span>'
               : ev.isCorrect
-                ? `<span class="text-emerald-300">✔ +${ev.points}</span>`
-                : '<span class="text-red-300">✘ Salah</span>';
+                ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/30 border border-emerald-400/50 text-emerald-200">✔ Benar +${ev.points}</span>`
+                : '<span class="px-2 py-0.5 rounded-lg bg-red-600/40 border border-red-400/50 text-red-100">✘ Salah</span>';
             const me = p.playerId === state.playerId;
             return `
               <div class="rounded-2xl px-4 py-3 bg-black/35 border ${me ? "border-yellow-400" : "border-orange-300/15"}">
-                <div class="flex justify-between gap-3 text-xs font-bold">
+                <div class="flex justify-between items-center gap-3 text-xs font-bold">
                   <span class="text-yellow-300 truncate">${escapeHtml(p.name)}${me ? " (Kamu)" : ""}</span>
                   <span class="shrink-0">${badge}</span>
                 </div>
-                ${ans ? `<p class="text-white mt-1 break-words whitespace-pre-wrap">${escapeHtml(ans.answerText)}</p>` : ""}
+                ${ans ? `<p class="text-white mt-1.5 break-words whitespace-pre-wrap">${escapeHtml(ans.answerText)}</p>` : ""}
               </div>`;
           })
           .join("");
 
         if (role === "player") {
           const idx = state.players.findIndex((p) => p.playerId === state.playerId);
-          if (idx >= 0)
-            document.getElementById("player-reveal-me").innerHTML = `
-              <p class="text-xs font-bold text-orange-200">Peringkatmu sekarang</p>
-              <p class="text-3xl font-black text-yellow-300">#${idx + 1} <span class="text-base text-white">dari ${state.players.length}</span></p>
-              <p class="text-sm font-bold text-white">Total skor: ${state.players[idx].totalScore || 0}</p>`;
+          const myRow = rows.find((x) => x.p.playerId === state.playerId);
+          const meBox = document.getElementById("player-reveal-me");
+
+          if (idx >= 0 && myRow) {
+            const isCorrect = !!(myRow.ans && myRow.ev.isCorrect);
+            const isWrong = !!(myRow.ans && !myRow.ev.isCorrect);
+
+            let cardClasses =
+              "rounded-3xl p-5 text-center shadow-2xl border-2 bg-gradient-to-r from-amber-600/90 to-orange-700/90 border-yellow-300";
+            let statusBadge =
+              '<span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-orange-700 font-black text-xs uppercase tracking-wider shadow"><i class="fa-solid fa-hourglass-end"></i> Waktu Habis (+0 Poin)</span>';
+
+            if (isCorrect) {
+              cardClasses =
+                "rounded-3xl p-5 text-center shadow-2xl border-2 bg-gradient-to-r from-emerald-600/95 to-green-700/95 border-emerald-300";
+              statusBadge = `<span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-emerald-700 font-black text-xs uppercase tracking-wider shadow"><i class="fa-solid fa-check"></i> Jawaban Benar (+${myRow.ev.points} Poin)</span>`;
+            } else if (isWrong) {
+              cardClasses =
+                "rounded-3xl p-5 text-center shadow-2xl border-2 bg-gradient-to-r from-rose-600/95 to-red-800/95 border-rose-300";
+              statusBadge =
+                '<span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-red-700 font-black text-xs uppercase tracking-wider shadow"><i class="fa-solid fa-xmark"></i> Jawaban Salah (+0 Poin)</span>';
+            }
+
+            meBox.className = cardClasses;
+            meBox.innerHTML = `
+              <div class="mb-2">${statusBadge}</div>
+              <p class="text-xs font-bold text-white/85">Peringkatmu sekarang</p>
+              <p class="text-3xl font-black text-yellow-200 mt-0.5">#${idx + 1} <span class="text-base text-white font-bold">dari ${state.players.length}</span></p>
+              <p class="text-sm font-extrabold text-white mt-0.5">Total skor: ${state.players[idx].totalScore || 0}</p>`;
+          }
         }
       }
 
@@ -3126,7 +3343,11 @@
           state.playerId = pid;
           state.playerName = name;
           state.lastRenderedQIdx = -1;
+          state.revealKey = null;
+          state.revealEndsAt = 0;
+          state.lastPopupKey = null;
           state.confettiFired = false;
+          hidePlayerResultPopup();
           saveSessionHash("player", pin, pid);
           subscribeToRoom(pin);
           showToast(`Berhasil gabung ke Room ${pin}!`, "success");
@@ -3144,6 +3365,9 @@
         const inlineText = document.getElementById("pq-inline-timer-text");
         const inlineBar = document.getElementById("pq-inline-timer-bar");
         const inlineBadge = document.getElementById("pq-inline-timer-badge");
+        const submittedCountdown = document.getElementById(
+          "pq-submitted-countdown",
+        );
 
         const remSec = Math.ceil(tState.remainingMs / 1000);
         const pct = Math.max(
@@ -3156,6 +3380,7 @@
         if (tBar) tBar.style.width = pct + "%";
         if (inlineText) inlineText.textContent = remSec + "s";
         if (inlineBar) inlineBar.style.width = pct + "%";
+        if (submittedCountdown) submittedCountdown.textContent = remSec;
 
         if (tBadge) {
           tBadge.className = isUrgent
@@ -3181,6 +3406,10 @@
         if (state.timerInterval) {
           clearInterval(state.timerInterval);
           state.timerInterval = null;
+        }
+
+        if (r.status !== "reveal") {
+          hidePlayerResultPopup();
         }
 
         const pauseOverlay = document.getElementById("pq-paused-overlay");
@@ -3235,6 +3464,10 @@
             subBox.classList.remove("hidden");
             document.getElementById("pq-submitted-preview").textContent =
               existing.answerText;
+            if (typeof existing.responseTimeMs === "number") {
+              document.getElementById("pq-submitted-speed").textContent =
+                `Terkirim dalam ${(existing.responseTimeMs / 1000).toFixed(1)} detik • Menunggu waktu soal habis...`;
+            }
           } else {
             formBox.classList.remove("hidden");
             subBox.classList.add("hidden");
@@ -3267,7 +3500,7 @@
 
             if (tState.remainingMs <= 0) {
               submitBtn.disabled = true;
-              submitBtn.textContent = "Waktu Habis! Menuju jawaban...";
+              submitBtn.textContent = "Waktu Habis! Menuju pembahasan...";
               if (state.timerInterval) {
                 clearInterval(state.timerInterval);
                 state.timerInterval = null;
@@ -3286,6 +3519,17 @@
           window.scrollTo(0, 0);
           renderRevealUI();
           startRevealCountdown();
+
+          // Tampilkan Pop-up Benar/Salah satu kali saat masuk jeda 5 detik soal ini
+          const popupKey = `${r.roomPin}-${qIdx}`;
+          if (state.lastPopupKey !== popupKey) {
+            state.lastPopupKey = popupKey;
+            const myAns = state.answers.find(
+              (a) => a.questionIndex === qIdx && a.playerId === state.playerId,
+            );
+            const ev = evaluateAnswer(myAns, q);
+            showPlayerResultPopup(qIdx, q, myAns, ev);
+          }
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-player-result");
           document.getElementById("pr-status-badge").textContent = r.endedEarly
@@ -3336,27 +3580,6 @@
               </div>`,
             )
             .join("");
-
-          const fb = document.getElementById("pq-prev-feedback");
-          const currQIdx = state.roomData?.currentQuestionIndex || 0;
-          if (
-            state.roomData?.status === "question" &&
-            currQIdx > 0 &&
-            me.lastRoundQIdx === currQIdx - 1
-          ) {
-            fb.classList.remove("hidden");
-            if (me.lastRoundCorrect) {
-              fb.className =
-                "rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-between bg-emerald-500/25 border border-emerald-400/50 text-emerald-200";
-              fb.innerHTML = `<span><i class="fa-solid fa-circle-check mr-1.5"></i>Soal #${currQIdx}: BENAR!</span><span class="text-yellow-300">+${me.lastRoundPoints || 0} Poin</span>`;
-            } else {
-              fb.className =
-                "rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-extrabold flex items-center justify-between bg-red-600/35 border border-red-400/50 text-red-100";
-              fb.innerHTML = `<span><i class="fa-solid fa-circle-xmark mr-1.5"></i>Soal #${currQIdx}: Belum tepat</span><span>+0 Poin</span>`;
-            }
-          } else {
-            fb.classList.add("hidden");
-          }
         }
       }
 
@@ -3398,8 +3621,8 @@
             .classList.remove("hidden");
           document.getElementById("pq-submitted-preview").textContent = text;
           document.getElementById("pq-submitted-speed").textContent =
-            `Terkirim dalam ${(responseTimeMs / 1000).toFixed(1)} detik • Menunggu pemain lain...`;
-          showToast("Jawaban terkirim!", "success");
+            `Terkirim dalam ${(responseTimeMs / 1000).toFixed(1)} detik • Menunggu waktu soal habis...`;
+          showToast("Jawaban terkirim! Tunggu waktu soal habis.", "success");
         } catch (err) {
           console.error("Submit error:", err);
           showToast("Gagal mengirim jawaban. Coba lagi!", "error");
@@ -3413,6 +3636,7 @@
       function leaveSession() {
         cleanupListeners();
         hideTransitionOverlay();
+        hidePlayerResultPopup();
         const pauseOverlay = document.getElementById("pq-paused-overlay");
         if (pauseOverlay) {
           pauseOverlay.classList.add("hidden");
@@ -3426,6 +3650,10 @@
         state.players = [];
         state.answers = [];
         state.advancingForQIdx = -1;
+        state.advancingFromRevealKey = null;
+        state.revealKey = null;
+        state.revealEndsAt = 0;
+        state.lastPopupKey = null;
         state.lastRenderedQIdx = -1;
         state.confettiFired = false;
         clearSessionHash();
@@ -3435,6 +3663,15 @@
       // =========================================================================
       // 9. EVENT LISTENERS
       // =========================================================================
+      document
+        .getElementById("btn-close-result-popup")
+        .addEventListener("click", hidePlayerResultPopup);
+      document
+        .getElementById("player-result-popup")
+        .addEventListener("click", (e) => {
+          if (e.target === e.currentTarget) hidePlayerResultPopup();
+        });
+
       const openHostGate = () => {
         if (state.hostUnlocked) {
           state.role = "host";
@@ -3711,6 +3948,10 @@
           const qs = getRoomQuestions();
           const firstDurationMs = (Number(qs[0]?.timer) || 30) * 1000;
           state.advancingForQIdx = -1;
+          state.advancingFromRevealKey = null;
+          state.revealKey = null;
+          state.revealEndsAt = 0;
+          state.lastPopupKey = null;
           state.confettiFired = false;
           await updateDoc(roomDocRef(state.roomPin), {
             status: "question",
@@ -3755,6 +3996,8 @@
           cleanupListeners();
           state.roomPin = null;
           state.advancingForQIdx = -1;
+          state.advancingFromRevealKey = null;
+          state.revealKey = null;
           clearSessionHash();
           renderQuizPacksDashboard();
           showView("view-host-dashboard");
@@ -3770,7 +4013,6 @@
           const ok = await showConfirm("Akhiri Kuis?", "Kuis langsung berakhir ke Podium Juara.");
           if (ok) await advanceFromReveal({ stop: true });
           state.holdReveal = false;
-          // Mulai ulang interval bila sempat berhenti di detik 0
           if (!ok && !state.timerInterval) startRevealCountdown();
         });
 
@@ -3893,6 +4135,6 @@
 
       window.addEventListener("DOMContentLoaded", initApp);
     </script>
-    <div style="position:fixed;bottom:4px;right:8px;z-index:90;font-size:11px;opacity:.7;pointer-events:none">Versi: jeda 5 detik</div>
+    <div style="position:fixed;bottom:4px;right:8px;z-index:90;font-size:11px;opacity:.7;pointer-events:none">Versi: jeda 5 detik v2</div>
   </body>
 </html>
