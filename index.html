@@ -46,10 +46,10 @@
       }
 
       .glass-dark {
-        background: rgba(42, 6, 6, 0.8);
+        background: rgba(42, 6, 6, 0.92);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(253, 186, 116, 0.18);
+        border: 1px solid rgba(253, 186, 116, 0.24);
       }
 
       @keyframes confettiFall {
@@ -100,6 +100,108 @@
       id="toast-container"
       class="fixed top-4 right-4 z-[80] flex flex-col gap-2 max-w-xs w-full pointer-events-none"
     ></div>
+
+    <!-- Panel Kontrol Backsound & SFX -->
+    <div
+      id="audio-control-panel"
+      class="hidden fixed top-16 right-4 z-[85] w-80 max-w-[calc(100vw-2rem)] glass-dark rounded-3xl p-5 shadow-2xl space-y-4"
+    >
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-music text-yellow-400"></i>
+          <h3 class="text-sm font-black text-white">Pengaturan Audio Kuis</h3>
+        </div>
+        <button
+          id="btn-close-audio-panel"
+          type="button"
+          class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs text-white"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Toggle BGM -->
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-extrabold text-white">Backsound (Musik Latar)</p>
+          <p class="text-[11px] text-orange-200/80">Otomatis berubah tiap fase</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="toggle-bgm" class="sr-only peer" checked />
+          <div
+            class="w-11 h-6 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"
+          ></div>
+        </label>
+      </div>
+
+      <!-- Toggle SFX -->
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-extrabold text-white">Efek Suara (SFX)</p>
+          <p class="text-[11px] text-orange-200/80">Tick 5s, kirim, benar/salah, podium</p>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" id="toggle-sfx" class="sr-only peer" checked />
+          <div
+            class="w-11 h-6 bg-white/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"
+          ></div>
+        </label>
+      </div>
+
+      <!-- Slider Volume -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span class="text-orange-200">Volume</span>
+          <span id="audio-volume-label" class="text-yellow-300 tabular-nums">50%</span>
+        </div>
+        <input
+          type="range"
+          id="audio-volume"
+          min="0"
+          max="100"
+          value="50"
+          class="w-full accent-yellow-400 cursor-pointer"
+        />
+      </div>
+
+      <!-- Upload Custom MP3 Opsional -->
+      <div class="rounded-2xl bg-black/40 border border-orange-300/20 p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-300">
+            Sumber Musik
+          </span>
+          <button
+            id="btn-reset-bgm"
+            type="button"
+            class="hidden text-[11px] font-bold text-orange-300 hover:text-yellow-300 underline"
+          >
+            Pakai Bawaan
+          </button>
+        </div>
+        <p id="custom-bgm-name" class="text-xs text-white font-semibold truncate">
+          Musik Bawaan (Otomatis per Fase)
+        </p>
+        <label
+          class="w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-center text-orange-100 cursor-pointer block transition"
+        >
+          <i class="fa-solid fa-file-audio mr-1.5 text-yellow-300"></i> Pilih Lagu MP3 Sendiri (Opsional)
+          <input
+            type="file"
+            id="input-custom-bgm"
+            accept="audio/*"
+            class="hidden"
+          />
+        </label>
+      </div>
+
+      <button
+        id="btn-test-audio"
+        type="button"
+        class="w-full py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-500 text-red-950 font-black text-xs shadow-lg hover:brightness-110 transition"
+      >
+        <i class="fa-solid fa-volume-high mr-1.5"></i> Tes Suara Speaker
+      </button>
+    </div>
 
     <!-- Custom Confirm Modal -->
     <div
@@ -222,7 +324,18 @@
         </div>
       </button>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <!-- Tombol Audio / Backsound -->
+        <button
+          id="btn-audio-menu"
+          type="button"
+          title="Pengaturan Backsound & Efek Suara"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 hover:bg-black/55 border border-yellow-400/35 text-xs font-bold text-yellow-300 transition"
+        >
+          <i id="audio-btn-icon" class="fa-solid fa-volume-high"></i>
+          <span id="audio-btn-label" class="hidden sm:inline">Musik</span>
+        </button>
+
         <div
           id="connection-badge"
           class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 border border-orange-300/20 text-xs font-semibold text-orange-100"
@@ -495,10 +608,11 @@
         >
           <i class="fa-solid fa-wand-magic-sparkles text-yellow-300 mt-0.5"></i>
           <div>
-            <b>Mode Otomatis & Tersinkronisasi:</b> Waktu soal berjalan serempak
+            <b>Mode Otomatis & Backsound Live:</b> Waktu soal berjalan serempak
             hingga habis (0 detik), lalu dilanjutkan jeda <b>5 detik penuh</b>
-            untuk melihat kunci jawaban & jawaban pemain lain sebelum masuk soal
-            berikutnya.
+            untuk melihat kunci jawaban & jawaban pemain lain. Musik latar
+            otomatis menyesuaikan fase permainan (bisa diatur atau ganti MP3 di
+            tombol <b>Musik</b> pojok kanan atas).
           </div>
         </div>
 
@@ -976,7 +1090,6 @@
 
       <!-- ==================== 5B. HOST LIVE: FASE REVEAL (JEDA 5 DETIK LIHAT JAWABAN) ==================== -->
       <section id="view-host-reveal" class="hidden max-w-5xl mx-auto space-y-4">
-        <!-- Header Timer 5 Detik & Kontrol Cepat -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3 border-2 border-yellow-400/50">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -1006,7 +1119,6 @@
               </button>
             </div>
           </div>
-          <!-- Progress Bar 5 Detik -->
           <div class="w-full h-2.5 bg-black/50 rounded-full overflow-hidden border border-orange-300/20">
             <div
               id="host-reveal-countdown-bar"
@@ -1014,7 +1126,6 @@
               style="width: 100%"
             ></div>
           </div>
-          <!-- Kunci Jawaban Ringkas -->
           <div
             id="host-reveal-answer"
             class="rounded-2xl bg-emerald-600/35 border border-emerald-400/80 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
@@ -1022,7 +1133,6 @@
           <p id="host-reveal-question" class="text-xs text-orange-100/85 break-words hidden"></p>
         </div>
 
-        <!-- Daftar Jawaban Para Pemain (Langsung Terlihat di Layar Utama) -->
         <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-lg font-black text-white">Jawaban Para Pemain 😂</h3>
@@ -1034,7 +1144,6 @@
 
       <!-- ==================== 5C. PEMAIN LIVE: FASE REVEAL (JEDA 5 DETIK LIHAT JAWABAN) ==================== -->
       <section id="view-player-reveal" class="hidden max-w-2xl mx-auto space-y-3">
-        <!-- Bar Hitung Mundur 5 Detik di Paling Atas -->
         <div class="glass-card rounded-2xl px-4 py-3 space-y-2 border border-yellow-400/50">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -1062,17 +1171,14 @@
           </div>
         </div>
 
-        <!-- Ringkasan Hasil Pribadi (Ringkas, Tidak Menutupi Layar) -->
         <div id="player-reveal-me" class="rounded-2xl px-4 py-3 shadow-xl border-2"></div>
 
-        <!-- Kunci Jawaban Benar (Ringkas) -->
         <div
           id="player-reveal-answer"
           class="rounded-2xl bg-emerald-600/35 border border-emerald-400/80 px-4 py-3 shadow-lg"
         ></div>
         <p id="player-reveal-question" class="hidden"></p>
 
-        <!-- Daftar Jawaban Para Pemain (Langsung Kelihatan Tanpa Perlu Scroll) -->
         <div class="glass-card rounded-3xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-base sm:text-lg font-black text-white">Jawaban Para Pemain 😂</h3>
@@ -1096,13 +1202,11 @@
           </h2>
         </div>
 
-        <!-- Podium Top 3 -->
         <div
           id="hl-podium"
           class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end max-w-4xl mx-auto pt-3"
         ></div>
 
-        <!-- Daftar Peringkat -->
         <div class="glass-card rounded-3xl p-5 sm:p-6 max-w-4xl mx-auto">
           <div class="flex items-center justify-between mb-4">
             <h3
@@ -1124,7 +1228,6 @@
           ></div>
         </div>
 
-        <!-- Tombol Aksi Host -->
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <button
             id="btn-export-csv"
@@ -1234,7 +1337,6 @@
                 <span id="pq-timer-text">30s</span>
               </div>
             </div>
-            <!-- Progress Bar Waktu Mundur -->
             <div class="w-full h-1.5 bg-black/60">
               <div
                 id="pq-timer-bar"
@@ -1245,7 +1347,6 @@
           </div>
         </div>
 
-        <!-- Ruang kompensasi agar konten tidak tertutup Floating Timer Bar -->
         <div class="h-16"></div>
 
         <!-- Gambar & Teks Soal -->
@@ -1279,7 +1380,6 @@
               <span>Sisa: <strong id="pq-inline-timer-text">30s</strong></span>
             </div>
           </div>
-          <!-- Progress Bar Mini -->
           <div class="w-full h-1.5 bg-black/55 rounded-full overflow-hidden">
             <div
               id="pq-inline-timer-bar"
@@ -1424,6 +1524,382 @@
         collection,
         serverTimestamp,
       } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+      // =========================================================================
+      // 0. ENGINE BACKSOUND & EFEK SUARA (WEB AUDIO SYNTH + CUSTOM MP3)
+      // =========================================================================
+      const QuizAudio = (() => {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let ctx = null;
+        let masterGain = null;
+        let bgmGain = null;
+        let sfxGain = null;
+        let loopTimer = null;
+        let step = 0;
+        let currentScene = "none"; // 'none' | 'lobby' | 'question' | 'urgent' | 'reveal' | 'podium'
+        let bgmEnabled = true;
+        let sfxEnabled = true;
+        let userOverrodeBgm = false;
+        let volume = 0.5;
+        let customAudioEl = null;
+        let customAudioUrl = null;
+        let lastRoleDefault = null;
+
+        // Frekuensi nada (Hz)
+        const N = {
+          C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.0, A3: 220.0, B3: 246.94,
+          C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88,
+          C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0, C6: 1046.5,
+        };
+
+        // Pola musik tiap fase (16 step = 1 bar)
+        const PATTERNS = {
+          lobby: {
+            bpm: 112,
+            bass: [N.C3, 0, 0, N.G3, N.A3, 0, 0, N.E3, N.F3, 0, 0, N.C3, N.G3, 0, N.B3, 0],
+            lead: [N.E4, 0, N.G4, 0, N.C5, 0, N.A4, 0, N.A4, 0, N.G4, 0, N.E4, 0, N.D4, 0],
+            kick: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+            hat:  [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+          },
+          question: {
+            bpm: 128,
+            bass: [N.C3, 0, N.C3, N.G3, N.A3, 0, N.A3, N.E3, N.F3, 0, N.F3, N.C3, N.G3, 0, N.G3, N.B3],
+            lead: [N.C5, 0, N.E5, N.G4, N.A4, 0, N.C5, N.E4, N.F4, 0, N.A4, N.C5, N.G4, N.B4, N.D5, 0],
+            kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0],
+            hat:  [0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1],
+          },
+          urgent: {
+            bpm: 150,
+            bass: [N.D3, N.D3, 0, N.A3, N.D3, N.D3, 0, N.A3, N.F3, N.F3, 0, N.C3, N.G3, N.G3, N.A3, N.B3],
+            lead: [N.D5, 0, N.F5, 0, N.A5, 0, N.F5, 0, N.G5, 0, N.E5, 0, N.D5, N.E5, N.F5, 0],
+            kick: [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0],
+            hat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+          },
+          reveal: {
+            bpm: 100,
+            bass: [N.F3, 0, 0, 0, N.G3, 0, 0, 0, N.E3, 0, 0, 0, N.A3, 0, 0, 0],
+            lead: [N.A4, 0, N.C5, 0, N.B4, 0, N.D5, 0, N.G4, 0, N.B4, 0, N.C5, 0, 0, 0],
+            kick: [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+            hat:  [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+          },
+          podium: {
+            bpm: 120,
+            bass: [N.C3, 0, N.G3, 0, N.F3, 0, N.C3, 0, N.G3, 0, N.D3, 0, N.C3, 0, N.G3, 0],
+            lead: [N.C5, N.E5, N.G5, 0, N.A5, 0, N.G5, 0, N.F5, N.E5, N.D5, 0, N.C5, 0, N.G5, 0],
+            kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+            hat:  [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+          },
+        };
+
+        function ensureContext() {
+          if (!AudioCtx) return false;
+          if (!ctx) {
+            ctx = new AudioCtx();
+            masterGain = ctx.createGain();
+            bgmGain = ctx.createGain();
+            sfxGain = ctx.createGain();
+            bgmGain.connect(masterGain);
+            sfxGain.connect(masterGain);
+            masterGain.connect(ctx.destination);
+            applyVolumes();
+          }
+          if (ctx.state === "suspended") {
+            ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+
+        function applyVolumes() {
+          const v = Math.max(0, Math.min(1, volume));
+          if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(v, ctx.currentTime, 0.03);
+          }
+          if (bgmGain && ctx) {
+            bgmGain.gain.setTargetAtTime(bgmEnabled ? 0.42 : 0, ctx.currentTime, 0.04);
+          }
+          if (sfxGain && ctx) {
+            sfxGain.gain.setTargetAtTime(sfxEnabled ? 0.65 : 0, ctx.currentTime, 0.02);
+          }
+          if (customAudioEl) {
+            customAudioEl.volume = bgmEnabled ? Math.min(1, v * 0.85) : 0;
+          }
+        }
+
+        function playTone(freq, dur, type, targetGain, peak = 0.25, delay = 0) {
+          if (!ctx || !targetGain || !freq) return;
+          const now = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const filter = ctx.createBiquadFilter();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(type === "sawtooth" ? 1400 : 2800, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(targetGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        }
+
+        function playKick() {
+          if (!ctx || !bgmGain) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(135, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(bgmGain);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        function playHat() {
+          if (!ctx || !bgmGain) return;
+          const bufferSize = Math.floor(ctx.sampleRate * 0.035);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = 6500;
+          const gain = ctx.createGain();
+          gain.gain.value = 0.07;
+          src.connect(hp);
+          hp.connect(gain);
+          gain.connect(bgmGain);
+          src.start();
+        }
+
+        function stopSynthLoop() {
+          if (loopTimer) {
+            clearInterval(loopTimer);
+            loopTimer = null;
+          }
+        }
+
+        function startBgmPlayback() {
+          stopSynthLoop();
+          if (!bgmEnabled || currentScene === "none" || document.hidden) {
+            if (customAudioEl) customAudioEl.pause();
+            return;
+          }
+
+          // Jika Host/User memilih lagu MP3 custom
+          if (customAudioEl && customAudioUrl) {
+            customAudioEl.loop = true;
+            customAudioEl.playbackRate = currentScene === "urgent" ? 1.12 : 1.0;
+            applyVolumes();
+            customAudioEl.play().catch(() => {});
+            return;
+          }
+
+          if (!ensureContext() || ctx.state !== "running") return;
+          const pat = PATTERNS[currentScene];
+          if (!pat) return;
+
+          const stepMs = Math.round((60 / pat.bpm / 4) * 1000);
+          const runStep = () => {
+            if (!bgmEnabled || currentScene === "none" || !ctx || ctx.state !== "running") return;
+            const i = step % 16;
+            const bassNote = pat.bass[i];
+            const leadNote = pat.lead[i];
+            if (bassNote) playTone(bassNote, stepMs * 0.0018, "triangle", bgmGain, 0.28);
+            if (leadNote) playTone(leadNote, stepMs * 0.0016, "sine", bgmGain, 0.2);
+            if (pat.kick[i]) playKick();
+            if (pat.hat[i]) playHat();
+            step = (step + 1) % 16;
+          };
+
+          runStep();
+          loopTimer = setInterval(runStep, stepMs);
+        }
+
+        function updateHeaderAudioUI() {
+          const icon = document.getElementById("audio-btn-icon");
+          const label = document.getElementById("audio-btn-label");
+          const btn = document.getElementById("btn-audio-menu");
+          const tBgm = document.getElementById("toggle-bgm");
+          const tSfx = document.getElementById("toggle-sfx");
+          const volSlider = document.getElementById("audio-volume");
+          const volLabel = document.getElementById("audio-volume-label");
+
+          if (tBgm) tBgm.checked = bgmEnabled;
+          if (tSfx) tSfx.checked = sfxEnabled;
+          if (volSlider) volSlider.value = String(Math.round(volume * 100));
+          if (volLabel) volLabel.textContent = `${Math.round(volume * 100)}%`;
+
+          const anyOn = (bgmEnabled || sfxEnabled) && volume > 0;
+          if (icon) {
+            icon.className = anyOn
+              ? bgmEnabled
+                ? "fa-solid fa-music"
+                : "fa-solid fa-volume-low"
+              : "fa-solid fa-volume-xmark";
+          }
+          if (label) {
+            label.textContent = !anyOn
+              ? "Mute"
+              : bgmEnabled
+                ? "Musik ON"
+                : "SFX Saja";
+          }
+          if (btn) {
+            btn.className = anyOn
+              ? "flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-yellow-400/20 hover:bg-yellow-400/30 border border-yellow-400/45 text-xs font-bold text-yellow-300 transition"
+              : "flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/35 hover:bg-black/55 border border-orange-300/25 text-xs font-bold text-orange-200/75 transition";
+          }
+        }
+
+        function unlock() {
+          ensureContext();
+          if (ctx && ctx.state === "suspended") {
+            ctx.resume().then(() => startBgmPlayback()).catch(() => {});
+          } else {
+            startBgmPlayback();
+          }
+        }
+
+        return {
+          unlock,
+          applyRoleDefault(role) {
+            if (userOverrodeBgm || lastRoleDefault === role) return;
+            lastRoleDefault = role;
+            // Host: musik latar ON; Pemain: default OFF agar tidak dobel di 1 ruangan (bisa dinyalakan manual)
+            bgmEnabled = role === "host";
+            applyVolumes();
+            updateHeaderAudioUI();
+            startBgmPlayback();
+          },
+          setScene(scene) {
+            if (currentScene === scene) return;
+            currentScene = scene;
+            step = 0;
+            startBgmPlayback();
+          },
+          setBgmEnabled(val, isManual = true) {
+            if (isManual) userOverrodeBgm = true;
+            bgmEnabled = !!val;
+            ensureContext();
+            applyVolumes();
+            updateHeaderAudioUI();
+            startBgmPlayback();
+          },
+          setSfxEnabled(val) {
+            sfxEnabled = !!val;
+            applyVolumes();
+            updateHeaderAudioUI();
+          },
+          setVolume(pct) {
+            volume = Math.max(0, Math.min(1, Number(pct) / 100));
+            applyVolumes();
+            updateHeaderAudioUI();
+          },
+          setCustomFile(file) {
+            if (!file) return;
+            if (customAudioUrl) URL.revokeObjectURL(customAudioUrl);
+            customAudioUrl = URL.createObjectURL(file);
+            if (!customAudioEl) customAudioEl = new Audio();
+            customAudioEl.src = customAudioUrl;
+            customAudioEl.loop = true;
+            userOverrodeBgm = true;
+            bgmEnabled = true;
+            applyVolumes();
+            updateHeaderAudioUI();
+            startBgmPlayback();
+            const nameEl = document.getElementById("custom-bgm-name");
+            const resetBtn = document.getElementById("btn-reset-bgm");
+            if (nameEl) nameEl.textContent = `MP3: ${file.name}`;
+            if (resetBtn) resetBtn.classList.remove("hidden");
+          },
+          resetToBuiltIn() {
+            if (customAudioEl) {
+              customAudioEl.pause();
+              customAudioEl.src = "";
+            }
+            if (customAudioUrl) {
+              URL.revokeObjectURL(customAudioUrl);
+              customAudioUrl = null;
+            }
+            const nameEl = document.getElementById("custom-bgm-name");
+            const resetBtn = document.getElementById("btn-reset-bgm");
+            if (nameEl) nameEl.textContent = "Musik Bawaan (Otomatis per Fase)";
+            if (resetBtn) resetBtn.classList.add("hidden");
+            startBgmPlayback();
+          },
+          playSfx(name) {
+            if (!sfxEnabled || volume <= 0) return;
+            if (!ensureContext()) return;
+            if (name === "tick") {
+              playTone(880, 0.06, "triangle", sfxGain, 0.22);
+            } else if (name === "submit") {
+              playTone(523.25, 0.08, "sine", sfxGain, 0.24, 0);
+              playTone(783.99, 0.14, "sine", sfxGain, 0.26, 0.07);
+            } else if (name === "join") {
+              playTone(440, 0.09, "sine", sfxGain, 0.2, 0);
+              playTone(554.37, 0.09, "sine", sfxGain, 0.2, 0.08);
+              playTone(659.25, 0.18, "sine", sfxGain, 0.24, 0.16);
+            } else if (name === "correct") {
+              playTone(523.25, 0.1, "triangle", sfxGain, 0.26, 0);
+              playTone(659.25, 0.1, "triangle", sfxGain, 0.26, 0.08);
+              playTone(783.99, 0.12, "triangle", sfxGain, 0.28, 0.16);
+              playTone(1046.5, 0.28, "triangle", sfxGain, 0.3, 0.24);
+            } else if (name === "wrong") {
+              playTone(311.13, 0.16, "sawtooth", sfxGain, 0.16, 0);
+              playTone(233.08, 0.26, "sawtooth", sfxGain, 0.16, 0.15);
+            } else if (name === "timeout") {
+              playTone(349.23, 0.12, "triangle", sfxGain, 0.2, 0);
+              playTone(261.63, 0.24, "triangle", sfxGain, 0.2, 0.13);
+            } else if (name === "fanfare") {
+              const notes = [
+                [N.C5, 0, 0.12],
+                [N.E5, 0.1, 0.12],
+                [N.G5, 0.2, 0.14],
+                [N.C6, 0.32, 0.38],
+                [N.G5, 0.52, 0.14],
+                [N.C6, 0.66, 0.5],
+              ];
+              notes.forEach(([f, d, len]) =>
+                playTone(f, len, "triangle", sfxGain, 0.28, d),
+              );
+            } else if (name === "test") {
+              playTone(523.25, 0.1, "triangle", sfxGain, 0.26, 0);
+              playTone(659.25, 0.1, "triangle", sfxGain, 0.26, 0.1);
+              playTone(783.99, 0.22, "triangle", sfxGain, 0.28, 0.2);
+            }
+          },
+          handleVisibility() {
+            if (document.hidden) {
+              stopSynthLoop();
+              if (customAudioEl) customAudioEl.pause();
+            } else {
+              startBgmPlayback();
+            }
+          },
+          refreshUI: updateHeaderAudioUI,
+        };
+      })();
+
+      // Buka kunci audio otomatis pada interaksi pertama user (kebijakan autoplay browser)
+      ["pointerdown", "keydown"].forEach((ev) =>
+        window.addEventListener(ev, () => QuizAudio.unlock(), { once: true }),
+      );
+      document.addEventListener("visibilitychange", () =>
+        QuizAudio.handleVisibility(),
+      );
 
       // =========================================================================
       // 1. KONFIGURASI FIREBASE & PATH PERMANEN
@@ -1599,12 +2075,13 @@
         advancingFromRevealKey: null,
         revealKey: null,
         revealFallbackStartMs: 0,
+        lastSfxRevealKey: null,
+        lastTickSec: -1,
         holdReveal: false,
         confettiFired: false,
-        serverClockOffset: 0, // serverTimeMs - Date.now()
+        serverClockOffset: 0,
       };
 
-      // Kalibrasi selisih jam perangkat dengan jam server Firestore (diukur tepat di sekitar setDoc)
       async function calibrateServerClock() {
         if (!currentUser || !db) return;
         try {
@@ -1637,7 +2114,6 @@
         return null;
       }
 
-      // Hitung sisa waktu & waktu terpakai secara serempak untuk Host & semua Pemain
       function getSynchronizedTimerState(roomData, q) {
         const originalDurationMs =
           Number(roomData?.originalDurationMs) || (Number(q?.timer) || 30) * 1000;
@@ -1740,6 +2216,7 @@
           subtitle.textContent = state.isPlayerOnlyLink
             ? "Mode Pemain"
             : "Live Quiz Gambar & Esai Otomatis";
+          QuizAudio.setScene("none");
         } else {
           leaveBtn.classList.remove("hidden");
           hostAccessBtn.classList.add("hidden");
@@ -1747,6 +2224,9 @@
             state.role === "host"
               ? "Mode Host — Scoreboard Real-Time"
               : "Mode Pemain";
+          if (viewId === "view-host-dashboard" || viewId === "view-host-editor") {
+            QuizAudio.setScene("none");
+          }
         }
 
         if (viewId === "view-player-question") {
@@ -1754,7 +2234,6 @@
         }
       }
 
-      // Menjaga Floating Timer HUD selalu terlihat di atas layar saat keyboard HP muncul
       function syncPlayerHudPosition() {
         const hud = document.getElementById("pq-sticky-hud");
         const view = document.getElementById("view-player-question");
@@ -1839,7 +2318,6 @@
         }
       }
 
-      // Normalisasi teks ketat agar huruf besar/kecil, aksen, & tanda baca dianggap sama
       function normalizeText(str) {
         return String(str || "")
           .normalize("NFKC")
@@ -1861,7 +2339,6 @@
         return normAnswer.includes(normKeyword);
       }
 
-      // Mesin Koreksi & Skor Otomatis (Bebas Huruf Besar/Kecil + Kecepatan Kirim)
       function evaluateAnswer(ansObj, q) {
         const maxPoints = Number(q?.maxPoints) || 1000;
         const durationSec = Number(q?.timer) || 30;
@@ -1920,7 +2397,6 @@
         };
       }
 
-      // Kompresi Gambar Canvas (lebar maks 900px, JPEG 0.75)
       function compressImageBlob(fileOrBlob) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -2451,6 +2927,7 @@
         state.advancingFromRevealKey = null;
         state.revealKey = null;
         state.revealFallbackStartMs = 0;
+        state.lastTickSec = -1;
         state.confettiFired = false;
 
         try {
@@ -2472,6 +2949,8 @@
             questionsJson: JSON.stringify(pack.questions),
             createdAt: Date.now(),
           });
+          QuizAudio.applyRoleDefault("host");
+          QuizAudio.unlock();
           saveSessionHash("host", pin);
           subscribeToRoom(pin);
           showToast(
@@ -2510,6 +2989,8 @@
         const qIdx = r.currentQuestionIndex || 0;
         const q = qs[qIdx];
 
+        QuizAudio.applyRoleDefault("host");
+
         if (state.timerInterval) {
           clearInterval(state.timerInterval);
           state.timerInterval = null;
@@ -2519,6 +3000,7 @@
 
         if (r.status === "lobby") {
           showView("view-host-lobby");
+          QuizAudio.setScene("lobby");
           document.getElementById("host-room-code").textContent = r.roomPin;
           document.getElementById("host-question-count").textContent =
             qs.length;
@@ -2537,6 +3019,7 @@
           updateHostPlayersUI();
         } else if (r.status === "question" && q) {
           showView("view-host-question");
+          state.lastTickSec = -1;
           document.getElementById("hq-number").textContent =
             `Soal ${qIdx + 1} / ${qs.length}`;
           document.getElementById("hq-room-code").textContent = r.roomPin;
@@ -2549,6 +3032,7 @@
           const statusBadge = document.getElementById("hq-status-badge");
           const pausedBanner = document.getElementById("hq-paused-banner");
           if (r.isPaused) {
+            QuizAudio.setScene("none");
             pauseBtn.innerHTML = '<i class="fa-solid fa-play"></i> Lanjutkan Kuis';
             pauseBtn.className =
               "px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-red-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5";
@@ -2557,6 +3041,7 @@
               "px-3 py-1.5 rounded-xl bg-amber-400/25 border border-amber-400/60 text-yellow-200 font-extrabold text-xs uppercase tracking-wider";
             pausedBanner.classList.remove("hidden");
           } else {
+            QuizAudio.setScene("question");
             pauseBtn.innerHTML = '<i class="fa-solid fa-pause"></i> Pause Kuis';
             pauseBtn.className =
               "px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-red-950 font-black text-xs sm:text-sm shadow-lg transition flex items-center gap-1.5";
@@ -2572,11 +3057,13 @@
           startHostTimer(q, qIdx);
         } else if (r.status === "reveal" && q) {
           showView("view-host-reveal");
+          QuizAudio.setScene("reveal");
           document.getElementById("btn-reveal-next").disabled = false;
           renderRevealUI();
           startRevealCountdown();
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-host-leaderboard");
+          QuizAudio.setScene("podium");
           document.getElementById("hl-badge").textContent = r.endedEarly
             ? "KUIS DIHENTIKAN HOST — PODIUM JUARA"
             : "KUIS-IKTE SELESAI — PODIUM JUARA";
@@ -2584,6 +3071,7 @@
             "Selamat Para Juara!";
           if (!state.confettiFired) {
             state.confettiFired = true;
+            QuizAudio.playSfx("fanfare");
             triggerConfetti();
           }
           renderLeaderboardUI();
@@ -2606,7 +3094,15 @@
           );
           bar.style.width = pct + "%";
 
-          // Hanya masuk ke jeda 5 detik setelah waktu soal benar-benar habis (0s)
+          // Tempo makin cepat + bunyi tick saat 5 detik terakhir
+          if (!tState.isPaused && remSec > 0 && remSec <= 5) {
+            QuizAudio.setScene("urgent");
+            if (state.lastTickSec !== remSec) {
+              state.lastTickSec = remSec;
+              QuizAudio.playSfx("tick");
+            }
+          }
+
           if (!tState.isPaused && tState.remainingMs <= 0) {
             if (state.timerInterval) {
               clearInterval(state.timerInterval);
@@ -2622,7 +3118,6 @@
         }
       }
 
-      // Pause / Resume Kuis oleh Host
       async function togglePauseQuiz() {
         if (!currentUser || !state.roomPin || !state.roomData) return;
         if (state.roomData.status !== "question") return;
@@ -2660,7 +3155,6 @@
         }
       }
 
-      // Hentikan Kuis Sewaktu-waktu
       async function handleStopQuizEarly() {
         if (!currentUser || !state.roomPin || !state.roomData) return;
         const ok = await showConfirm(
@@ -2673,9 +3167,8 @@
         await handleQuestionTimeUp(qIdx, { isManualSkip: true, stopEarly: true });
       }
 
-      const REVEAL_SECONDS = 5; // jeda tepat 5 detik penuh setelah waktu soal habis untuk lihat jawaban pemain lain
+      const REVEAL_SECONDS = 5;
 
-      // Evaluasi otomatis saat waktu habis, lalu masuk jeda 5 detik lihat jawaban pemain lain
       async function handleQuestionTimeUp(
         qIdx,
         { isManualSkip = false, stopEarly = false } = {},
@@ -2703,7 +3196,6 @@
         ov.classList.remove("hidden");
         ov.classList.add("flex");
 
-        // Tunggu sebentar agar kiriman detik terakhir dari HP peserta sempat masuk Firestore
         await new Promise((res) => setTimeout(res, isManualSkip ? 250 : 700));
 
         try {
@@ -2759,7 +3251,6 @@
         }
       }
 
-      // Hitung sisa waktu jeda 5 detik tersinkronisasi dengan serverTimestamp()
       function getRevealRemainingMs(r) {
         const durationMs = Number(r?.revealDurationMs) || REVEAL_SECONDS * 1000;
         const key = `${r.roomPin}-${r.currentQuestionIndex || 0}`;
@@ -2770,7 +3261,6 @@
 
         const startedMs = extractTimestampMs(r?.revealStartedAt);
         if (!startedMs) {
-          // Tunggu konfirmasi serverTimestamp agar Host & semua Pemain mulai 5 detik serempak
           const localWaitMs = Date.now() - (state.revealFallbackStartMs || Date.now());
           if (localWaitMs > 1500) {
             return Math.max(0, durationMs - (localWaitMs - 1500));
@@ -2782,7 +3272,6 @@
         return Math.max(0, durationMs - elapsedMs);
       }
 
-      // Hitung mundur jeda 5 detik halaman jawaban; hanya Host yang memindahkan soal
       function startRevealCountdown() {
         if (state.timerInterval) {
           clearInterval(state.timerInterval);
@@ -2831,7 +3320,6 @@
         tick();
       }
 
-      // Lanjut dari halaman jawaban: soal berikutnya atau Podium
       async function advanceFromReveal({ stop = false } = {}) {
         if (!state.roomPin || state.roomData?.status !== "reveal") return;
         const currQIdx = state.roomData.currentQuestionIndex || 0;
@@ -2869,7 +3357,6 @@
         }
       }
 
-      // Halaman jawaban benar + jawaban semua pemain (Host & Pemain)
       function renderRevealUI() {
         const r = state.roomData;
         if (r?.status !== "reveal") return;
@@ -2938,7 +3425,6 @@
           `;
         }
 
-        // Urutan: yang salah dulu (seru dibaca!), lalu benar, lalu tidak menjawab
         const group = (x) => (!x.ans ? 2 : x.ev.isCorrect ? 1 : 0);
         rows.sort((a, b) => group(a) - group(b));
 
@@ -3005,7 +3491,6 @@
         }
       }
 
-      // Render Scoreboard Real-Time di Layar Host selama soal berjalan
       function renderHostLiveScoreboard() {
         const board = document.getElementById("hq-live-scoreboard");
         if (!board || !state.roomData || state.roomData.status !== "question") return;
@@ -3304,7 +3789,11 @@
           state.lastRenderedQIdx = -1;
           state.revealKey = null;
           state.revealFallbackStartMs = 0;
+          state.lastSfxRevealKey = null;
+          state.lastTickSec = -1;
           state.confettiFired = false;
+          QuizAudio.applyRoleDefault("player");
+          QuizAudio.playSfx("join");
           saveSessionHash("player", pin, pid);
           subscribeToRoom(pin);
           showToast(`Berhasil gabung ke Room ${pin}!`, "success");
@@ -3360,6 +3849,8 @@
         const qIdx = r.currentQuestionIndex || 0;
         const q = qs[qIdx];
 
+        QuizAudio.applyRoleDefault("player");
+
         if (state.timerInterval) {
           clearInterval(state.timerInterval);
           state.timerInterval = null;
@@ -3371,12 +3862,14 @@
 
         if (r.status === "lobby") {
           showView("view-player-lobby");
+          QuizAudio.setScene("lobby");
           document.getElementById("pl-my-name").textContent =
             state.playerName || "Peserta";
           document.getElementById("pl-room-code").textContent = r.roomPin;
           updatePlayerRankAndLobbyUI();
         } else if (r.status === "question" && q) {
           showView("view-player-question");
+          state.lastTickSec = -1;
           document.getElementById("pq-number").textContent =
             `Soal ${qIdx + 1} / ${qs.length}`;
           document.getElementById("pq-question-text").textContent =
@@ -3429,6 +3922,7 @@
           syncPlayerHudPosition();
 
           if (r.isPaused) {
+            QuizAudio.setScene("none");
             const tState = getSynchronizedTimerState(r, q);
             const remSec = updatePlayerStickyTimerUI(tState);
             document.getElementById("pq-paused-time-text").textContent = remSec;
@@ -3439,6 +3933,7 @@
             updatePlayerRankAndLobbyUI();
             return;
           } else {
+            QuizAudio.setScene("question");
             ansInput.disabled = false;
           }
 
@@ -3448,7 +3943,15 @@
             const currentRoom = state.roomData;
             if (!currentRoom || currentRoom.status !== "question") return;
             const tState = getSynchronizedTimerState(currentRoom, q);
-            updatePlayerStickyTimerUI(tState);
+            const remSec = updatePlayerStickyTimerUI(tState);
+
+            if (!tState.isPaused && remSec > 0 && remSec <= 5) {
+              QuizAudio.setScene("urgent");
+              if (state.lastTickSec !== remSec) {
+                state.lastTickSec = remSec;
+                QuizAudio.playSfx("tick");
+              }
+            }
 
             if (tState.remainingMs <= 0) {
               submitBtn.disabled = true;
@@ -3468,11 +3971,26 @@
         } else if (r.status === "reveal" && q) {
           document.activeElement?.blur();
           showView("view-player-reveal");
+          QuizAudio.setScene("reveal");
           window.scrollTo(0, 0);
           renderRevealUI();
           startRevealCountdown();
+
+          // Efek suara hasil pribadi sekali tiap soal
+          const sfxKey = `${r.roomPin}-${qIdx}`;
+          if (state.lastSfxRevealKey !== sfxKey) {
+            state.lastSfxRevealKey = sfxKey;
+            const myAns = state.answers.find(
+              (a) => a.questionIndex === qIdx && a.playerId === state.playerId,
+            );
+            const ev = evaluateAnswer(myAns, q);
+            if (!myAns) QuizAudio.playSfx("timeout");
+            else if (ev.isCorrect) QuizAudio.playSfx("correct");
+            else QuizAudio.playSfx("wrong");
+          }
         } else if (r.status === "podium" || r.status === "leaderboard") {
           showView("view-player-result");
+          QuizAudio.setScene("podium");
           document.getElementById("pr-status-badge").textContent = r.endedEarly
             ? "KUIS DIHENTIKAN HOST — HASIL AKHIR"
             : "KUIS-IKTE SELESAI — HASIL AKHIR";
@@ -3480,6 +3998,7 @@
             "Terima kasih sudah bermain Kuis-IKTE!";
           if (!state.confettiFired) {
             state.confettiFired = true;
+            QuizAudio.playSfx("fanfare");
             triggerConfetti();
           }
           updatePlayerRankAndLobbyUI();
@@ -3555,6 +4074,7 @@
             responseTimeMs: responseTimeMs,
             submittedAt: Date.now(),
           });
+          QuizAudio.playSfx("submit");
           document.getElementById("pq-answer-form-box").classList.add("hidden");
           document
             .getElementById("pq-submitted-box")
@@ -3575,6 +4095,7 @@
 
       function leaveSession() {
         cleanupListeners();
+        QuizAudio.setScene("none");
         hideTransitionOverlay();
         const pauseOverlay = document.getElementById("pq-paused-overlay");
         if (pauseOverlay) {
@@ -3592,6 +4113,8 @@
         state.advancingFromRevealKey = null;
         state.revealKey = null;
         state.revealFallbackStartMs = 0;
+        state.lastSfxRevealKey = null;
+        state.lastTickSec = -1;
         state.lastRenderedQIdx = -1;
         state.confettiFired = false;
         clearSessionHash();
@@ -3599,8 +4122,68 @@
       }
 
       // =========================================================================
-      // 9. EVENT LISTENERS
+      // 9. EVENT LISTENERS (TERMASUK PANEL AUDIO)
       // =========================================================================
+      const audioPanel = document.getElementById("audio-control-panel");
+      document
+        .getElementById("btn-audio-menu")
+        .addEventListener("click", (e) => {
+          e.stopPropagation();
+          QuizAudio.unlock();
+          audioPanel.classList.toggle("hidden");
+        });
+      document
+        .getElementById("btn-close-audio-panel")
+        .addEventListener("click", () => {
+          audioPanel.classList.add("hidden");
+        });
+      document.addEventListener("click", (e) => {
+        if (
+          !audioPanel.classList.contains("hidden") &&
+          !audioPanel.contains(e.target) &&
+          !document.getElementById("btn-audio-menu").contains(e.target)
+        ) {
+          audioPanel.classList.add("hidden");
+        }
+      });
+
+      document
+        .getElementById("toggle-bgm")
+        .addEventListener("change", (e) => {
+          QuizAudio.setBgmEnabled(e.target.checked, true);
+        });
+      document
+        .getElementById("toggle-sfx")
+        .addEventListener("change", (e) => {
+          QuizAudio.setSfxEnabled(e.target.checked);
+        });
+      document
+        .getElementById("audio-volume")
+        .addEventListener("input", (e) => {
+          QuizAudio.setVolume(e.target.value);
+        });
+      document
+        .getElementById("input-custom-bgm")
+        .addEventListener("change", (e) => {
+          if (e.target.files[0]) {
+            QuizAudio.setCustomFile(e.target.files[0]);
+            showToast(`Backsound diubah ke ${e.target.files[0].name}`, "success");
+          }
+        });
+      document
+        .getElementById("btn-reset-bgm")
+        .addEventListener("click", () => {
+          QuizAudio.resetToBuiltIn();
+          showToast("Kembali ke musik bawaan otomatis.", "info");
+        });
+      document
+        .getElementById("btn-test-audio")
+        .addEventListener("click", () => {
+          QuizAudio.unlock();
+          QuizAudio.playSfx("test");
+          showToast("Suara speaker aktif!", "success");
+        });
+
       const openHostGate = () => {
         if (state.hostUnlocked) {
           state.role = "host";
@@ -3874,12 +4457,14 @@
         .getElementById("btn-start-quiz")
         .addEventListener("click", async () => {
           if (!currentUser || !state.roomPin) return;
+          QuizAudio.unlock();
           const qs = getRoomQuestions();
           const firstDurationMs = (Number(qs[0]?.timer) || 30) * 1000;
           state.advancingForQIdx = -1;
           state.advancingFromRevealKey = null;
           state.revealKey = null;
           state.revealFallbackStartMs = 0;
+          state.lastTickSec = -1;
           state.confettiFired = false;
           await updateDoc(roomDocRef(state.roomPin), {
             status: "question",
@@ -3922,6 +4507,7 @@
         .getElementById("btn-finish-to-dashboard")
         .addEventListener("click", () => {
           cleanupListeners();
+          QuizAudio.setScene("none");
           state.roomPin = null;
           state.advancingForQIdx = -1;
           state.advancingFromRevealKey = null;
@@ -3949,6 +4535,7 @@
         .getElementById("player-join-form")
         .addEventListener("submit", (e) => {
           e.preventDefault();
+          QuizAudio.unlock();
           joinRoomAsPlayer(
             document.getElementById("join-room-code").value,
             document.getElementById("join-player-name").value,
@@ -3983,6 +4570,7 @@
       // 10. BOOTSTRAP FIREBASE AUTH, SINKRONISASI JAM & DETEKSI ?join=PIN
       // =========================================================================
       async function initApp() {
+        QuizAudio.refreshUI();
         const dot = document.getElementById("connection-dot");
         const txt = document.getElementById("connection-text");
 
@@ -4063,6 +4651,6 @@
 
       window.addEventListener("DOMContentLoaded", initApp);
     </script>
-    <div style="position:fixed;bottom:4px;right:8px;z-index:90;font-size:11px;opacity:.7;pointer-events:none">Versi: jeda 5 detik v3</div>
+    <div style="position:fixed;bottom:4px;right:8px;z-index:90;font-size:11px;opacity:.7;pointer-events:none">Versi: jeda 5 detik + backsound v4</div>
   </body>
 </html>
